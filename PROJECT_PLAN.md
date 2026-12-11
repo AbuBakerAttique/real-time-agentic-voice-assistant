@@ -3,7 +3,7 @@
 **Model to be produced:** VoiceAgent-4B-v1 (QLoRA adapter on Qwen3-4B-Instruct-2507)
 **Repository:** https://github.com/AbuBakerAttique/real-time-agentic-voice-assistant
 
-Related documents: [Feasibility and model selection](docs/FEASIBILITY.md) · [Architecture and folder structure](docs/ARCHITECTURE.md) · [Progress](PROJECT_PROGRESS.md)
+Related documents: [Feasibility and model selection](docs/FEASIBILITY.md) · [Architecture and folder structure](docs/ARCHITECTURE.md)
 
 ## Zero-cost rule
 
