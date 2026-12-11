@@ -1,0 +1,85 @@
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+secrets*.y*ml
+*token*.txt
+.netrc
+.huggingface/
+
+# --- Local assistant settings ---
+.claude/
+CLAUDE.local.md
+
+# --- Personal data: recordings, databases, memories, logs ---
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+!tests/fixtures/**/*.wav
+recordings/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3*
+qdrant_data/
+/storage/
+logs/
+*.log
+
+# --- Datasets (only DVC pointer files are committed) ---
+# Leading slash matters: ml/data/ is source code and must be committed.
+/data/**
+!/data/**/
+!/data/**/*.dvc
+
+# --- Models, adapters, checkpoints ---
+/models/
+adapters/
+checkpoints/
+*.safetensors
+*.gguf
+*.onnx
+*.npz
+*.bin
+*.pt
+
+# --- Experiment tracking ---
+mlruns/
+mlartifacts/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Frontend ---
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# --- macOS and editors ---
+.DS_Store
+.vscode/
+.idea/
+*.swp

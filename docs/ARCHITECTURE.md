@@ -1,0 +1,236 @@
+# Architecture
+
+## 1. Design principles
+
+1. **Modular monolith.** One Python backend process with clear module boundaries. No microservices.
+2. **Native MLX.** All MLX work runs directly on macOS. Docker is used only to sandbox untrusted test runs.
+3. **Interfaces around models.** Speech-to-text, LLM and text-to-speech each sit behind a small protocol, so a model can be swapped and benchmarked.
+4. **The LLM proposes, code decides.** Permissions, validation and approval are enforced in Python. The prompt is never the security boundary.
+5. **Everything cancellable.** Each assistant turn is one `asyncio` task tree, so barge-in can cancel generation, synthesis and playback together.
+6. **Offline after setup.**
+
+## 2. System overview
+
+```mermaid
+flowchart LR
+  subgraph Browser["React frontend"]
+    Mic[Microphone<br/>echo cancellation]
+    Spk[Speaker]
+    UI[Chat, agent activity,<br/>memory, evaluation, settings]
+  end
+  subgraph Backend["FastAPI backend (native macOS)"]
+    WS[WebSocket gateway]
+    Pipe[Voice pipeline]
+    Agent[Agent - LangGraph]
+    LLM[LLM engine - MLX]
+    Tools[Tool registry<br/>and executor]
+    Mem[Memory and RAG]
+  end
+  DB[(SQLite)]
+  Vec[(Qdrant<br/>embedded mode)]
+  Box[Docker sandbox]
+
+  Mic --> WS --> Pipe --> Agent
+  Agent <--> LLM
+  Agent <--> Tools
+  Agent <--> Mem
+  Mem --> DB
+  Mem --> Vec
+  Tools --> Box
+  Pipe --> WS --> Spk
+  WS <--> UI
+```
+
+## 3. Voice pipeline
+
+```mermaid
+flowchart LR
+  A[Mic frames<br/>16 kHz mono] --> B[Resample and<br/>normalise]
+  B --> C[Silero VAD]
+  C --> D{End of turn?}
+  D -- no --> E[Partial transcript<br/>optional]
+  D -- yes --> F[Whisper final transcript]
+  F --> G[Agent + LLM<br/>token stream]
+  G --> H[Sentence chunker]
+  H --> I[Kokoro TTS]
+  I --> J[Audio queue] --> K[Speaker]
+  C -. speech while speaking .-> X[Barge-in: cancel G, H, I<br/>and flush J]
+```
+
+### Conversation states
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Listening: start
+  Listening --> Thinking: end of turn
+  Thinking --> Speaking: first audio chunk
+  Thinking --> AwaitingApproval: sensitive tool
+  AwaitingApproval --> Thinking: approve or deny
+  Speaking --> Listening: finished or barge-in
+  Thinking --> Listening: barge-in or error
+```
+
+On barge-in, history stores only the part of the reply that was actually played, so the model does not believe the user heard everything.
+
+### Latency budget (target, end of speech to first audio)
+
+| Stage | Target |
+|---|---|
+| End-of-turn silence wait | 600 ms |
+| Whisper final transcript | 400 ms |
+| LLM time to first token | 300 ms |
+| First sentence generated | 400 ms |
+| Kokoro first chunk | 300 ms |
+| **Total** | **about 2.0 s** (1.4 s excluding the silence wait) |
+
+## 4. Agent workflow
+
+```mermaid
+flowchart TD
+  S[User turn] --> R[Retrieve memory<br/>marked as untrusted]
+  R --> P[LLM decides]
+  P -->|answer directly| Out[Spoken reply]
+  P -->|needs information| Ask[Clarifying question]
+  P -->|tool call| V{Schema valid?}
+  V -- no, max 2 retries --> P
+  V -- yes --> Perm{Permission level}
+  Perm -- forbidden --> P
+  Perm -- sensitive --> Appr{User approves?}
+  Appr -- no --> P
+  Appr -- yes --> Ex[Execute with timeout]
+  Perm -- safe --> Ex
+  Ex -->|result or error, untrusted| P
+```
+
+Hard limit: 5 tool steps per user turn.
+
+## 5. Tools
+
+First five (Phase 6):
+
+| Tool | Permission |
+|---|---|
+| `get_datetime` | safe |
+| `calculate` (AST-based, no `eval`) | safe |
+| `search_files` (allow-listed directories only) | safe, read-only |
+| `git_status` (fixed git arguments) | safe, read-only |
+| `create_note` | safe, writes only to the app database |
+
+Later (Phase 11): repository analysis, code explanation and review, git diff and log summaries, sandboxed test runs, failure explanation, proposed fixes (shown as a diff, applied only after approval), tasks, document search, memory tools.
+
+Permission levels: `safe`, `approval_required`, `forbidden`. There is no general shell tool.
+
+Each tool is one class with a Pydantic input model, an output model, a permission level and a timeout. The same definition produces the LLM's JSON schema, the validator, the MCP tool and the training-data validator, so they cannot drift apart.
+
+## 6. Memory and RAG
+
+| Layer | Storage |
+|---|---|
+| Short-term: recent turns within a token budget | In memory + SQLite |
+| Summary of older turns | SQLite |
+| Long-term facts and preferences | SQLite (source of truth) + Qdrant (search) |
+| Project documents | Qdrant with metadata (project, path, type, date) |
+
+Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is needed. Deleting a memory removes it from both stores.
+
+## 7. Security model
+
+- Filesystem access limited to configured workspace roots; paths are resolved (including symlinks) before checking.
+- Retrieved text and tool output are wrapped as data. After untrusted content enters a turn, any write or execute action still requires approval.
+- Untrusted tests run in Docker with no network, read-only source, non-root user, CPU, memory and time limits.
+- The server binds to `127.0.0.1` and checks the WebSocket origin.
+- Audio is not saved unless the user turns recording on.
+- Conversations and memories can be deleted from the UI.
+
+## 8. Experiment design
+
+**Research question:** Can parameter-efficient fine-tuning of a small local LLM improve conversational understanding, tool-calling accuracy and task completion in a real-time agentic voice assistant?
+
+| ID | Model | Prompt | Agent loop (executes tools, retries) |
+|---|---|---|---|
+| A | Base | minimal | no |
+| B | Base | optimised | no |
+| C | Fine-tuned | minimal | no |
+| D | Base | optimised | yes |
+| E | Fine-tuned | optimised | yes |
+
+- **A vs C:** effect of fine-tuning alone.
+- **B vs C:** is fine-tuning better than good prompting?
+- **D vs E:** effect of fine-tuning inside the full system. This is the headline comparison.
+
+Controls: same test set, tool schemas, quantization, sampling settings (temperature 0) and token limits. The optimised prompt is tuned on the validation set only.
+
+| Metric | How it is measured |
+|---|---|
+| Intent accuracy | Predicted class (tool / clarify / direct answer / refuse) vs label |
+| Tool selection accuracy | Exact tool name match |
+| Argument correctness | Per-argument match after type normalisation |
+| Schema compliance | Pydantic validation pass rate |
+| Task completion | Deterministic check of final state in a mock environment |
+| Multi-turn | Per-turn and whole-conversation success |
+| Hallucination rate | Non-existent tools, ungrounded argument values, claims of results no tool returned |
+| General capability retention | A fixed subset of a public benchmark, before and after |
+
+Statistics: 95% bootstrap confidence intervals, McNemar's test for paired comparisons, and 3 training seeds for the final configuration.
+
+## 9. Technology decisions
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Voice framework | Own `asyncio` pipeline over WebSockets, not Pipecat | Full control of cancellation, fewer dependencies, and every part can be explained in an interview |
+| Transport | WebSockets, not WebRTC | Client and server are on the same machine, so WebRTC's network handling adds little |
+| Agent | LangGraph | Explicit state graph with interrupt support for approvals |
+| LLM serving | `mlx-lm` as a library in a dedicated worker thread | Direct streaming and cancellation; the event loop is never blocked |
+| Vector store | Qdrant embedded | No extra service |
+| Experiment tracking | MLflow with a local SQLite backend | Free and offline; mlx-lm has no MLflow reporter, so we add a training callback |
+
+## 10. Folder structure
+
+```
+.
+├── CLAUDE.md                    Project context for Claude Code
+├── PROJECT_PLAN.md              Phased roadmap and acceptance criteria
+├── PROJECT_PROGRESS.md          Status, experiments, known issues
+├── README.md
+├── LICENSE
+├── pyproject.toml / uv.lock     Pinned Python dependencies
+├── Makefile                     setup, test, lint, run, train, eval
+├── .env.example
+├── .github/workflows/ci.yml
+├── docker/
+│   └── sandbox.Dockerfile       Isolated test runner
+├── scripts/                     setup_macos.sh, download_models.py
+├── configs/
+│   ├── app.yaml
+│   ├── data/                    Dataset recipes
+│   ├── train/                   smoke.yaml, v1_1k.yaml, ...
+│   └── eval/
+├── src/voiceagent/
+│   ├── core/                    settings, logging, errors, shared types
+│   ├── audio/                   capture, playback, resampling
+│   ├── vad/                     Silero wrapper, end-of-turn logic
+│   ├── stt/                     interface + Whisper, Parakeet
+│   ├── llm/                     MLX engine, chat template, tool-call parser
+│   ├── tts/                     interface + Kokoro, sentence chunker
+│   ├── pipeline/                turn state machine, barge-in, cancellation
+│   ├── agent/                   LangGraph graph, prompts
+│   ├── tools/                   registry, permissions, sandbox, builtin/
+│   ├── mcp/                     MCP server and client
+│   ├── memory/                  SQLite, Qdrant, summariser, retrieval
+│   ├── api/                     FastAPI routes, WebSocket, health
+│   └── monitoring/              memory, CPU, GPU, timings
+├── ml/
+│   ├── data/                    download, clean, dedupe, validate, split, stats
+│   ├── training/                MLX-LM wrapper, checkpoints, MLflow callback
+│   └── evaluation/              metrics, runners, reports, speech tests
+├── data/                        raw/ and processed/ (git-ignored, DVC-tracked)
+├── eval_sets/                   Frozen hand-written test sets (in git)
+├── models/                      Weights and adapters (git-ignored)
+├── frontend/                    React + TypeScript + Tailwind
+├── tests/                       unit/, integration/, e2e/, security/
+├── benchmarks/                  Latency scripts and recorded results
+└── docs/                        ARCHITECTURE, FEASIBILITY, dataset and model cards
+```
+
+Folders are created when their phase starts, not all at once.

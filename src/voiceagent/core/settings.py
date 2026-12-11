@@ -1,0 +1,46 @@
+"""Central configuration. Override any value with a VOICEAGENT_* environment variable."""
+
+import os
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="VOICEAGENT_", env_file=".env", extra="ignore")
+
+    models_dir: Path = PROJECT_ROOT / "models"
+
+    llm_model: str = "qwen3-4b-instruct-4bit"
+    stt_model: str = "whisper-small"
+    tts_model: str = "kokoro-82m"
+    tts_voice: str = "af_heart"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+
+    max_tokens: int = 256
+    temperature: float = 0.7
+    history_turns: int = 12
+
+    vad_threshold: float = 0.5
+    end_silence_ms: int = 700
+    min_speech_ms: int = 250
+    pre_roll_ms: int = 300
+    max_utterance_s: float = 30.0
+
+    def model_path(self, name: str) -> Path:
+        path = self.models_dir / name
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Model '{name}' not found at {path}. Run: uv run python scripts/download_models.py"
+            )
+        return path
+
+
+def enforce_offline() -> None:
+    """Block network access by model libraries. Call before importing them."""
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+    os.environ["LANGSMITH_TRACING"] = "false"
