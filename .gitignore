@@ -83,3 +83,7 @@ frontend/dist/
 .vscode/
 .idea/
 *.swp
+
+# --- Private working notes ---
+/CLAUDE.md
+/PROJECT_PROGRESS.md
