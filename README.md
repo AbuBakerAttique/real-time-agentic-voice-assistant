@@ -19,6 +19,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Python environment with locked dependencies | ✅ Done |
 | Model download script with pinned revisions | ✅ Done |
 | Offline smoke tests for each model | ✅ Done |
+| Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
+| Continuous integration (lint and tests) | ✅ Done |
 | Basic voice conversation | ⬜ Planned |
 | Latency benchmarks | ⬜ Planned |
 | Tool calling | ⬜ Planned |

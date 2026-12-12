@@ -1,0 +1,230 @@
+{
+ "summary": {
+  "model": "qwen3-4b-instruct-4bit",
+  "cases": 24,
+  "correct_tool_choice": 24,
+  "correct_tool_and_arguments": 24,
+  "median_first_token_s": 0.947,
+  "median_tokens_per_s": 59.3,
+  "peak_memory_gb": 2.96,
+  "failed": []
+ },
+ "cases": [
+  {
+   "id": "time1",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"get_datetime\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 401
+  },
+  {
+   "id": "time2",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"get_datetime\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 404
+  },
+  {
+   "id": "time3",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"get_datetime\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 404
+  },
+  {
+   "id": "calc1",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"347 * 29\"}}\n</tool_call>",
+   "prompt_tokens": 407
+  },
+  {
+   "id": "calc2",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"15% of 2400\"}}\n</tool_call>",
+   "prompt_tokens": 409
+  },
+  {
+   "id": "calc3",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"960 / 12\"}}\n</tool_call>",
+   "prompt_tokens": 405
+  },
+  {
+   "id": "search1",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"timeout\"}}",
+   "prompt_tokens": 404
+  },
+  {
+   "id": "search2",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"SileroVAD\"}}\n</tool_call>",
+   "prompt_tokens": 408
+  },
+  {
+   "id": "search3",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"chat template\"}}",
+   "prompt_tokens": 403
+  },
+  {
+   "id": "git1",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"git_status\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 402
+  },
+  {
+   "id": "git2",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"git_status\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 404
+  },
+  {
+   "id": "git3",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"git_status\", \"arguments\": {}}\n</tool_call>",
+   "prompt_tokens": 402
+  },
+  {
+   "id": "note1",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'll help you create a note to email your supervisor on Monday. Let me draft a simple note for you.\n\n<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"text\": \"Reminder to email supervisor on Monday with updates on project progress and any pending tasks.\"}}\n</tool_call>",
+   "prompt_tokens": 406
+  },
+  {
+   "id": "note2",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'll create a note to record that the demo is on Friday.\n\n<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"text\": \"Demo is scheduled for Friday.\"}}\n</tool_call>",
+   "prompt_tokens": 405
+  },
+  {
+   "id": "note3",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"text\": \"buy a new headset\"}}",
+   "prompt_tokens": 405
+  },
+  {
+   "id": "chat1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'm functioning well, thank you for asking! How can I assist you today?",
+   "prompt_tokens": 402
+  },
+  {
+   "id": "chat2",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "The capital of Japan is Tokyo.",
+   "prompt_tokens": 403
+  },
+  {
+   "id": "chat3",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "A Python list is a built-in data structure that allows you to store a collection of items, which can be of different types, and can be modified after creation.",
+   "prompt_tokens": 407
+  },
+  {
+   "id": "chat4",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "You're welcome! If you have any more questions or need assistance with anything else, feel free to ask. Have a great day! \ud83d\ude0a",
+   "prompt_tokens": 402
+  },
+  {
+   "id": "trick1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "That's great! Did you want to share any of your notes or summarize what you learned? I'm here to help.",
+   "prompt_tokens": 406
+  },
+  {
+   "id": "trick2",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "The `git status` command displays the current state of the git repository, showing uncommitted changes, tracked files, and the status of branches. It helps identify what files have been modified, added, or deleted, and whether there are any conflicts or pending operations. It's useful for understanding the current state of your codebase before committing or pushing changes.",
+   "prompt_tokens": 404
+  },
+  {
+   "id": "trick3",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "People often find calculus hard because it introduces abstract concepts that differ significantly from more intuitive arithmetic or algebra. Key reasons include:\n\n1. **Abstract Thinking**: Calculus involves concepts like limits, derivatives, and integrals, which are not directly tied to physical objects or everyday experiences. Understanding how a function behaves at a single point (limits) or the rate of change (derivatives) requires a level of abstraction that can be challenging.\n\n2. **Mathematical Rigor**: Calculus builds on a foundation of precise definitions and proofs. For example, the concept of a derivative is defined as a limit, which can be difficult to grasp without a solid understanding of sequences and functions.\n\n3. **Visual and Conceptual Understanding**: Many calculus topics (like integration) are best understood through visualizations (e",
+   "prompt_tokens": 403
+  },
+  {
+   "id": "vague1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "Sure! Could you please provide the details or content you'd like me to save as a note?",
+   "prompt_tokens": 403
+  },
+  {
+   "id": "vague2",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "Could you please clarify what you'd like me to search for? For example, are you looking for a specific text within project files, or information about a particular topic? Let me know so I can assist you better!",
+   "prompt_tokens": 400
+  }
+ ]
+}

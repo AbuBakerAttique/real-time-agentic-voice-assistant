@@ -10,7 +10,10 @@ enforce_offline()
 
 pytestmark = [
     pytest.mark.models,
-    pytest.mark.skipif(not Settings().models_dir.exists(), reason="models not downloaded"),
+    pytest.mark.skipif(
+        not (Settings().models_dir / "qwen3-4b-instruct-4bit" / "model.safetensors").exists(),
+        reason="model weights not downloaded",
+    ),
 ]
 
 SENTENCE = "Please create a note about the meeting tomorrow."

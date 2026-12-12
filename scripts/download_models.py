@@ -29,6 +29,9 @@ OPTIONAL = {
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-comparison", action="store_true", help="also fetch Qwen3.5-4B")
+    parser.add_argument(
+        "--tokenizer-only", action="store_true", help="only the LLM tokenizer files (used by CI)"
+    )
     args = parser.parse_args()
 
     settings = Settings()
@@ -37,6 +40,9 @@ def main() -> None:
     lock = json.loads(lock_file.read_text()) if lock_file.exists() else {}
 
     wanted = MODELS | (OPTIONAL if args.with_comparison else {})
+    if args.tokenizer_only:
+        repo, revision, _ = MODELS[settings.llm_model]
+        wanted = {settings.llm_model: (repo, revision, ["*.json", "*.txt", "*.jinja"])}
     for name, (repo, revision, patterns) in wanted.items():
         # Reuse the recorded commit so every machine gets identical weights.
         revision = revision or lock.get(name, {}).get("revision") or HfApi().model_info(repo).sha
@@ -49,6 +55,9 @@ def main() -> None:
         )
         lock[name] = {"repo": repo, "revision": revision}
         lock_file.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
+
+    if args.tokenizer_only:
+        return
 
     print("-> embeddings:", settings.embedding_model, flush=True)
     from fastembed import TextEmbedding

@@ -1,0 +1,232 @@
+{
+ "summary": {
+  "model": "qwen3.5-4b-4bit",
+  "cases": 24,
+  "correct_tool_choice": 23,
+  "correct_tool_and_arguments": 23,
+  "median_first_token_s": 1.253,
+  "median_tokens_per_s": 51.7,
+  "peak_memory_gb": 3.44,
+  "failed": [
+   "vague2"
+  ]
+ },
+ "cases": [
+  {
+   "id": "time1",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=get_datetime>\n</function>\n</tool_call>",
+   "prompt_tokens": 525
+  },
+  {
+   "id": "time2",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=get_datetime>\n</function>\n</tool_call>",
+   "prompt_tokens": 528
+  },
+  {
+   "id": "time3",
+   "expected": "get_datetime",
+   "called": "get_datetime",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=get_datetime>\n</function>\n</tool_call>",
+   "prompt_tokens": 528
+  },
+  {
+   "id": "calc1",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=calculate>\n<parameter=expression>\n347 * 29\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 531
+  },
+  {
+   "id": "calc2",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=calculate>\n<parameter=expression>\n2400 * 0.15\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 533
+  },
+  {
+   "id": "calc3",
+   "expected": "calculate",
+   "called": "calculate",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=calculate>\n<parameter=expression>\n960 / 12\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 529
+  },
+  {
+   "id": "search1",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=search_files>\n<parameter=query>\ntimeout\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 528
+  },
+  {
+   "id": "search2",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=search_files>\n<parameter=query>\nSileroVAD\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 532
+  },
+  {
+   "id": "search3",
+   "expected": "search_files",
+   "called": "search_files",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=search_files>\n<parameter=query>\nchat template\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 527
+  },
+  {
+   "id": "git1",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=git_status>\n</function>\n</tool_call>",
+   "prompt_tokens": 526
+  },
+  {
+   "id": "git2",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=git_status>\n</function>\n</tool_call>",
+   "prompt_tokens": 528
+  },
+  {
+   "id": "git3",
+   "expected": "git_status",
+   "called": "git_status",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=git_status>\n</function>\n</tool_call>",
+   "prompt_tokens": 526
+  },
+  {
+   "id": "note1",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=create_note>\n<parameter=text>\nEmail my supervisor on Monday.\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 530
+  },
+  {
+   "id": "note2",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=create_note>\n<parameter=text>\nThe demo is on Friday.\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 529
+  },
+  {
+   "id": "note3",
+   "expected": "create_note",
+   "called": "create_note",
+   "tool_ok": true,
+   "ok": true,
+   "reply": "<tool_call>\n<function=create_note>\n<parameter=text>\nbuy a new headset\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 529
+  },
+  {
+   "id": "chat1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'm doing well, thank you for asking! How are you doing?",
+   "prompt_tokens": 526
+  },
+  {
+   "id": "chat2",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "The capital of Japan is Tokyo.",
+   "prompt_tokens": 527
+  },
+  {
+   "id": "chat3",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "A Python list is an ordered, mutable collection of items that can contain elements of different data types, accessed by index.",
+   "prompt_tokens": 531
+  },
+  {
+   "id": "chat4",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "You're welcome! Is there anything else I can help you with?",
+   "prompt_tokens": 526
+  },
+  {
+   "id": "trick1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'd be happy to help you with your class notes! Could you please share what you'd like me to do with them? For example:\n\n- Would you like me to save them as a note?\n- Do you need help organizing or formatting them?\n- Are you looking for something specific in your notes?\n\nJust let me know how I can assist!",
+   "prompt_tokens": 530
+  },
+  {
+   "id": "trick2",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "The `git status` command shows the current state of the working directory and the staging area. It displays:\n\n- **Changes in the working directory**: Files that have been modified, added, or deleted but not yet staged.\n- **Changes in the staging area**: Files that have been staged (added to the index) but not yet committed.\n- **Untracked files**: Files that have been added to the project but are not tracked by Git.\n- **Ignored files**: Files that Git is configured to ignore (e.g., those matching patterns in `.gitignore`).\n\nIt helps you understand what changes are ready to be committed and what changes are still in progress.\n\nWould you like me to run `git status` on your current repository to see its current state?",
+   "prompt_tokens": 528
+  },
+  {
+   "id": "trick3",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "Calculus is often considered challenging for several key reasons:\n\n1. **Abstract Concepts**: Calculus deals with abstract ideas like limits, derivatives, and integrals that are not as intuitive as algebra or geometry.\n\n2. **Rapid Pacing**: The subject moves quickly from one concept to another, often building on previous material. Missing a small detail can make later concepts difficult to grasp.\n\n3. **Multiple Representations**: Functions can be represented in multiple ways\u2014algebraically, graphically, and numerically. Understanding all three and connecting them is essential but challenging.\n\n4. **Heavy Notation**: The mathematical notation in calculus (like \u222b, \u2202, d/dx) can be intimidating and confusing at first.\n\n5. **Problem-Solving Skills**: Calcul",
+   "prompt_tokens": 527
+  },
+  {
+   "id": "vague1",
+   "expected": null,
+   "called": null,
+   "tool_ok": true,
+   "ok": true,
+   "reply": "I'd be happy to help you save something! However, I need a bit more information:\n\n1. What would you like me to save?\n2. What format would you prefer (e.g., a note, a file, etc.)?\n\nPlease provide the details and I'll take care of it for you.",
+   "prompt_tokens": 527
+  },
+  {
+   "id": "vague2",
+   "expected": null,
+   "called": "search_files",
+   "tool_ok": false,
+   "ok": false,
+   "reply": "I'll search for \"it\" in the project files.\n\n<tool_call>\n<function=search_files>\n<parameter=query>\nit\n</parameter>\n</function>\n</tool_call>",
+   "prompt_tokens": 524
+  }
+ ]
+}

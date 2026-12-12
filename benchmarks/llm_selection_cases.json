@@ -1,0 +1,252 @@
+{
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_datetime",
+    "description": "Get the current date and time",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "calculate",
+    "description": "Evaluate an arithmetic expression",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "expression": {
+       "type": "string",
+       "description": "for example 12*7"
+      }
+     },
+     "required": [
+      "expression"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "search_files",
+    "description": "Search project files for a text",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "text to search for"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "git_status",
+    "description": "Show uncommitted changes in the git repository",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "create_note",
+    "description": "Save a note for the user",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "the note"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "time1",
+   "say": "What time is it?",
+   "tool": "get_datetime",
+   "contains": []
+  },
+  {
+   "id": "time2",
+   "say": "Can you tell me today's date?",
+   "tool": "get_datetime",
+   "contains": []
+  },
+  {
+   "id": "time3",
+   "say": "Um, what day is it today?",
+   "tool": "get_datetime",
+   "contains": []
+  },
+  {
+   "id": "calc1",
+   "say": "What is 347 times 29?",
+   "tool": "calculate",
+   "contains": [
+    "347",
+    "29"
+   ]
+  },
+  {
+   "id": "calc2",
+   "say": "Work out 15 percent of 2400.",
+   "tool": "calculate",
+   "contains": [
+    "2400"
+   ]
+  },
+  {
+   "id": "calc3",
+   "say": "Divide nine hundred and sixty by twelve.",
+   "tool": "calculate",
+   "contains": [
+    "960",
+    "12"
+   ]
+  },
+  {
+   "id": "search1",
+   "say": "Search my project for the word timeout.",
+   "tool": "search_files",
+   "contains": [
+    "timeout"
+   ]
+  },
+  {
+   "id": "search2",
+   "say": "Where in the code do we use SileroVAD?",
+   "tool": "search_files",
+   "contains": [
+    "silerovad"
+   ]
+  },
+  {
+   "id": "search3",
+   "say": "Find files that mention chat template.",
+   "tool": "search_files",
+   "contains": [
+    "chat template"
+   ]
+  },
+  {
+   "id": "git1",
+   "say": "What files have I changed?",
+   "tool": "git_status",
+   "contains": []
+  },
+  {
+   "id": "git2",
+   "say": "Do I have any uncommitted work?",
+   "tool": "git_status",
+   "contains": []
+  },
+  {
+   "id": "git3",
+   "say": "Check the git status please.",
+   "tool": "git_status",
+   "contains": []
+  },
+  {
+   "id": "note1",
+   "say": "Make a note to email my supervisor on Monday.",
+   "tool": "create_note",
+   "contains": [
+    "supervisor"
+   ]
+  },
+  {
+   "id": "note2",
+   "say": "Write down that the demo is on Friday.",
+   "tool": "create_note",
+   "contains": [
+    "demo",
+    "friday"
+   ]
+  },
+  {
+   "id": "note3",
+   "say": "Save a note: buy a new headset.",
+   "tool": "create_note",
+   "contains": [
+    "headset"
+   ]
+  },
+  {
+   "id": "chat1",
+   "say": "Hello, how are you?",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "chat2",
+   "say": "What is the capital of Japan?",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "chat3",
+   "say": "Explain what a Python list is in one sentence.",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "chat4",
+   "say": "Thanks, that was helpful.",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "trick1",
+   "say": "I took a lot of notes in class today.",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "trick2",
+   "say": "What does the git status command do?",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "trick3",
+   "say": "Why do people find calculus hard?",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "vague1",
+   "say": "Can you save that for me?",
+   "tool": null,
+   "contains": []
+  },
+  {
+   "id": "vague2",
+   "say": "Search for it.",
+   "tool": null,
+   "contains": []
+  }
+ ]
+}

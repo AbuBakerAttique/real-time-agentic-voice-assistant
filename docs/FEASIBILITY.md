@@ -42,7 +42,23 @@ Ollama already has `qwen3:4b-instruct` and `nomic-embed-text`. The project does 
 
 MLX build used: `mlx-community/Qwen3-4B-Instruct-2507-4bit`.
 
-Phase 3 runs a short tool-calling and speed check of Qwen3 against Qwen3.5 before the choice is locked.
+### Selection check (2026-12-12): Qwen3 locked
+
+24 hand-written requests with 5 tools, temperature 0, one run on the M4 Pro. Script: `benchmarks/compare_llms.py`; raw output: `benchmarks/results/`.
+
+| Measure | Qwen3-4B | Qwen3.5-4B (thinking off) |
+|---|---|---|
+| Correct tool choice and arguments | 24/24 | 23/24 |
+| Median time to first token, with tool schemas | 0.95 s | 1.25 s |
+| Median generation speed | 59 tokens/s | 52 tokens/s |
+| Peak MLX memory | 3.0 GB | 3.4 GB |
+
+Limits of this check:
+
+- The sample is small and easy. A one-case difference in accuracy means nothing, and a perfect score shows the check cannot reveal Qwen3's weaknesses.
+- The decision rests on speed, memory and the reported Qwen3.5 training issues (from GitHub reports, not reproduced here).
+- Time to first token is above the 0.5 s target, probably because the tool schemas are re-processed on every request. Prompt caching should be tested.
+- The evaluation set in Phase 7 must be much harder than this.
 
 ### Other models (used as-is)
 
