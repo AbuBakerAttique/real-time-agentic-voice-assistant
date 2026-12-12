@@ -33,9 +33,31 @@ The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.m
 
 ## Planned architecture
 
-```
-Microphone → Voice activity detection → Speech-to-text → LLM + tools → Text-to-speech → Speaker
-              (Silero)                   (Whisper)        (Qwen3, LangGraph)  (Kokoro)
+This is the target design. Today each model runs on its own; the connections between them are not built yet.
+
+```mermaid
+flowchart LR
+  subgraph Browser["Web interface (React)"]
+    Mic([Microphone])
+    Spk([Speaker])
+  end
+
+  subgraph Mac["Backend: everything runs locally on the Mac"]
+    VAD[Silero VAD<br/>is someone speaking?]
+    STT[Whisper<br/>speech to text]
+    Agent[Agent<br/>LangGraph]
+    LLM[Qwen3-4B<br/>to be fine-tuned]
+    TTS[Kokoro<br/>text to speech]
+    Tools[Tools<br/>with permissions]
+    Memory[(Memory<br/>SQLite + Qdrant)]
+  end
+
+  Mic --> VAD --> STT --> Agent
+  Agent <--> LLM
+  Agent <--> Tools
+  Agent <--> Memory
+  Agent --> TTS --> Spk
+  VAD -. user interrupts .-> TTS
 ```
 
 Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
