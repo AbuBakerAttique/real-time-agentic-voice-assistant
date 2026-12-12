@@ -62,6 +62,56 @@ flowchart LR
 
 Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## How one conversation turn will work
+
+Planned behaviour, including interruption ("barge-in"): if you start talking while it is speaking, it stops and listens.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Listening: start
+  Listening --> Thinking: you stop speaking
+  Thinking --> AwaitingApproval: sensitive action
+  AwaitingApproval --> Thinking: you approve or deny
+  Thinking --> Speaking: first audio ready
+  Speaking --> Listening: finished, or you interrupt
+```
+
+## How it will decide what to do
+
+The model only proposes a tool call. Code validates it and enforces permissions.
+
+```mermaid
+flowchart TD
+  Say([What you said]) --> Decide{Model decides}
+  Decide -->|no tool needed| Reply([Spoken reply])
+  Decide -->|unclear| Ask([Asks you to clarify])
+  Decide -->|tool call| Valid{Arguments valid?}
+  Valid -->|no| Decide
+  Valid -->|yes| Risk{Sensitive action?}
+  Risk -->|yes| Approve{You approve?}
+  Risk -->|no| Run[Run tool with a time limit]
+  Approve -->|yes| Run
+  Approve -->|no| Decide
+  Run -->|result or error| Decide
+```
+
+## How fine-tuning will be tested
+
+Both models answer the same frozen test set, which is written before any training data so it cannot leak into training.
+
+```mermaid
+flowchart LR
+  Test[(Frozen test set)]
+  Data[(Training data)] --> Train[QLoRA fine-tuning]
+  Base[Qwen3-4B] --> Train
+  Train --> Tuned[VoiceAgent-4B-v1]
+  Base --> Eval[Same evaluation]
+  Tuned --> Eval
+  Test --> Eval
+  Eval --> Result([Comparison of accuracy,<br/>task completion and latency])
+```
+
 ## Models
 
 | Role | Model | Licence |
@@ -81,13 +131,10 @@ Requirements: Apple Silicon Mac, [Homebrew](https://brew.sh), about 5 GB of free
 ```bash
 git clone https://github.com/AbuBakerAttique/real-time-agentic-voice-assistant.git
 cd real-time-agentic-voice-assistant
-
-brew install uv ffmpeg espeak-ng
-uv sync                                    # Python 3.12 environment
-uv run python scripts/download_models.py   # about 3-4 GB, one time only
+./scripts/setup_macos.sh
 ```
 
-Add `--with-comparison` to the download command to also fetch Qwen3.5-4B (about 3 GB), used to compare candidate models.
+The script installs the system libraries and Python environment, downloads the models (about 3-4 GB, one time only) and runs the tests. Add `--with-comparison` to also fetch Qwen3.5-4B (about 3 GB).
 
 Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
