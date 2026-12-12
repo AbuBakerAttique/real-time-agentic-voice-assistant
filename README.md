@@ -18,7 +18,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Architecture and roadmap | ✅ Done |
 | Python environment with locked dependencies | ✅ Done |
 | Model download script with pinned revisions | ✅ Done |
-| Offline smoke tests for each model | 🔨 Next |
+| Offline smoke tests for each model | ✅ Done |
 | Basic voice conversation | ⬜ Planned |
 | Latency benchmarks | ⬜ Planned |
 | Tool calling | ⬜ Planned |
@@ -66,6 +66,15 @@ uv run python scripts/download_models.py   # about 3-4 GB, one time only
 Add `--with-comparison` to the download command to also fetch Qwen3.5-4B (about 3 GB), used to compare candidate models.
 
 Developed on a MacBook Pro M4 Pro with 24 GB of memory.
+
+## Try the models
+
+```bash
+uv run pytest                                              # tests, with network access blocked for model tests
+uv run python scripts/try_model.py tts "Hello there"       # text to speech
+uv run python scripts/try_model.py stt                     # transcribe that audio
+uv run python scripts/try_model.py tool "Save a note to call Sam"
+```
 
 ## Tech stack
 
