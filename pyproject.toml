@@ -23,6 +23,8 @@ dependencies = [
     "en-core-web-sm; sys_platform == 'darwin'",
 ]
 
+[project.scripts]
+voiceagent = "voiceagent.__main__:main"
 
 [dependency-groups]
 dev = ["pytest", "pytest-asyncio", "ruff"]

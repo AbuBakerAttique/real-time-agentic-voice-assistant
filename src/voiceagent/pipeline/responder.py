@@ -15,6 +15,7 @@ class ReplyStats:
     first_token_s: float = 0.0  # time to first token: what the user waits for
     total_s: float = 0.0
     tokens: int = 0
+    text: str = ""
 
     @property
     def tokens_per_s(self) -> float:
@@ -27,11 +28,13 @@ async def stream_reply(
     conversation: Conversation,
     user_text: str,
     stats: ReplyStats | None = None,
+    commit: bool = True,
 ) -> AsyncIterator[str]:
     """Yield reply text piece by piece (one token each), as the model produces it.
 
     The turn is stored in the conversation only if the reply finishes. If generation
-    fails or the caller stops early, the history is left as it was.
+    fails or the caller stops early, the history is left as it was. With commit=False
+    the caller stores it, e.g. only after the reply has also been spoken.
     """
     stats = stats if stats is not None else ReplyStats()
     messages = conversation.messages_for(user_text)
@@ -45,4 +48,6 @@ async def stream_reply(
             stats.tokens += 1
             yield piece
     stats.total_s = time.perf_counter() - start
-    conversation.commit(user_text, "".join(pieces).strip())
+    stats.text = "".join(pieces).strip()
+    if commit:
+        conversation.commit(user_text, stats.text)

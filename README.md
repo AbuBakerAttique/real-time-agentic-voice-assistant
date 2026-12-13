@@ -138,6 +138,17 @@ The script installs the system libraries and Python environment, downloads the m
 
 Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
+## Talk to it
+
+Use headphones: the assistant does not listen while it speaks, but laptop speakers can
+still leak into the microphone. macOS asks for microphone permission on the first run.
+
+```bash
+uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop
+uv run python scripts/chat.py              # type instead of speaking
+uv run python scripts/listen.py            # see what the voice activity detector hears
+```
+
 ## Try the models
 
 ```bash

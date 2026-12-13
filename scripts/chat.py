@@ -1,11 +1,9 @@
-"""Talk to the local assistant, by keyboard or by voice, and hear the replies.
+"""Type to the local assistant and hear (or only read) the replies.
 
-uv run python scripts/chat.py                  # type; /reset clears history, /quit ends
-uv run python scripts/chat.py --voice          # speak: mic -> VAD -> Whisper -> LLM -> Kokoro
-uv run python scripts/chat.py --mute           # print replies only, no speech
+uv run python scripts/chat.py           # type; /reset clears history, /quit ends
+uv run python scripts/chat.py --mute    # print replies only, no speech
 
-Use headphones with --voice. The microphone is ignored while the assistant thinks and
-speaks (half-duplex), so it does not answer itself; interrupting it comes in Phase 13.
+Useful to test the LLM and TTS without the microphone. To talk by voice: uv run voiceagent
 
 After each reply: time to first token, to first sentence and to first audio (all from
 the end of your message), and how many turns are remembered.
@@ -88,55 +86,7 @@ async def keyboard_chat(assistant: Assistant) -> None:
             await assistant.answer(text)
 
 
-async def voice_chat(assistant: Assistant, settings: Settings) -> None:
-    from voiceagent.audio.microphone import Microphone
-    from voiceagent.pipeline.listener import detect_turns
-    from voiceagent.stt.filters import rejection_reason
-    from voiceagent.stt.whisper import WhisperSTT
-    from voiceagent.vad.endpointer import Endpointer, Utterance
-    from voiceagent.vad.silero import SileroVAD
-
-    stt = WhisperSTT(settings)
-    await run_mlx(stt.warm_up)
-    vad = SileroVAD(settings)
-    endpointer = Endpointer.from_settings(settings, frame_size=vad.frame_size)
-    utterances: asyncio.Queue[Utterance] = asyncio.Queue(maxsize=1)
-    busy = asyncio.Event()  # set while transcribing, thinking or speaking
-
-    async def handle_turns() -> None:
-        while True:
-            utterance = await utterances.get()
-            try:
-                t = await run_mlx(stt.transcribe_detailed, utterance.audio)
-                if reason := rejection_reason(t):
-                    print(f"  [ignored ({reason}): {t.text!r}]")
-                    continue
-                print(f"you> {t.text}  [Whisper {t.processing_s * 1000:.0f} ms]")
-                await assistant.answer(t.text)
-            except Exception:
-                log.exception("Whisper failed; listening again")
-            finally:
-                # Whatever the mic picked up meanwhile is thrown away.
-                endpointer.reset()
-                vad.reset()
-                busy.clear()
-                print("listening...")
-
-    print("Listening. Speak, then pause. Ctrl+C to stop.\n")
-    worker = asyncio.create_task(handle_turns())
-    try:
-        async with Microphone(vad.sample_rate, vad.frame_size, settings.input_device) as mic:
-            async for event in detect_turns(mic, vad, endpointer):
-                if busy.is_set():
-                    continue  # half-duplex: not listening while busy
-                if isinstance(event, Utterance):
-                    busy.set()
-                    utterances.put_nowait(event)
-    finally:
-        worker.cancel()
-
-
-async def main_async(voice: bool, mute: bool) -> None:
+async def main_async(mute: bool) -> None:
     from voiceagent.llm.engine import LLMEngine
 
     settings = Settings()
@@ -154,23 +104,18 @@ async def main_async(voice: bool, mute: bool) -> None:
             tts = await run_tts(KokoroTTS, settings)
             await run_tts(tts.synthesize, "Warm up.")
             speaker = await stack.enter_async_context(Speaker(tts.sample_rate))
-        assistant = Assistant(llm, conversation, tts, speaker)
-        if voice:
-            await voice_chat(assistant, settings)
-        else:
-            await keyboard_chat(assistant)
+        await keyboard_chat(Assistant(llm, conversation, tts, speaker))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--voice", action="store_true", help="speak instead of typing")
     parser.add_argument("--mute", action="store_true", help="print replies without speaking")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="\n%(levelname)s %(name)s: %(message)s")
     with contextlib.suppress(KeyboardInterrupt, EOFError):
-        asyncio.run(main_async(args.voice, args.mute))
+        asyncio.run(main_async(args.mute))
 
 
 if __name__ == "__main__":

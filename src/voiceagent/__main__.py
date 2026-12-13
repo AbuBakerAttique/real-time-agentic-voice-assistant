@@ -1,0 +1,144 @@
+"""Run the voice assistant in the terminal.
+
+uv run voiceagent                    # talk; Ctrl+C to stop (use headphones)
+uv run voiceagent --fail-once llm    # make one stage fail on the first turn, to check
+                                     # that the assistant logs it and keeps listening
+"""
+
+import argparse
+import asyncio
+import contextlib
+import logging
+import statistics
+
+from voiceagent.core.settings import Settings, enforce_offline
+
+STAGES = ("stt", "llm", "tts")
+STATE_LABELS = {"listening": "listening...", "thinking": "thinking...", "speaking": "speaking..."}
+
+
+def fail_once(obj, method: str, stage: str) -> None:
+    """Replace obj.method so that its first call raises. For the forced-error test."""
+    original = getattr(obj, method)
+    fired = False
+
+    def wrapper(*args, **kwargs):
+        nonlocal fired
+        if not fired:
+            fired = True
+            raise RuntimeError(f"injected {stage} failure (--fail-once {stage})")
+        return original(*args, **kwargs)
+
+    setattr(obj, method, wrapper)
+
+
+def print_summary(turns) -> None:
+    answered = [t for t in turns if t.answered]
+    errors = [t.error for t in turns if t.error]
+    ignored = [t for t in turns if t.ignored]
+    print(
+        f"\nSession: {len(turns)} turns, {len(answered)} answered, "
+        f"{len(ignored)} ignored, {len(errors)} failed" + (f" {errors}" if errors else "")
+    )
+    if answered:
+
+        def ms(values):
+            return (
+                f"median {statistics.median(values) * 1000:.0f} ms, max {max(values) * 1000:.0f} ms"
+            )
+
+        print(f"  Whisper:      {ms([t.stt_s for t in answered])}")
+        print(f"  first token:  {ms([t.first_token_s for t in answered])}")
+        print(f"  first audio:  {ms([t.first_audio_s for t in answered])}")
+        print("  (measured from end-of-turn detection; the user stopped talking")
+        print("   end_silence_ms earlier. Too few turns for percentiles: see Phase 5.)")
+
+
+async def run(args) -> None:
+    from voiceagent.audio.microphone import Microphone
+    from voiceagent.audio.speaker import Speaker
+    from voiceagent.core.workers import run_mlx, run_tts
+    from voiceagent.llm.conversation import Conversation
+    from voiceagent.llm.engine import LLMEngine
+    from voiceagent.llm.prompts import VOICE_SYSTEM_PROMPT
+    from voiceagent.pipeline.assistant import VoiceAssistant
+    from voiceagent.stt.whisper import WhisperSTT
+    from voiceagent.tts.kokoro import KokoroTTS
+    from voiceagent.vad.endpointer import Endpointer
+    from voiceagent.vad.silero import SileroVAD
+
+    settings = Settings()
+    print("Loading models (Whisper, LLM, Kokoro, Silero)...")
+    stt = WhisperSTT(settings)
+    await run_mlx(stt.warm_up)
+    llm = await run_mlx(LLMEngine, settings)
+    await run_mlx(llm.warm_up)
+    tts = await run_tts(KokoroTTS, settings)
+    await run_tts(tts.synthesize, "Warm up.")
+    vad = SileroVAD(settings)
+    endpointer = Endpointer.from_settings(settings, frame_size=vad.frame_size)
+
+    if args.fail_once:
+        target = {
+            "stt": (stt, "transcribe_detailed"),
+            "llm": (llm, "stream"),
+            "tts": (tts, "synthesize"),
+        }
+        fail_once(*target[args.fail_once], args.fail_once)
+        print(f"The {args.fail_once} stage will fail on the first turn.")
+
+    def show_text(who: str, text: str) -> None:
+        print(f"  {who:>9}: {text}")
+
+    def show_turn(turn) -> None:
+        if turn.ignored:
+            print(f"  (ignored: {turn.ignored}, heard {turn.user_text!r})")
+        elif turn.error:
+            print(f"  ({turn.error} failed, turn dropped)")
+        else:
+            print(
+                f"  [Whisper {turn.stt_s * 1000:.0f} ms,"
+                f" first token {turn.first_token_s * 1000:.0f} ms,"
+                f" first audio {turn.first_audio_s * 1000:.0f} ms,"
+                f" remembering {len(assistant.conversation.turns)} turns]"
+            )
+
+    async with (
+        Speaker(tts.sample_rate) as speaker,
+        Microphone(vad.sample_rate, vad.frame_size, settings.input_device) as mic,
+    ):
+        assistant = VoiceAssistant(
+            stt,
+            llm,
+            tts,
+            speaker,
+            Conversation(VOICE_SYSTEM_PROMPT, max_turns=settings.history_turns),
+            on_state=lambda state: print(STATE_LABELS[state]),
+            on_text=show_text,
+            on_turn=show_turn,
+        )
+        print("Ready. Speak, then pause. Ctrl+C to stop.\n")
+        try:
+            await assistant.run(mic, vad, endpointer)
+        finally:
+            print_summary(assistant.turns)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="voiceagent", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--fail-once", choices=STAGES, help="inject one failure in this stage")
+    parser.add_argument("-v", "--verbose", action="store_true", help="show info-level logs")
+    args = parser.parse_args()
+    enforce_offline()
+    logging.basicConfig(
+        level=logging.INFO if args.verbose else logging.WARNING,
+        format="  %(levelname)s %(name)s: %(message)s",
+    )
+    with contextlib.suppress(KeyboardInterrupt):
+        asyncio.run(run(args))
+
+
+if __name__ == "__main__":
+    main()

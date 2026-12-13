@@ -9,16 +9,19 @@ So while Kokoro turns sentence 1 into audio and the speaker plays it, the LLM is
 already writing sentence 2. The user hears the start of the reply after roughly
 "time to first sentence + time to synthesise it", not after the whole reply.
 
-A TaskGroup runs the two tasks: if either fails, the other is cancelled and the error
-reaches the caller, which logs it and goes back to listening.
+A TaskGroup runs the two tasks: if either fails, the other is cancelled, playback
+stops, and a StageError ("llm" or "tts") reaches the caller, which logs it and goes
+back to listening.
 """
 
 import asyncio
 import time
 from collections.abc import Callable
+from contextlib import aclosing
 from dataclasses import dataclass, field
 
 from voiceagent.audio.speaker import Speaker
+from voiceagent.core.errors import StageError
 from voiceagent.core.workers import run_tts
 from voiceagent.llm.conversation import Conversation
 from voiceagent.llm.engine import LLMEngine
@@ -44,6 +47,7 @@ async def respond_aloud(
     user_text: str,
     stats: SpokenReplyStats | None = None,
     on_sentence: Callable[[str], None] | None = None,
+    on_first_audio: Callable[[], None] | None = None,
 ) -> SpokenReplyStats:
     stats = stats if stats is not None else SpokenReplyStats()
     sentences: asyncio.Queue[str | None] = asyncio.Queue()
@@ -57,13 +61,17 @@ async def respond_aloud(
     async def write() -> None:
         chunker = SentenceChunker()
         try:
-            async for piece in stream_reply(llm, conversation, user_text, stats.llm):
-                for sentence in chunker.push(piece):
-                    emit(sentence)
+            reply = stream_reply(llm, conversation, user_text, stats.llm, commit=False)
+            async with aclosing(reply) as pieces:
+                async for piece in pieces:
+                    for sentence in chunker.push(piece):
+                        emit(sentence)
             # A one-sentence reply has no space after its final dot, so it only
             # comes out here, when the reply ends.
             for sentence in chunker.flush():
                 emit(sentence)
+        except Exception as error:
+            raise StageError("llm", error) from error
         finally:
             sentences.put_nowait(None)
 
@@ -72,19 +80,34 @@ async def respond_aloud(
             if on_sentence is not None:
                 on_sentence(sentence)
             t = time.perf_counter()
-            audio = await run_tts(tts.synthesize, sentence)
+            try:
+                audio = await run_tts(tts.synthesize, sentence)
+            except Exception as error:
+                raise StageError("tts", error) from error
             stats.tts_s.append(time.perf_counter() - t)
             stats.sentences += 1
+            speaker.play(audio)
             if not stats.first_audio_s:
                 stats.first_audio_s = time.perf_counter() - start
-            speaker.play(audio)
+                if on_first_audio is not None:
+                    on_first_audio()
 
     try:
         async with asyncio.TaskGroup() as group:
             group.create_task(write())
             group.create_task(speak())
         await speaker.drained()
-    except BaseException:
-        speaker.stop()  # do not keep talking after a failure or cancellation
+    except BaseExceptionGroup as group:
+        speaker.stop()  # do not keep talking after a failure
+        # Re-raise the stage error itself, so callers can simply `except StageError`.
+        stage_errors = [e for e in group.exceptions if isinstance(e, StageError)]
+        if stage_errors:
+            raise stage_errors[0] from stage_errors[0].__cause__
         raise
+    except BaseException:
+        speaker.stop()  # cancelled, e.g. Ctrl+C
+        raise
+    # Only now, with the whole reply written and played, does the turn enter the
+    # history: the model must not believe the user heard something they did not.
+    conversation.commit(user_text, stats.llm.text)
     return stats

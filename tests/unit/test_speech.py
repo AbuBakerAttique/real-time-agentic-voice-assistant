@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from voiceagent.core.errors import StageError
 from voiceagent.llm.conversation import Conversation
 from voiceagent.pipeline.speech import respond_aloud
 
@@ -59,10 +60,24 @@ async def test_reply_is_spoken_sentence_by_sentence():
 
 async def test_tts_failure_stops_playback_and_reaches_caller():
     tts, speaker = FakeTTS(fail_on="Second one."), FakeSpeaker()
-    with pytest.raises(ExceptionGroup) as info:
+    with pytest.raises(StageError) as info:
         await respond_aloud(FakeLLM("First one. Second one."), tts, speaker, Conversation("s"), "q")
-    assert info.group_contains(RuntimeError, match="TTS crashed")
+    assert info.value.stage == "tts"
+    assert "TTS crashed" in str(info.value.__cause__)
     assert speaker.stopped
+
+
+async def test_llm_failure_is_reported_as_llm_stage():
+    class BrokenLLM:
+        def stream(self, messages):
+            yield "Half a sen"
+            raise MemoryError("Metal out of memory")
+
+    conversation = Conversation("s")
+    with pytest.raises(StageError) as info:
+        await respond_aloud(BrokenLLM(), FakeTTS(), FakeSpeaker(), conversation, "q")
+    assert info.value.stage == "llm"
+    assert conversation.turns == []
 
 
 async def test_single_sentence_reply_records_first_sentence_time():
@@ -70,3 +85,16 @@ async def test_single_sentence_reply_records_first_sentence_time():
         FakeLLM("Paris."), FakeTTS(), FakeSpeaker(), Conversation("s"), "Capital of France?"
     )
     assert stats.first_sentence_s > 0
+
+
+async def test_tts_failure_after_llm_finished_does_not_save_the_turn():
+    conversation = Conversation("s")
+    with pytest.raises(StageError):
+        await respond_aloud(
+            FakeLLM("Only one sentence."),
+            FakeTTS(fail_on="Only one sentence."),
+            FakeSpeaker(),
+            conversation,
+            "q",
+        )
+    assert conversation.turns == []
