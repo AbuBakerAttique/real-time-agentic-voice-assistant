@@ -33,6 +33,8 @@ class Microphone:
         self.max_queued_frames = max_queued_frames
         self.dropped_frames = 0
         self.overflows = 0
+        self.frames = 0
+        self.peak = 0.0
         self._queue: asyncio.Queue[np.ndarray] | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
         self._stream: sd.InputStream | None = None
@@ -83,3 +85,11 @@ class Microphone:
             if self.dropped_frames == 1:
                 log.warning("Audio consumer is too slow; dropping old microphone frames")
         self._queue.put_nowait(frame)
+        self.frames += 1
+        self.peak = max(self.peak, float(np.abs(frame).max()))
+        if self.frames == 32 and self.peak == 0.0:  # one second of exact zeros
+            log.warning(
+                "The microphone gives only exact zeros. macOS has probably blocked it: "
+                "System Settings > Privacy & Security > Microphone, allow your terminal "
+                "or VS Code, then restart it."
+            )

@@ -1,4 +1,4 @@
-"""Real Silero VAD plus the endpointer on synthetic speech surrounded by silence."""
+"""Real Silero VAD, endpointer and Whisper on synthetic speech surrounded by silence."""
 
 import numpy as np
 import pytest
@@ -10,8 +10,10 @@ enforce_offline()
 pytestmark = [
     pytest.mark.models,
     pytest.mark.skipif(
-        not (Settings().models_dir / "kokoro-82m").exists()
-        or not (Settings().models_dir / "silero-vad").exists(),
+        not all(
+            (Settings().models_dir / name).exists()
+            for name in ("kokoro-82m", "silero-vad", "whisper-small")
+        ),
         reason="model weights not downloaded",
     ),
 ]
@@ -64,3 +66,28 @@ def test_noise_alone_gives_nothing():
     rng = np.random.default_rng(1)
     noise = (rng.standard_normal(16_000 * 10) * 0.02).astype(np.float32)
     assert endpoint(noise) == []
+
+
+def test_utterance_transcribes_and_passes_the_filter(sentence):
+    from voiceagent.stt.filters import rejection_reason
+    from voiceagent.stt.whisper import WhisperSTT
+    from voiceagent.vad.endpointer import Utterance
+
+    silence = np.zeros(16_000, dtype=np.float32)
+    (utterance,) = [
+        e
+        for e in endpoint(np.concatenate([silence, sentence, silence]))
+        if isinstance(e, Utterance)
+    ]
+    t = WhisperSTT().transcribe_detailed(utterance.audio)
+    assert "weather" in t.text.lower() and "london" in t.text.lower()
+    assert rejection_reason(t) is None
+
+
+def test_whisper_on_noise_is_rejected():
+    from voiceagent.stt.filters import rejection_reason
+    from voiceagent.stt.whisper import WhisperSTT
+
+    rng = np.random.default_rng(2)
+    noise = (rng.standard_normal(16_000 * 2) * 0.02).astype(np.float32)
+    assert rejection_reason(WhisperSTT().transcribe_detailed(noise)) is not None

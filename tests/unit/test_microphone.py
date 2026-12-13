@@ -50,3 +50,17 @@ async def test_slow_consumer_drops_oldest_frames():
         mic._put(np.full(512, i, dtype=np.float32))
     assert mic.dropped_frames == 2
     assert [(await anext(mic))[0] for _ in range(4)] == [2, 3, 4, 5]
+
+
+async def test_one_second_of_zeros_warns_about_permission(caplog):
+    mic = make_mic()
+    for _ in range(32):
+        mic._put(np.zeros(512, dtype=np.float32))
+    assert "blocked" in caplog.text
+
+
+async def test_real_audio_does_not_warn(caplog):
+    mic = make_mic()
+    for _ in range(32):
+        mic._put(np.full(512, 0.01, dtype=np.float32))
+    assert "blocked" not in caplog.text
