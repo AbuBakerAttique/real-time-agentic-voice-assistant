@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** The design is complete, the environment is set up and the pretrained models download locally. The assistant itself is not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. Tools, memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -21,7 +21,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Offline smoke tests for each model | ✅ Done |
 | Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
 | Continuous integration (lint and tests) | ✅ Done |
-| Basic voice conversation | ⬜ Planned |
+| Basic voice conversation (terminal) | ✅ Done |
 | Latency benchmarks | ⬜ Planned |
 | Tool calling | ⬜ Planned |
 | Dataset pipeline | ⬜ Planned |
@@ -31,9 +31,45 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 
 The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
+## What works today
+
+A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers the last 12 exchanges, so follow-up questions work.
+
+```mermaid
+flowchart LR
+  Mic([Microphone<br/>16 kHz]) --> VAD[Silero VAD<br/>+ end-of-turn detection]
+  VAD -->|utterance| STT[Whisper<br/>+ hallucination filter]
+  STT --> LLM[Qwen3-4B<br/>with conversation history]
+  LLM -->|tokens| Chunk[Sentence<br/>chunker]
+  Chunk -->|sentences| TTS[Kokoro]
+  TTS -->|audio queue| Spk([Speaker])
+```
+
+- **Streaming between the LLM and speech:** each sentence is turned into speech as soon as it is written, while the LLM writes the next one. The answer starts playing before the whole reply exists. Whisper itself transcribes each finished utterance as one batch; it is not a streaming model.
+- **Never blocks the microphone:** the models run on worker threads, and an asyncio event loop keeps reading audio.
+- **Recovers from failures:** if speech recognition, the LLM or text-to-speech fails, the error is logged, the turn is dropped and the assistant listens again. `uv run voiceagent --fail-once llm` demonstrates it.
+- **Ignores non-speech:** a 2-minute test of silence and typing produced no replies.
+
+**First measurements** (one 11-turn session on the M4 Pro, not a benchmark; times start when the end of the user's turn is detected, which is 0.7 s after they stop talking):
+
+| Stage | Median | Max |
+|---|---|---|
+| Whisper transcript | 140 ms | 156 ms |
+| LLM first token | 690 ms | 989 ms |
+| First audio | 1,057 ms | 1,239 ms |
+
+Proper benchmarks with p50 and p95 over at least 30 samples come next.
+
+**Current limitations**
+
+- Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
+- Time to first token grows with the conversation (434 ms at turn 1, 989 ms at turn 11 in that session), because the whole history is processed again each turn. Reusing the cache of earlier turns is the next optimisation to try.
+- The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
+- No tools, no long-term memory, English only.
+
 ## Planned architecture
 
-This is the target design. Today each model runs on its own; the connections between them are not built yet.
+This is the target design. The voice pipeline above is built; the agent, tools, memory, interruption and web interface are not.
 
 ```mermaid
 flowchart LR
@@ -64,7 +100,7 @@ Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 ## How one conversation turn will work
 
-Planned behaviour, including interruption ("barge-in"): if you start talking while it is speaking, it stops and listens.
+Listening, thinking and speaking work today. Approval of sensitive actions and interruption ("barge-in": if you start talking while it is speaking, it stops and listens) are planned.
 
 ```mermaid
 stateDiagram-v2
@@ -160,8 +196,8 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, MLX.
-**Planned:** MLX-LM (QLoRA), LangGraph, MCP, FastAPI, SQLite, Qdrant, MLflow, React, TypeScript.
+**In use:** Python 3.12, uv, asyncio, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
+**Planned:** QLoRA fine-tuning with MLX-LM, LangGraph, MCP, FastAPI, SQLite, Qdrant, MLflow, React, TypeScript.
 
 ## Privacy
 
