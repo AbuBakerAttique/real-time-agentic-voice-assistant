@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     temperature: float = 0.7
     history_turns: int = 12
 
+    input_device: int | str | None = None  # None: system default microphone
+
     vad_threshold: float = 0.5
     end_silence_ms: int = 700
     min_speech_ms: int = 250
