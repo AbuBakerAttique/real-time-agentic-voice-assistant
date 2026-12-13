@@ -86,6 +86,11 @@ class Endpointer:
     def _frames(self, ms: float) -> int:
         return max(1, round(ms / self.frame_ms))
 
+    def reset(self) -> None:
+        """Forget everything, including the pre-roll (e.g. after the assistant spoke)."""
+        self._pre_roll.clear()
+        self._reset()
+
     def _reset(self) -> None:
         self.speaking = False
         self._frames_buf: list[np.ndarray] = []
