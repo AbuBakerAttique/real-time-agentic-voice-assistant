@@ -8,13 +8,52 @@ uv run voiceagent --fail-once llm    # make one stage fail on the first turn, to
 import argparse
 import asyncio
 import contextlib
+import io
 import logging
 import statistics
+import warnings
 
-from voiceagent.core.settings import Settings, enforce_offline
+from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
 
 STAGES = ("stt", "llm", "tts")
 STATE_LABELS = {"listening": "listening...", "thinking": "thinking...", "speaking": "speaking..."}
+
+
+LOG_FILE = PROJECT_ROOT / "logs" / "voiceagent.log"
+
+
+class OneLineFormatter(logging.Formatter):
+    """Leaves out tracebacks; they go to the log file only."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        record = logging.makeLogRecord(record.__dict__)
+        record.exc_info = record.exc_text = record.stack_info = None
+        return super().format(record)
+
+
+def setup_logging(verbose: bool) -> None:
+    """One line per problem on screen; full details, with tracebacks, in the log file.
+
+    The log file stays on this machine (logs/ is git-ignored). It holds no audio, but
+    with -v it holds transcripts of ignored speech, so it counts as personal data.
+    """
+    LOG_FILE.parent.mkdir(exist_ok=True)
+    level = logging.INFO if verbose else logging.WARNING
+    screen = logging.StreamHandler()
+    screen.setFormatter(OneLineFormatter("  %(levelname)s %(name)s: %(message)s"))
+    file = logging.FileHandler(LOG_FILE, encoding="utf-8")
+    file.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.setLevel(level)
+    root.addHandler(screen)
+    root.addHandler(file)
+    # Third-party libraries stay quiet unless something is wrong.
+    for name in ("httpx", "urllib3", "huggingface_hub", "phonemizer", "numba"):
+        logging.getLogger(name).setLevel(logging.WARNING)
+    # Printed by Kokoro's dependencies on load; it is about their code, not ours.
+    warnings.filterwarnings(
+        "ignore", message=".*torch.jit.script.*is deprecated", category=FutureWarning
+    )
 
 
 def fail_once(obj, method: str, stage: str) -> None:
@@ -36,10 +75,14 @@ def print_summary(turns) -> None:
     answered = [t for t in turns if t.answered]
     errors = [t.error for t in turns if t.error]
     ignored = [t for t in turns if t.ignored]
+    cancelled = [t for t in turns if t.cancelled]
     print(
         f"\nSession: {len(turns)} turns, {len(answered)} answered, "
-        f"{len(ignored)} ignored, {len(errors)} failed" + (f" {errors}" if errors else "")
+        f"{len(ignored)} ignored, {len(errors)} failed"
+        + (f" {errors}" if errors else "")
+        + (f", {len(cancelled)} cut off by Ctrl+C" if cancelled else "")
     )
+    print(f"Error details: {LOG_FILE.relative_to(PROJECT_ROOT)}")
     if answered:
 
         def ms(values):
@@ -73,8 +116,11 @@ async def run(args) -> None:
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
     await run_mlx(llm.warm_up)
-    tts = await run_tts(KokoroTTS, settings)
-    await run_tts(tts.synthesize, "Warm up.")
+    # mlx-audio prints "Creating new KokoroPipeline..." on first use. Nothing else
+    # prints during start-up, so hiding stdout for these two calls hides only that.
+    with contextlib.redirect_stdout(io.StringIO()):
+        tts = await run_tts(KokoroTTS, settings)
+        await run_tts(tts.synthesize, "Warm up.")
     vad = SileroVAD(settings)
     endpointer = Endpointer.from_settings(settings, frame_size=vad.frame_size)
 
@@ -132,10 +178,7 @@ def main() -> None:
     parser.add_argument("-v", "--verbose", action="store_true", help="show info-level logs")
     args = parser.parse_args()
     enforce_offline()
-    logging.basicConfig(
-        level=logging.INFO if args.verbose else logging.WARNING,
-        format="  %(levelname)s %(name)s: %(message)s",
-    )
+    setup_logging(args.verbose)
     with contextlib.suppress(KeyboardInterrupt):
         asyncio.run(run(args))
 

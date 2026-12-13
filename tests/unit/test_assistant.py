@@ -189,3 +189,61 @@ async def test_speech_while_busy_is_ignored():
     await run_loop(assistant, pattern, turns_expected=1)
     await asyncio.sleep(0.5)
     assert len(assistant.turns) == 1
+
+
+async def test_cancelled_turn_is_recorded_as_cancelled_not_answered():
+    class HangingSTT(FakeSTT):
+        def transcribe_detailed(self, audio):
+            import time
+
+            time.sleep(0.2)
+            return super().transcribe_detailed(audio)
+
+    turns_reported = []
+    assistant, states = make(stt=HangingSTT(["hello"]))
+    assistant._on_turn = turns_reported.append
+    task = asyncio.create_task(assistant.handle_utterance(utterance()))
+    await asyncio.sleep(0.05)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert assistant.turns[-1].cancelled and not assistant.turns[-1].answered
+    assert turns_reported == []  # nothing printed after cancellation
+
+
+async def test_stopping_the_loop_waits_for_the_turn_in_progress():
+    class SlowSTT(FakeSTT):
+        def transcribe_detailed(self, audio):
+            import time
+
+            time.sleep(0.2)
+            return super().transcribe_detailed(audio)
+
+    assistant, _ = make(stt=SlowSTT(["hello"]))
+    task = asyncio.create_task(assistant.run(FakeMic(speech_then_pause()), FakeVAD(), Endpointer()))
+    for _ in range(200):
+        await asyncio.sleep(0.01)
+        if assistant.state == State.THINKING:
+            break
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    # When run() has returned, the turn has already been wound down and recorded.
+    assert len(assistant.turns) == 1 and assistant.turns[0].cancelled
+
+
+def test_screen_log_has_no_traceback():
+    import logging
+
+    from voiceagent.__main__ import OneLineFormatter
+
+    try:
+        raise RuntimeError("boom")
+    except RuntimeError:
+        import sys
+
+        record = logging.LogRecord("x", logging.ERROR, "", 0, "stt failed", None, sys.exc_info())
+    screen = OneLineFormatter("%(message)s").format(record)
+    full = logging.Formatter("%(message)s").format(record)
+    assert screen == "stt failed"
+    assert "Traceback" in full and "boom" in full

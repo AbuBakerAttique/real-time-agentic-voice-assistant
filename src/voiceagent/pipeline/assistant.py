@@ -16,6 +16,7 @@ one turn went wrong.
 """
 
 import asyncio
+import contextlib
 import logging
 import time
 from collections.abc import Callable
@@ -49,6 +50,7 @@ class TurnRecord:
     reply: str = ""
     ignored: str | None = None  # why the transcript was not answered
     error: str | None = None  # the stage that failed
+    cancelled: bool = False  # stopped part-way, e.g. by Ctrl+C
     stt_s: float = 0.0
     first_token_s: float = 0.0
     first_audio_s: float = 0.0
@@ -56,7 +58,7 @@ class TurnRecord:
 
     @property
     def answered(self) -> bool:
-        return not self.ignored and not self.error
+        return not self.ignored and not self.error and not self.cancelled
 
 
 class VoiceAssistant:
@@ -101,11 +103,15 @@ class VoiceAssistant:
         except Exception as error:
             record.error = "pipeline"
             log.exception("Unexpected failure (%s); back to listening", error)
+        except asyncio.CancelledError:
+            record.cancelled = True
+            raise
         finally:
             record.total_s = time.perf_counter() - start
             self.turns.append(record)
-            self._set_state(State.LISTENING)
-        self._on_turn(record)
+            if not record.cancelled:
+                self._on_turn(record)
+                self._set_state(State.LISTENING)
         return record
 
     async def _answer(self, utterance: Utterance, record: TurnRecord, start: float) -> None:
@@ -163,4 +169,8 @@ class VoiceAssistant:
                     self._set_state(State.THINKING)
                     pending.put_nowait(event)
         finally:
+            # Wait for the turn in progress to wind down (stop playback, free the GPU)
+            # so nothing runs or prints after the caller has moved on.
             worker.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await worker
