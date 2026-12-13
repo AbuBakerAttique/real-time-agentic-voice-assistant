@@ -1,0 +1,48 @@
+"""Stream the LLM's reply to a user message and record the finished turn."""
+
+import time
+from collections.abc import AsyncIterator
+from contextlib import aclosing
+from dataclasses import dataclass
+
+from voiceagent.core.workers import stream_mlx
+from voiceagent.llm.conversation import Conversation
+from voiceagent.llm.engine import LLMEngine
+
+
+@dataclass
+class ReplyStats:
+    first_token_s: float = 0.0  # time to first token: what the user waits for
+    total_s: float = 0.0
+    tokens: int = 0
+
+    @property
+    def tokens_per_s(self) -> float:
+        generating = self.total_s - self.first_token_s
+        return (self.tokens - 1) / generating if self.tokens > 1 and generating > 0 else 0.0
+
+
+async def stream_reply(
+    llm: LLMEngine,
+    conversation: Conversation,
+    user_text: str,
+    stats: ReplyStats | None = None,
+) -> AsyncIterator[str]:
+    """Yield reply text piece by piece (one token each), as the model produces it.
+
+    The turn is stored in the conversation only if the reply finishes. If generation
+    fails or the caller stops early, the history is left as it was.
+    """
+    stats = stats if stats is not None else ReplyStats()
+    messages = conversation.messages_for(user_text)
+    pieces: list[str] = []
+    start = time.perf_counter()
+    async with aclosing(stream_mlx(lambda: llm.stream(messages))) as tokens:
+        async for piece in tokens:
+            if not pieces:
+                stats.first_token_s = time.perf_counter() - start
+            pieces.append(piece)
+            stats.tokens += 1
+            yield piece
+    stats.total_s = time.perf_counter() - start
+    conversation.commit(user_text, "".join(pieces).strip())

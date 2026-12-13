@@ -20,6 +20,7 @@ class LLMEngine:
         messages: list[dict],
         tools: list[dict] | None = None,
         temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> Iterator[str]:
         """Yield the reply piece by piece as tokens are generated."""
         from mlx_lm import stream_generate
@@ -33,10 +34,14 @@ class LLMEngine:
             self.model,
             self.tokenizer,
             prompt,
-            max_tokens=self.settings.max_tokens,
+            max_tokens=max_tokens or self.settings.max_tokens,
             sampler=make_sampler(temp=temp),
         ):
             yield response.text
+
+    def warm_up(self) -> None:
+        """Compile the kernels now, not on the user's first turn."""
+        self.generate([{"role": "user", "content": "Hi"}], max_tokens=2)
 
     def generate(self, messages: list[dict], **kwargs) -> str:
         return "".join(self.stream(messages, **kwargs))
