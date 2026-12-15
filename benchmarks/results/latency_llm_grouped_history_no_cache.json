@@ -1,0 +1,478 @@
+{
+ "environment": {
+  "date": "2026-12-15T10:19",
+  "commit": "f0f97b4",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "battery",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "label": "grouped_history_no_cache",
+ "summary": {
+  "first_token_ms": {
+   "n": 48,
+   "p50": 906.6,
+   "p95": 1318.7,
+   "max": 1439.5
+  },
+  "mean_first_token_ms_by_turn": {
+   "1": 253,
+   "4": 501,
+   "8": 867,
+   "12": 1222,
+   "13": 1334,
+   "14": 1072,
+   "16": 1249
+  },
+  "tokens_per_s": {
+   "n": 48,
+   "p50": 85.4,
+   "p95": 88.4,
+   "max": 89.8,
+   "min": 82.1
+  },
+  "max_prompt_tokens": 964,
+  "peak_mlx_memory_gb": 3.24
+ },
+ "samples": [
+  {
+   "conversation": 0,
+   "turn": 1,
+   "prompt_tokens": 158,
+   "first_token_ms": 252.2,
+   "tokens": 50,
+   "tokens_per_s": 89.8,
+   "reply": "The tallest mountain in Europe is Mount Elbrus. It's located in the Caucasus Mountains, on the border between Russia and Georgia. It stands at 18,510 feet (5,642 meters) tall."
+  },
+  {
+   "conversation": 0,
+   "turn": 2,
+   "prompt_tokens": 223,
+   "first_token_ms": 337.8,
+   "tokens": 24,
+   "tokens_per_s": 87.3,
+   "reply": "Mount Elbrus is located in Russia. It's in the Caucasus Mountains, near the border with Georgia."
+  },
+  {
+   "conversation": 0,
+   "turn": 3,
+   "prompt_tokens": 264,
+   "first_token_ms": 421.3,
+   "tokens": 38,
+   "tokens_per_s": 88.4,
+   "reply": "Climbing Mount Elbrus typically takes 5 to 10 days, depending on the route and experience level. Most people spend about 7 days for a standard ascent."
+  },
+  {
+   "conversation": 0,
+   "turn": 4,
+   "prompt_tokens": 321,
+   "first_token_ms": 467.9,
+   "tokens": 36,
+   "tokens_per_s": 87.9,
+   "reply": "Pack warm layers, waterproof gear, hiking boots, a good sleeping bag, and a first-aid kit. Also bring sunscreen, a hat, and enough food and water."
+  },
+  {
+   "conversation": 0,
+   "turn": 5,
+   "prompt_tokens": 370,
+   "first_token_ms": 565.4,
+   "tokens": 32,
+   "tokens_per_s": 85.9,
+   "reply": "Yes, it can be dangerous due to cold, altitude, and snow. Always climb with a guide and proper preparation. Stay safe and know your limits."
+  },
+  {
+   "conversation": 0,
+   "turn": 6,
+   "prompt_tokens": 419,
+   "first_token_ms": 659.3,
+   "tokens": 34,
+   "tokens_per_s": 86.0,
+   "reply": "The best time to climb Mount Elbrus is in June or July. The weather is usually clear and stable, with fewer storms. Avoid winter or early spring."
+  },
+  {
+   "conversation": 0,
+   "turn": 7,
+   "prompt_tokens": 471,
+   "first_token_ms": 717.6,
+   "tokens": 43,
+   "tokens_per_s": 85.1,
+   "reply": "At the top of Mount Elbrus, temperatures can drop to -20\u00b0F (-29\u00b0C) or colder, especially in winter. Even in summer, it can feel very cold at the summit."
+  },
+  {
+   "conversation": 0,
+   "turn": 8,
+   "prompt_tokens": 529,
+   "first_token_ms": 785.9,
+   "tokens": 47,
+   "tokens_per_s": 87.4,
+   "reply": "Altitude sickness happens when your body can't adjust to high elevations. Symptoms include headache, nausea, dizziness, and fatigue. It can be serious if not treated. Stay hydrated, climb slowly, and descend if needed."
+  },
+  {
+   "conversation": 0,
+   "turn": 9,
+   "prompt_tokens": 591,
+   "first_token_ms": 877.1,
+   "tokens": 37,
+   "tokens_per_s": 83.4,
+   "reply": "People prevent altitude sickness by acclimatizing slowly, drinking plenty of water, and avoiding alcohol. Medication like Diamox can help, but always consult a doctor first."
+  },
+  {
+   "conversation": 0,
+   "turn": 10,
+   "prompt_tokens": 643,
+   "first_token_ms": 987.2,
+   "tokens": 35,
+   "tokens_per_s": 84.4,
+   "reply": "Yes, it's strongly recommended to have a guide for climbing Mount Elbrus. They know the route, can handle emergencies, and ensure your safety at high altitude."
+  },
+  {
+   "conversation": 0,
+   "turn": 11,
+   "prompt_tokens": 694,
+   "first_token_ms": 1016.4,
+   "tokens": 40,
+   "tokens_per_s": 85.3,
+   "reply": "A guide helps with route planning, checks your gear, leads you safely up the mountain, and monitors for signs of altitude sickness. They also know how to handle emergencies and ensure you stay safe."
+  },
+  {
+   "conversation": 0,
+   "turn": 12,
+   "prompt_tokens": 752,
+   "first_token_ms": 1111.0,
+   "tokens": 58,
+   "tokens_per_s": 85.6,
+   "reply": "A great easier mountain for beginners is Mount Rainier in the U.S. or the Swiss Alps peaks like the Matterhorn. But for a safer, more accessible option, try the peaks in the Pyrenees or the Italian Dolomites. Always start with a guided trek first."
+  },
+  {
+   "conversation": 0,
+   "turn": 13,
+   "prompt_tokens": 825,
+   "first_token_ms": 1219.5,
+   "tokens": 35,
+   "tokens_per_s": 83.6,
+   "reply": "Those mountains are lower, have better trails, and are often climbed with guides. They're less remote and have more support, making them safer and more manageable for beginners."
+  },
+  {
+   "conversation": 0,
+   "turn": 14,
+   "prompt_tokens": 661,
+   "first_token_ms": 984.2,
+   "tokens": 41,
+   "tokens_per_s": 85.4,
+   "reply": "You should be in good general fitness\u2014able to walk 5+ miles a day, carry a light pack, and handle elevation changes. Start with hiking and build endurance before attempting a mountain climb."
+  },
+  {
+   "conversation": 0,
+   "turn": 15,
+   "prompt_tokens": 718,
+   "first_token_ms": 1056.6,
+   "tokens": 46,
+   "tokens_per_s": 85.6,
+   "reply": "Start with 30 minutes of walking or light hiking 3\u20134 times a week. Add a 10-minute walk uphill once a week. Gradually increase distance and elevation. Include rest days and stay hydrated."
+  },
+  {
+   "conversation": 0,
+   "turn": 16,
+   "prompt_tokens": 781,
+   "first_token_ms": 1164.3,
+   "tokens": 35,
+   "tokens_per_s": 84.0,
+   "reply": "First, get a physical checkup and talk to a doctor about your fitness level. Then, start with short hikes and build your endurance over the next 6 weeks."
+  },
+  {
+   "conversation": 1,
+   "turn": 1,
+   "prompt_tokens": 158,
+   "first_token_ms": 254.6,
+   "tokens": 71,
+   "tokens_per_s": 88.6,
+   "reply": "A database index is like a bookmark in a book that helps you quickly find specific information without reading every page. It speeds up data retrieval by organizing the data in a way that makes searching faster. Think of it like an index at the back of a book\u2014instead of flipping through all the pages, you can jump straight to the section you need."
+  },
+  {
+   "conversation": 1,
+   "turn": 2,
+   "prompt_tokens": 245,
+   "first_token_ms": 382.7,
+   "tokens": 51,
+   "tokens_per_s": 88.1,
+   "reply": "An index makes queries faster because it allows the database to quickly locate the data it needs, instead of scanning every row in a table. It's like having a\u76ee\u5f55 that points directly to the page you want, saving time compared to reading every page."
+  },
+  {
+   "conversation": 1,
+   "turn": 3,
+   "prompt_tokens": 312,
+   "first_token_ms": 474.9,
+   "tokens": 31,
+   "tokens_per_s": 87.4,
+   "reply": "Yes, indexes slow down data insertion and updates because the database has to adjust the index every time data changes. They also take up extra storage space."
+  },
+  {
+   "conversation": 1,
+   "turn": 4,
+   "prompt_tokens": 358,
+   "first_token_ms": 555.1,
+   "tokens": 50,
+   "tokens_per_s": 87.6,
+   "reply": "Avoid using an index when you only read data occasionally and have very few queries, since updates might be slow and the index adds overhead. Also, if your queries are simple and rarely need fast lookups, the benefit might not outweigh the cost."
+  },
+  {
+   "conversation": 1,
+   "turn": 5,
+   "prompt_tokens": 423,
+   "first_token_ms": 649.7,
+   "tokens": 43,
+   "tokens_per_s": 86.2,
+   "reply": "A primary key is a unique identifier for each row in a table, ensuring no two rows have the same value. It helps organize and quickly locate data, like a unique address for each person in a list."
+  },
+  {
+   "conversation": 1,
+   "turn": 6,
+   "prompt_tokens": 484,
+   "first_token_ms": 749.8,
+   "tokens": 49,
+   "tokens_per_s": 85.3,
+   "reply": "A primary key uniquely identifies a row in one table, while a foreign key links a row in another table to that primary key, showing relationships between tables. It's like a student ID in one table connecting to a student record in another."
+  },
+  {
+   "conversation": 1,
+   "turn": 7,
+   "prompt_tokens": 551,
+   "first_token_ms": 830.5,
+   "tokens": 78,
+   "tokens_per_s": 87.6,
+   "reply": "Imagine a Customers table with a primary key of CustomerID, like 101, 102, etc. In the Orders table, you have a foreign key called CustomerID that links to the same ID in the Customers table. So when you see an order, you can quickly find which customer placed it\u2014just like a phone number connects to a person's name."
+  },
+  {
+   "conversation": 1,
+   "turn": 8,
+   "prompt_tokens": 644,
+   "first_token_ms": 966.9,
+   "tokens": 53,
+   "tokens_per_s": 85.4,
+   "reply": "A join combines data from two or more tables based on a related column, like linking customer and order data using a common ID. It lets you see all the info from both tables in one result, like showing a customer's name along with their order details."
+  },
+  {
+   "conversation": 1,
+   "turn": 9,
+   "prompt_tokens": 715,
+   "first_token_ms": 1079.7,
+   "tokens": 50,
+   "tokens_per_s": 84.7,
+   "reply": "The most common type of join is the INNER JOIN, which returns only the rows that have matching values in both tables. It's useful when you want to connect related data, like customers and their orders, and only show records where both exist."
+  },
+  {
+   "conversation": 1,
+   "turn": 10,
+   "prompt_tokens": 783,
+   "first_token_ms": 1158.4,
+   "tokens": 36,
+   "tokens_per_s": 83.3,
+   "reply": "With an INNER JOIN, rows that don\u2019t match in either table are excluded entirely. If you want to include unmatched rows, you\u2019d use a LEFT or RIGHT JOIN instead."
+  },
+  {
+   "conversation": 1,
+   "turn": 11,
+   "prompt_tokens": 833,
+   "first_token_ms": 1202.2,
+   "tokens": 48,
+   "tokens_per_s": 84.0,
+   "reply": "A transaction is a set of database operations that either all complete successfully or none do\u2014like a group of actions that must all happen together, or be rolled back if one fails. It ensures data stays consistent and no partial updates happen."
+  },
+  {
+   "conversation": 1,
+   "turn": 12,
+   "prompt_tokens": 896,
+   "first_token_ms": 1326.1,
+   "tokens": 51,
+   "tokens_per_s": 82.4,
+   "reply": "Banks need transactions to ensure that money moves safely and completely\u2014like transferring funds from one account to another. If one part fails, the whole transaction is rolled back, so no money is lost or duplicated. That keeps balances accurate and prevents errors."
+  },
+  {
+   "conversation": 1,
+   "turn": 13,
+   "prompt_tokens": 964,
+   "first_token_ms": 1439.5,
+   "tokens": 40,
+   "tokens_per_s": 82.1,
+   "reply": "To roll back means to undo all changes made during a transaction, returning the database to its previous state as if nothing happened. It\u2019s like pressing undo after making a mistake in a financial operation."
+  },
+  {
+   "conversation": 1,
+   "turn": 14,
+   "prompt_tokens": 752,
+   "first_token_ms": 1128.5,
+   "tokens": 50,
+   "tokens_per_s": 82.3,
+   "reply": "SQLite is great for simple apps and local storage, like note-taking or to-do lists, because it\u2019s lightweight, easy to set up, and runs without a separate server. It\u2019s perfect for apps that don\u2019t need a complex database system."
+  },
+  {
+   "conversation": 1,
+   "turn": 15,
+   "prompt_tokens": 818,
+   "first_token_ms": 1224.1,
+   "tokens": 37,
+   "tokens_per_s": 82.6,
+   "reply": "You\u2019d pick something bigger like PostgreSQL or MySQL when you need more users, complex queries, or data sharing across multiple devices or servers. SQLite works best for small, standalone apps."
+  },
+  {
+   "conversation": 1,
+   "turn": 16,
+   "prompt_tokens": 871,
+   "first_token_ms": 1304.9,
+   "tokens": 75,
+   "tokens_per_s": 82.7,
+   "reply": "We covered primary and foreign keys, which link related data like customers and orders. We learned about joins to combine data from tables, with INNER JOIN being the most common. We also explained transactions and rollback, which ensure data stays safe and consistent\u2014especially important in banks. And we saw that SQLite works well for simple apps, while bigger databases are better for complex needs."
+  },
+  {
+   "conversation": 2,
+   "turn": 1,
+   "prompt_tokens": 159,
+   "first_token_ms": 252.4,
+   "tokens": 23,
+   "tokens_per_s": 87.2,
+   "reply": "Sure! What kind of meal are you thinking of? Like something quick, or maybe a bit more involved?"
+  },
+  {
+   "conversation": 2,
+   "turn": 2,
+   "prompt_tokens": 197,
+   "first_token_ms": 344.7,
+   "tokens": 38,
+   "tokens_per_s": 85.0,
+   "reply": "Got it. Let me suggest a simple, balanced meal with vegetarian options and a few meat-based choices for the others. Would you like something like pasta or a main dish with sides?"
+  },
+  {
+   "conversation": 2,
+   "turn": 3,
+   "prompt_tokens": 250,
+   "first_token_ms": 399.1,
+   "tokens": 47,
+   "tokens_per_s": 86.7,
+   "reply": "How about a one-pan chicken and vegetable stir-fry with tofu and rice? It's quick, easy, and includes vegetarian options. The tofu and veggies are flavorful and can be served with a side of rice or noodles."
+  },
+  {
+   "conversation": 2,
+   "turn": 4,
+   "prompt_tokens": 312,
+   "first_token_ms": 481.2,
+   "tokens": 57,
+   "tokens_per_s": 88.3,
+   "reply": "You\u2019ll need: chicken breast, tofu, bell peppers, broccoli, carrots, garlic, soy sauce, olive oil, rice, and a splash of sesame oil. Just saut\u00e9 the veggies and tofu, add the chicken, and stir in the sauce. Serve over rice."
+  },
+  {
+   "conversation": 2,
+   "turn": 5,
+   "prompt_tokens": 384,
+   "first_token_ms": 562.8,
+   "tokens": 35,
+   "tokens_per_s": 87.2,
+   "reply": "About 30 minutes total. Prep the ingredients in 5, cook the stir-fry in 20, and serve the rest. Ready in no time!"
+  },
+  {
+   "conversation": 2,
+   "turn": 6,
+   "prompt_tokens": 437,
+   "first_token_ms": 648.2,
+   "tokens": 46,
+   "tokens_per_s": 87.1,
+   "reply": "Yes! You can prep the veggies and tofu ahead of time and store them in the fridge. Just reheat them when you're ready to cook the rest. The chicken can be cooked and cooled too, and stored separately."
+  },
+  {
+   "conversation": 2,
+   "turn": 7,
+   "prompt_tokens": 501,
+   "first_token_ms": 742.0,
+   "tokens": 28,
+   "tokens_per_s": 82.7,
+   "reply": "A simple green salad with vinegar dressing or steamed broccoli works great. Add a side of brown rice or jasmine rice for extra balance."
+  },
+  {
+   "conversation": 2,
+   "turn": 8,
+   "prompt_tokens": 552,
+   "first_token_ms": 849.1,
+   "tokens": 39,
+   "tokens_per_s": 84.0,
+   "reply": "No problem! Skip the coriander and use a bit of cumin or a pinch of turmeric instead for warmth and flavor. It will still taste great without the coriander."
+  },
+  {
+   "conversation": 2,
+   "turn": 9,
+   "prompt_tokens": 610,
+   "first_token_ms": 936.1,
+   "tokens": 59,
+   "tokens_per_s": 86.3,
+   "reply": "When the rice is done, it will be fluffy, not sticky, and water will be fully absorbed. The rice should feel soft but not mushy, and you can taste a small bit to check. It\u2019s usually ready when the steam stops and the rice is no longer bubbling."
+  },
+  {
+   "conversation": 2,
+   "turn": 10,
+   "prompt_tokens": 684,
+   "first_token_ms": 1022.7,
+   "tokens": 59,
+   "tokens_per_s": 86.1,
+   "reply": "How about a bowl of warm vanilla pudding with a sprinkle of cinnamon? It\u2019s quick, sweet, and pairs well with the meal. Just mix a few tablespoons of milk, sugar, and vanilla with a bit of cornstarch, then heat gently. Done in 10 minutes."
+  },
+  {
+   "conversation": 2,
+   "turn": 11,
+   "prompt_tokens": 759,
+   "first_token_ms": 1146.5,
+   "tokens": 48,
+   "tokens_per_s": 84.0,
+   "reply": "Absolutely! Just use a bit of cornstarch and milk instead of eggs. Heat the milk and cornstarch mixture slowly, add a splash of vanilla, and stir until smooth and creamy. No eggs needed\u2014just as good!"
+  },
+  {
+   "conversation": 2,
+   "turn": 12,
+   "prompt_tokens": 823,
+   "first_token_ms": 1229.2,
+   "tokens": 40,
+   "tokens_per_s": 85.3,
+   "reply": "Start with 2 tablespoons of sugar for the whole batch\u2014adjust to taste. You can reduce it to 1 tablespoon if you prefer less sweetness. It\u2019s mild and balanced with the vanilla."
+  },
+  {
+   "conversation": 2,
+   "turn": 13,
+   "prompt_tokens": 878,
+   "first_token_ms": 1343.3,
+   "tokens": 41,
+   "tokens_per_s": 85.0,
+   "reply": "Start with prepping the veggies and tofu\u2014chop them and set them aside. Then cook the rice while you prep the stir-fry. That way, everything is ready at the same time."
+  },
+  {
+   "conversation": 2,
+   "turn": 14,
+   "prompt_tokens": 709,
+   "first_token_ms": 1102.8,
+   "tokens": 45,
+   "tokens_per_s": 83.5,
+   "reply": "Keep it warm by placing the dish in a low-heat oven or a warm plate covered with foil. Just reheat it gently if needed, and it will stay warm for 20 to 30 minutes."
+  },
+  {
+   "conversation": 2,
+   "turn": 15,
+   "prompt_tokens": 770,
+   "first_token_ms": 1188.8,
+   "tokens": 54,
+   "tokens_per_s": 85.8,
+   "reply": "Let the food cool completely, then store it in an airtight container in the fridge for up to 4 days. For longer storage, freeze it in a sealed bag for up to 2 months. Just reheat gently when you're ready to eat."
+  },
+  {
+   "conversation": 2,
+   "turn": 16,
+   "prompt_tokens": 840,
+   "first_token_ms": 1277.3,
+   "tokens": 38,
+   "tokens_per_s": 84.5,
+   "reply": "In the fridge, they keep for up to 4 days. In the freezer, they\u2019ll last up to 2 months. Just reheat gently when you're ready to eat."
+  }
+ ]
+}

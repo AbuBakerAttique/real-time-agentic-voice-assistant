@@ -1,10 +1,13 @@
 """Short-term conversation memory: the messages sent to the LLM on every turn.
 
 An LLM has no memory between calls. "Context carries across turns" only because each
-request contains the earlier turns. That costs time: every extra token in the prompt
-has to be processed before the first reply token (time to first token). So only the
+request contains the earlier turns. A longer prompt takes longer to read, so at most the
 last `max_turns` user/assistant exchanges are kept. Long-term memory (facts that should
 survive a restart) is a different mechanism, built in Phase 12.
+
+When the limit is passed, a third of the turns is dropped at once. Dropping one per turn
+would change the start of every prompt, and the LLM engine could never reuse its cache
+of the earlier turns.
 
 A turn is committed only when its reply is complete. If the LLM fails half-way, the
 user's message is not stored either, so the history never holds a question without an
@@ -31,7 +34,8 @@ class Conversation:
 
     def commit(self, user_text: str, reply: str) -> None:
         self.turns.append((user_text, reply))
-        del self.turns[: -self.max_turns or None]
+        if len(self.turns) > self.max_turns:
+            del self.turns[: max(1, self.max_turns // 3)]
 
     def clear(self) -> None:
         self.turns.clear()

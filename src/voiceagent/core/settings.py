@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     max_tokens: int = 256
     temperature: float = 0.7
     history_turns: int = 12
+    prompt_cache: bool = True  # reuse the KV cache of earlier turns
 
     input_device: int | str | None = None  # None: system default microphone
 

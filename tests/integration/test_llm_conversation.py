@@ -37,3 +37,61 @@ async def test_follow_up_question_uses_earlier_turn():
     assert len(conversation.turns) == 2
     # Spoken style: no markdown.
     assert not any(mark in first + second for mark in ("**", "#", "- "))
+
+
+def test_prompt_cache_reuses_earlier_turns_and_gives_the_same_prediction():
+    """After reuse, early stop, and a changed history, the model must predict the same
+    as when it reads the whole prompt from scratch."""
+    import mlx.core as mx
+
+    from voiceagent.llm.conversation import Conversation
+    from voiceagent.llm.engine import LLMEngine
+
+    llm = LLMEngine(Settings(temperature=0.0))
+    chat = Conversation("Answer in one short sentence.")
+
+    def check(messages, expect_reuse: bool):
+        prompt = llm.tokenizer.apply_chat_template(
+            messages, add_generation_prompt=True, return_dict=False
+        )
+        fresh = llm.model(mx.array([prompt]))[0, -1]
+        cache, reused = llm._take_cache(prompt)
+        assert (reused > 20) == expect_reuse
+        assert cache[0].offset == reused
+        cached = llm.model(mx.array([prompt[reused:]]), cache=cache)[0, -1]
+        llm._keep_cache(cache, prompt)
+        assert mx.argmax(fresh).item() == mx.argmax(cached).item()
+
+    question = "What is the capital of Japan, and what is it known for?"
+    reply = llm.generate(chat.messages_for(question))
+    chat.commit(question, reply)
+    check(chat.messages_for("Name a tower there."), expect_reuse=True)
+
+    stream = llm.stream(chat.messages_for("Tell me a long story."))
+    for _ in range(5):
+        next(stream)
+    stream.close()  # like an interruption
+    check(chat.messages_for("Name a river there."), expect_reuse=True)
+
+    check([{"role": "user", "content": "Something else entirely."}], expect_reuse=False)
+
+
+def test_failed_generation_does_not_keep_the_cache(monkeypatch):
+    import mlx_lm
+
+    from voiceagent.llm.engine import LLMEngine
+
+    llm = LLMEngine(Settings(temperature=0.0))
+    messages = [{"role": "user", "content": "Say hello."}]
+    llm.generate(messages)
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("out of memory")
+        yield
+
+    with monkeypatch.context() as patch:
+        patch.setattr(mlx_lm, "stream_generate", broken)
+        with pytest.raises(RuntimeError):
+            llm.generate(messages)
+    assert llm._cache is None
+    assert llm.generate(messages)

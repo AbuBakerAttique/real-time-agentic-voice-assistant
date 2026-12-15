@@ -32,3 +32,15 @@ def test_clear():
     c.commit("q", "a")
     c.clear()
     assert c.turns == []
+
+
+def test_old_turns_are_dropped_in_groups_so_the_prompt_start_stays_stable():
+    c = Conversation("s", max_turns=12)
+    starts = []
+    for i in range(20):
+        c.commit(f"q{i}", f"a{i}")
+        starts.append(c.turns[0][0])
+        assert len(c.turns) <= 12
+    assert starts[:12] == ["q0"] * 12
+    assert starts[12:16] == ["q4"] * 4
+    assert starts[16:] == ["q8"] * 4
