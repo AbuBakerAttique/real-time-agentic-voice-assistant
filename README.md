@@ -22,7 +22,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
 | Continuous integration (lint and tests) | ✅ Done |
 | Basic voice conversation (terminal) | ✅ Done |
-| Latency benchmarks | ⬜ Planned |
+| Speech and latency benchmarks | 🔄 In progress: LLM and text-to-speech latency measured |
 | Tool calling | ⬜ Planned |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
@@ -33,7 +33,7 @@ The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.m
 
 ## What works today
 
-A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers the last 12 exchanges, so follow-up questions work.
+A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers up to 12 recent exchanges, so follow-up questions work.
 
 ```mermaid
 flowchart LR
@@ -50,20 +50,35 @@ flowchart LR
 - **Recovers from failures:** if speech recognition, the LLM or text-to-speech fails, the error is logged, the turn is dropped and the assistant listens again. `uv run voiceagent --fail-once llm` demonstrates it.
 - **Ignores non-speech:** a 2-minute test of silence and typing produced no replies.
 
-**First measurements** (one 11-turn session on the M4 Pro, not a benchmark; times start when the end of the user's turn is detected, which is 0.7 s after they stop talking):
+- **Reuses what the LLM has already read:** the KV cache is kept between turns, so only the new message is processed (prompt caching).
 
-| Stage | Median | Max |
+### Measurements so far
+
+**LLM first token, before and after prompt caching.** Three scripted 16-turn conversations, 48 replies, temperature 0, with the LLM running alone:
+
+| | Before | After |
 |---|---|---|
-| Whisper transcript | 140 ms | 156 ms |
-| LLM first token | 690 ms | 989 ms |
-| First audio | 1,057 ms | 1,239 ms |
+| p50 | 891 ms | 53 ms |
+| p95 | 1,387 ms | 582 ms |
 
-Proper benchmarks with p50 and p95 over at least 30 samples come next.
+Generation speed is about 85 tokens/s in both cases. Kokoro, also running alone, needs 169 ms (p50) and 297 ms (p95) per sentence over 60 sentences.
+
+Measured on an M4 Pro with 24 GB, on battery power. Raw results are in [benchmarks/results](benchmarks/results). To repeat them:
+
+```bash
+uv run python benchmarks/latency.py llm --label prompt_cache
+VOICEAGENT_PROMPT_CACHE=false uv run python benchmarks/latency.py llm --label no_cache
+uv run python benchmarks/latency.py tts
+```
+
+The "before" column was recorded before old turns were dropped in groups. That change alone made no real difference (p50 907 ms); it is there so the cache stays usable.
+
+**Full voice loop.** One live 11-turn session, recorded before prompt caching, so not a benchmark. Times start when the end of the user's turn is detected, 0.7 s after they stop talking. Whisper took 140 ms (median), and the first audio played after 1,057 ms (median) and 1,239 ms (worst). An end-to-end benchmark, speech recognition accuracy and a Whisper vs Parakeet comparison come next.
 
 **Current limitations**
 
 - Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
-- Time to first token grows with the conversation (434 ms at turn 1, 989 ms at turn 11 in that session), because the whole history is processed again each turn. Reusing the cache of earlier turns is the next optimisation to try.
+- Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
 - No tools, no long-term memory, English only.
 
