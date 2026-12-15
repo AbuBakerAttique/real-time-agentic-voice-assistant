@@ -1,0 +1,117 @@
+{
+ "environment": {
+  "date": "2026-12-15T10:48",
+  "commit": "f1ce76f",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "mains",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "clips": 533,
+ "speakers": 15,
+ "overall": {
+  "whisper": {
+   "wer": 25.51,
+   "interval_95": [
+    21.26,
+    29.7
+   ],
+   "substitutions": 897,
+   "deletions": 1183,
+   "insertions": 503,
+   "words": 10125,
+   "speech_rejected_by_filter": 6,
+   "ms": {
+    "n": 533,
+    "p50": 142.0,
+    "p95": 341.4,
+    "max": 1535.0
+   }
+  },
+  "parakeet": {
+   "wer": 17.33,
+   "interval_95": [
+    14.39,
+    20.78
+   ],
+   "substitutions": 634,
+   "deletions": 820,
+   "insertions": 301,
+   "words": 10125,
+   "speech_rejected_by_filter": 2,
+   "ms": {
+    "n": 533,
+    "p50": 50.5,
+    "p95": 169.5,
+    "max": 1165.7
+   }
+  }
+ },
+ "whisper_minus_parakeet_95": [
+  5.25,
+  11.83
+ ],
+ "by_accent": {
+  "Indian English": {
+   "speakers": 1,
+   "clips": 40,
+   "whisper": 19.7,
+   "parakeet": 12.8
+  },
+  "Indonesian": {
+   "speakers": 1,
+   "clips": 38,
+   "whisper": 20.9,
+   "parakeet": 13.4
+  },
+  "Irish English": {
+   "speakers": 1,
+   "clips": 37,
+   "whisper": 29.1,
+   "parakeet": 27.0
+  },
+  "Kenyan English": {
+   "speakers": 2,
+   "clips": 79,
+   "whisper": 25.4,
+   "parakeet": 18.2
+  },
+  "Latin American": {
+   "speakers": 2,
+   "clips": 58,
+   "whisper": 11.7,
+   "parakeet": 9.8
+  },
+  "Mainstream US English": {
+   "speakers": 2,
+   "clips": 77,
+   "whisper": 28.6,
+   "parakeet": 22.3
+  },
+  "Nigerian English": {
+   "speakers": 2,
+   "clips": 77,
+   "whisper": 37.1,
+   "parakeet": 17.0
+  },
+  "Romanian": {
+   "speakers": 1,
+   "clips": 40,
+   "whisper": 23.9,
+   "parakeet": 16.6
+  },
+  "Vietnamese": {
+   "speakers": 3,
+   "clips": 87,
+   "whisper": 28.2,
+   "parakeet": 19.8
+  }
+ }
+}

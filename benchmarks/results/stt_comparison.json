@@ -1,0 +1,287 @@
+{
+ "environment": {
+  "date": "2026-12-15T10:45",
+  "commit": "f1ce76f",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "mains",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "wer_percent": {
+  "clean": {
+   "whisper": {
+    "wer": 3.5,
+    "interval_95": [
+     2.92,
+     4.13
+    ],
+    "substitutions": 179,
+    "deletions": 23,
+    "insertions": 29,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 2.0,
+    "interval_95": [
+     1.51,
+     2.52
+    ],
+    "substitutions": 103,
+    "deletions": 19,
+    "insertions": 10,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    1.11,
+    1.9
+   ]
+  },
+  "kitchen 20 dB": {
+   "whisper": {
+    "wer": 3.57,
+    "interval_95": [
+     2.97,
+     4.23
+    ],
+    "substitutions": 180,
+    "deletions": 23,
+    "insertions": 33,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 1.94,
+    "interval_95": [
+     1.46,
+     2.46
+    ],
+    "substitutions": 100,
+    "deletions": 18,
+    "insertions": 10,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    1.24,
+    2.05
+   ]
+  },
+  "kitchen 10 dB": {
+   "whisper": {
+    "wer": 3.95,
+    "interval_95": [
+     3.35,
+     4.6
+    ],
+    "substitutions": 200,
+    "deletions": 26,
+    "insertions": 35,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 1.98,
+    "interval_95": [
+     1.49,
+     2.51
+    ],
+    "substitutions": 103,
+    "deletions": 18,
+    "insertions": 10,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    1.44,
+    2.5
+   ]
+  },
+  "kitchen 0 dB": {
+   "whisper": {
+    "wer": 4.81,
+    "interval_95": [
+     4.14,
+     5.54
+    ],
+    "substitutions": 246,
+    "deletions": 32,
+    "insertions": 40,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 2.07,
+    "interval_95": [
+     1.63,
+     2.58
+    ],
+    "substitutions": 110,
+    "deletions": 17,
+    "insertions": 10,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    2.24,
+    3.22
+   ]
+  },
+  "cafeteria 20 dB": {
+   "whisper": {
+    "wer": 3.78,
+    "interval_95": [
+     3.2,
+     4.37
+    ],
+    "substitutions": 193,
+    "deletions": 24,
+    "insertions": 33,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 1.92,
+    "interval_95": [
+     1.45,
+     2.46
+    ],
+    "substitutions": 101,
+    "deletions": 18,
+    "insertions": 8,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    1.41,
+    2.31
+   ]
+  },
+  "cafeteria 10 dB": {
+   "whisper": {
+    "wer": 4.6,
+    "interval_95": [
+     3.9,
+     5.36
+    ],
+    "substitutions": 233,
+    "deletions": 33,
+    "insertions": 38,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 2.28,
+    "interval_95": [
+     1.75,
+     2.91
+    ],
+    "substitutions": 117,
+    "deletions": 23,
+    "insertions": 11,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    1.83,
+    2.85
+   ]
+  },
+  "cafeteria 0 dB": {
+   "whisper": {
+    "wer": 14.78,
+    "interval_95": [
+     12.85,
+     16.91
+    ],
+    "substitutions": 692,
+    "deletions": 138,
+    "insertions": 147,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "parakeet": {
+    "wer": 6.93,
+    "interval_95": [
+     5.79,
+     8.15
+    ],
+    "substitutions": 342,
+    "deletions": 74,
+    "insertions": 42,
+    "words": 6609,
+    "speech_rejected_by_filter": 0
+   },
+   "whisper_minus_parakeet_95": [
+    6.54,
+    9.3
+   ]
+  }
+ },
+ "noise_only": {
+  "whisper": {
+   "clips": 60,
+   "invented_text": 17,
+   "left_after_filter": 0
+  },
+  "parakeet": {
+   "clips": 60,
+   "invented_text": 17,
+   "left_after_filter": 17
+  }
+ },
+ "speed": {
+  "whisper": {
+   "clean_ms": {
+    "n": 320,
+    "p50": 153.8,
+    "p95": 260.5,
+    "max": 486.2
+   },
+   "clean_up_to_5_s_ms": {
+    "n": 129,
+    "p50": 125.8,
+    "p95": 151.7,
+    "max": 167.3
+   },
+   "all_speech_ms": {
+    "n": 2240,
+    "p50": 156.1,
+    "p95": 267.9,
+    "max": 1129.6
+   },
+   "peak_mlx_memory_gb": 1.46,
+   "power": "mains"
+  },
+  "parakeet": {
+   "clean_ms": {
+    "n": 320,
+    "p50": 69.8,
+    "p95": 172.5,
+    "max": 610.1
+   },
+   "clean_up_to_5_s_ms": {
+    "n": 129,
+    "p50": 44.7,
+    "p95": 72.4,
+    "max": 159.4
+   },
+   "all_speech_ms": {
+    "n": 2240,
+    "p50": 64.3,
+    "p95": 152.5,
+    "max": 610.1
+   },
+   "peak_mlx_memory_gb": 3.53,
+   "power": "mains"
+  }
+ }
+}

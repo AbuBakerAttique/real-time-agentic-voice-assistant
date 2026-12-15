@@ -87,3 +87,7 @@ frontend/dist/
 # --- Private working notes ---
 /CLAUDE.md
 /PROJECT_PROGRESS.md
+
+# --- Benchmark files that contain EdAcc transcripts (CC BY-SA); the summary is committed ---
+/benchmarks/results/stt_accents_whisper.json
+/benchmarks/results/stt_accents_parakeet.json

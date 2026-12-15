@@ -1,0 +1,511 @@
+{
+ "environment": {
+  "date": "2026-12-15T10:49",
+  "commit": "f1ce76f",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "mains",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "results": [
+  {
+   "noise": "kitchen",
+   "level": "as recorded",
+   "minutes": 5,
+   "utterances": 0,
+   "whisper": {
+    "would_be_answered": 0,
+    "texts": []
+   },
+   "parakeet": {
+    "would_be_answered": 0,
+    "texts": []
+   }
+  },
+  {
+   "noise": "kitchen",
+   "level": "raised",
+   "minutes": 5,
+   "utterances": 0,
+   "whisper": {
+    "would_be_answered": 0,
+    "texts": []
+   },
+   "parakeet": {
+    "would_be_answered": 0,
+    "texts": []
+   }
+  },
+  {
+   "noise": "cafeteria",
+   "level": "as recorded",
+   "minutes": 5,
+   "utterances": 30,
+   "whisper": {
+    "would_be_answered": 0,
+    "texts": [
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ]
+    ]
+   },
+   "parakeet": {
+    "would_be_answered": 17,
+    "texts": [
+     [
+      "I'm trying to",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "Which one is",
+      null
+     ],
+     [
+      "Yeah, we have to go to the",
+      null
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "That's the only thing",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Oh, you're just gonna do it.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "No free yeah.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "Yeah, one minute.",
+      null
+     ],
+     [
+      "I'm sorry, look at the",
+      null
+     ],
+     [
+      "That's what I'm saying.",
+      null
+     ],
+     [
+      "Okay so.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "And now if you can a couple of times you can extend the problem.",
+      null
+     ],
+     [
+      "But it's functions to do that.",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "noise": "cafeteria",
+   "level": "raised",
+   "minutes": 5,
+   "utterances": 24,
+   "whisper": {
+    "would_be_answered": 2,
+    "texts": [
+     [
+      "And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good. And you are not so good.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Thank you.",
+      "stock phrase"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "in the next video, we will do a different way. It is to be sure.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ]
+    ]
+   },
+   "parakeet": {
+    "would_be_answered": 8,
+    "texts": [
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah, yeah.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "Yeah.",
+      null
+     ],
+     [
+      "So if you're a manufacturer,",
+      null
+     ],
+     [
+      "Okay.",
+      null
+     ],
+     [
+      "I think.",
+      null
+     ],
+     [
+      "Uh",
+      null
+     ],
+     [
+      "Might be a little bit.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "",
+      "empty"
+     ],
+     [
+      "That's all.",
+      null
+     ],
+     [
+      "",
+      "empty"
+     ]
+    ]
+   }
+  }
+ ]
+}
