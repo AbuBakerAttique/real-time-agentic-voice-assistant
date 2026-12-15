@@ -1,4 +1,4 @@
-"""Speech-to-text with NVIDIA Parakeet TDT 0.6B v2 (English), the alternative to Whisper.
+"""Speech-to-text with NVIDIA Parakeet TDT 0.6B v2 (English), the default model.
 
 Same interface as WhisperSTT, and also batch: one finished utterance at a time.
 Whisper is an encoder-decoder that writes text like a small language model, which is why

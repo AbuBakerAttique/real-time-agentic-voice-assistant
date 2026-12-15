@@ -49,7 +49,7 @@ flowchart LR
   B --> C[Silero VAD]
   C --> D{End of turn?}
   D -- no --> E[Partial transcript<br/>optional]
-  D -- yes --> F[Whisper final transcript]
+  D -- yes --> F[Final transcript<br/>Parakeet]
   F --> G[Agent + LLM<br/>token stream]
   G --> H[Sentence chunker]
   H --> I[Kokoro TTS]
@@ -78,7 +78,7 @@ On barge-in, history stores only the part of the reply that was actually played,
 | Stage | Target |
 |---|---|
 | End-of-turn silence wait | 600 ms |
-| Whisper final transcript | 400 ms |
+| Final transcript | 400 ms |
 | LLM time to first token | 300 ms |
 | First sentence generated | 400 ms |
 | Kokoro first chunk | 300 ms |

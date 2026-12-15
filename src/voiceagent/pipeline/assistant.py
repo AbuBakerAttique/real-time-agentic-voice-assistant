@@ -1,7 +1,7 @@
 """The voice conversation loop: listening -> thinking -> speaking -> listening.
 
     LISTENING  mic -> VAD -> endpointer, waiting for a finished utterance
-    THINKING   Whisper, then the LLM until the first sentence has been synthesised
+    THINKING   speech to text, then the LLM until the first sentence has been synthesised
     SPEAKING   the reply plays; the LLM may still be writing later sentences
 
 Half-duplex: while THINKING or SPEAKING the microphone is still read (so its buffer
@@ -31,6 +31,7 @@ from voiceagent.pipeline.listener import detect_turns
 from voiceagent.pipeline.speech import respond_aloud
 from voiceagent.stt.filters import rejection_reason
 from voiceagent.vad.endpointer import Endpointer, Utterance
+from voiceagent.vad.loudness import LoudnessGate, speech_level
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +70,7 @@ class VoiceAssistant:
         tts,
         speaker: Speaker,
         conversation: Conversation,
+        loudness: LoudnessGate | None = None,
         on_state: Callable[[State], None] | None = None,
         on_text: Callable[[str, str], None] | None = None,  # (who, text)
         on_turn: Callable[[TurnRecord], None] | None = None,
@@ -78,6 +80,7 @@ class VoiceAssistant:
         self.tts = tts
         self.speaker = speaker
         self.conversation = conversation
+        self.loudness = loudness
         self._on_state = on_state
         self._on_text = on_text or (lambda who, text: None)
         self._on_turn = on_turn or (lambda record: None)
@@ -115,6 +118,11 @@ class VoiceAssistant:
         return record
 
     async def _answer(self, utterance: Utterance, record: TurnRecord, start: float) -> None:
+        level = speech_level(utterance.audio)
+        if self.loudness is not None and self.loudness.too_quiet(level):
+            record.ignored = "much quieter than you, probably a background voice"
+            log.info("Ignored at %.0f dB, user at %.0f dB", level, self.loudness.reference)
+            return
         try:
             transcript = await run_mlx(self.stt.transcribe_detailed, utterance.audio)
         except Exception as error:
@@ -125,6 +133,8 @@ class VoiceAssistant:
             record.ignored = reason
             log.info("Ignored transcript (%s): %r", reason, transcript.text)
             return
+        if self.loudness is not None:
+            self.loudness.learn(level)
         self._on_text("you", transcript.text)
 
         turns_before = len(self.conversation.turns)

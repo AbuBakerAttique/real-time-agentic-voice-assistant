@@ -90,7 +90,7 @@ def print_summary(turns) -> None:
                 f"median {statistics.median(values) * 1000:.0f} ms, max {max(values) * 1000:.0f} ms"
             )
 
-        print(f"  Whisper:      {ms([t.stt_s for t in answered])}")
+        print(f"  transcript:   {ms([t.stt_s for t in answered])}")
         print(f"  first token:  {ms([t.first_token_s for t in answered])}")
         print(f"  first audio:  {ms([t.first_audio_s for t in answered])}")
         print("  (measured from end-of-turn detection; the user stopped talking")
@@ -105,14 +105,15 @@ async def run(args) -> None:
     from voiceagent.llm.engine import LLMEngine
     from voiceagent.llm.prompts import VOICE_SYSTEM_PROMPT
     from voiceagent.pipeline.assistant import VoiceAssistant
-    from voiceagent.stt.whisper import WhisperSTT
+    from voiceagent.stt import load_stt
     from voiceagent.tts.kokoro import KokoroTTS
     from voiceagent.vad.endpointer import Endpointer
+    from voiceagent.vad.loudness import LoudnessGate
     from voiceagent.vad.silero import SileroVAD
 
     settings = Settings()
-    print("Loading models (Whisper, LLM, Kokoro, Silero)...")
-    stt = WhisperSTT(settings)
+    print("Loading models...")
+    stt = await run_mlx(load_stt, settings)
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
     await run_mlx(llm.warm_up)
@@ -138,12 +139,13 @@ async def run(args) -> None:
 
     def show_turn(turn) -> None:
         if turn.ignored:
-            print(f"  (ignored: {turn.ignored}, heard {turn.user_text!r})")
+            heard = f", heard {turn.user_text!r}" if turn.user_text else ""
+            print(f"  (ignored: {turn.ignored}{heard})")
         elif turn.error:
             print(f"  ({turn.error} failed, turn dropped)")
         else:
             print(
-                f"  [Whisper {turn.stt_s * 1000:.0f} ms,"
+                f"  [transcript {turn.stt_s * 1000:.0f} ms,"
                 f" first token {turn.first_token_s * 1000:.0f} ms,"
                 f" first audio {turn.first_audio_s * 1000:.0f} ms,"
                 f" remembering {len(assistant.conversation.turns)} turns]"
@@ -159,6 +161,7 @@ async def run(args) -> None:
             tts,
             speaker,
             Conversation(VOICE_SYSTEM_PROMPT, max_turns=settings.history_turns),
+            loudness=LoudnessGate(settings.background_margin_db),
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=show_text,
             on_turn=show_turn,

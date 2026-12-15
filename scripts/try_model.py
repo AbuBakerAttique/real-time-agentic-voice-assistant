@@ -11,7 +11,7 @@ uv run python scripts/try_model.py embed "I like Python" "Which language do I pr
 import argparse
 import time
 
-from voiceagent.core.settings import PROJECT_ROOT, enforce_offline
+from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
 
 enforce_offline()
 
@@ -72,9 +72,9 @@ def main() -> None:
             print(f"{i * 0.032:5.2f}s  {p:4.2f}  {'#' * int(p * 30)}")
 
     elif args.model == "stt":
-        from voiceagent.stt.whisper import WhisperSTT
+        from voiceagent.stt import load_stt
 
-        print("Whisper heard:", WhisperSTT().transcribe(load_audio()))
+        print("Heard:", load_stt(Settings()).transcribe(load_audio()))
 
     elif args.model in ("llm", "tool"):
         from voiceagent.llm.engine import LLMEngine

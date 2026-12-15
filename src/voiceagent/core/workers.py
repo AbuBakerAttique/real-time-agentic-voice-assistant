@@ -1,10 +1,10 @@
 """Worker threads for MLX (GPU) work.
 
-Whisper, the LLM and Kokoro block for tens to hundreds of milliseconds. Run on the
+Speech to text, the LLM and Kokoro block for tens to hundreds of milliseconds. Run on the
 event loop, they would stop the microphone from being read, so they run on worker
 threads instead:
 
-- "mlx": Whisper and the LLM. They never need to run at the same time.
+- "mlx": speech to text and the LLM. They never need to run at the same time.
 - "tts": Kokoro, so it can speak sentence 1 while the LLM still writes sentence 2.
 
 Measured once on the M4 Pro (2026-12-13): side by side, the LLM slowed from 1.30 s to

@@ -1,16 +1,16 @@
-"""Listen to the microphone and show what the VAD, the endpointer and Whisper decide.
+"""Listen to the microphone and show what the VAD, the endpointer and speech recognition decide.
 
 uv run python scripts/listen.py                 # run until Ctrl+C
 uv run python scripts/listen.py --seconds 120   # false-trigger test: stay silent, type
 uv run python scripts/listen.py --save          # keep each utterance in storage/utterances/
-uv run python scripts/listen.py --transcribe    # also run Whisper on every utterance
+uv run python scripts/listen.py --transcribe    # also run speech recognition on every utterance
 
 The live line shows the speech probability of the latest 32 ms frame. Every finished
 utterance prints its length; with --save it is written as a WAV so you can listen to
 where the endpointer cut it. Recordings stay on this machine and are git-ignored.
 
-With --transcribe, Whisper runs as a separate task fed by a queue, so the microphone
-keeps being read while Whisper works.
+With --transcribe, speech recognition runs as a separate task fed by a queue, so the microphone
+keeps being read while speech recognition works.
 """
 
 import argparse
@@ -35,18 +35,16 @@ log = logging.getLogger("listen")
 SAVE_DIR = PROJECT_ROOT / "storage" / "utterances"
 
 
-async def transcribe_utterances(queue: asyncio.Queue[Utterance], stats: dict) -> None:
+async def transcribe_utterances(stt, queue: asyncio.Queue[Utterance], stats: dict) -> None:
     from voiceagent.stt.filters import rejection_reason
-    from voiceagent.stt.whisper import WhisperSTT
 
-    stt = WhisperSTT()
     while True:
         utterance = await queue.get()
         try:
             t = await run_mlx(stt.transcribe_detailed, utterance.audio)
         except Exception:
             # A failed stage must not stop the assistant: log it and keep listening.
-            log.exception("Whisper failed on a %.1f s utterance", utterance.duration_s)
+            log.exception("speech recognition failed on a %.1f s utterance", utterance.duration_s)
             continue
         finally:
             queue.task_done()
@@ -75,11 +73,12 @@ async def listen(seconds: float | None, save: bool, transcribe: bool) -> None:
     queue: asyncio.Queue[Utterance] = asyncio.Queue()
     worker = None
     if transcribe:
-        from voiceagent.stt.whisper import WhisperSTT
+        from voiceagent.stt import load_stt
 
-        print("Loading Whisper...")
-        await run_mlx(WhisperSTT(settings).warm_up)
-        worker = asyncio.create_task(transcribe_utterances(queue, stats))
+        print("Loading the speech recognition model...")
+        stt = await run_mlx(load_stt, settings)
+        await run_mlx(stt.warm_up)
+        worker = asyncio.create_task(transcribe_utterances(stt, queue, stats))
 
     start = time.perf_counter()
 
@@ -138,7 +137,9 @@ def main() -> None:
     )
     parser.add_argument("--seconds", type=float, help="stop after this many seconds")
     parser.add_argument("--save", action="store_true", help="save utterances as WAV files")
-    parser.add_argument("--transcribe", action="store_true", help="run Whisper on utterances")
+    parser.add_argument(
+        "--transcribe", action="store_true", help="run speech recognition on utterances"
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="\n%(levelname)s %(name)s: %(message)s")
     with contextlib.suppress(KeyboardInterrupt):

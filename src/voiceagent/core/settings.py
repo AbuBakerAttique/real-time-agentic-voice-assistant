@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     models_dir: Path = PROJECT_ROOT / "models"
 
     llm_model: str = "qwen3-4b-instruct-4bit"
-    stt_model: str = "whisper-small"
+    stt_model: str = "parakeet-tdt-0.6b-v2"  # or "whisper-small"
     tts_model: str = "kokoro-82m"
     tts_voice: str = "af_heart"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     min_speech_ms: int = 250
     pre_roll_ms: int = 300
     max_utterance_s: float = 30.0
+    # Ignore speech this much quieter than the user's recent turns. 0 turns it off.
+    # 12 dB ignored 0 of 800 read and 4 of 533 conversational clips of the same speaker.
+    background_margin_db: float = 12.0
 
     def model_path(self, name: str) -> Path:
         path = self.models_dir / name

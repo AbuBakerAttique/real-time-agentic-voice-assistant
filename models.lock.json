@@ -3,6 +3,10 @@
     "repo": "mlx-community/Kokoro-82M-bf16",
     "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c"
   },
+  "parakeet-tdt-0.6b-v2": {
+    "repo": "mlx-community/parakeet-tdt-0.6b-v2",
+    "revision": "8ae155301e23d820d82aa60d24817c900e69e487"
+  },
   "qwen3-4b-instruct-4bit": {
     "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
     "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"

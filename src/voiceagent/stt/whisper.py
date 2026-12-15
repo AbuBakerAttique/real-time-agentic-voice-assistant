@@ -51,7 +51,7 @@ class WhisperSTT:
 
     def __init__(self, settings: Settings | None = None):
         settings = settings or Settings()
-        self.model_path = str(settings.model_path(settings.stt_model))
+        self.model_path = str(settings.model_path("whisper-small"))
 
     def warm_up(self) -> None:
         """Load the weights and compile the kernels now, not on the user's first turn."""

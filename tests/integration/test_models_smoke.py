@@ -35,7 +35,7 @@ def no_network():
 
 @pytest.fixture(scope="module")
 def speech():
-    """Kokoro speaks the sentence once; VAD and Whisper then listen to it."""
+    """Kokoro speaks the sentence once; VAD and speech recognition then listen to it."""
     from voiceagent.audio.resample import resample
     from voiceagent.tts.kokoro import KokoroTTS
 
@@ -63,10 +63,11 @@ def test_vad_separates_speech_from_silence(speech):
     assert max(vad.probabilities(np.zeros(16_000, dtype=np.float32))) < 0.2
 
 
-def test_stt_hears_what_tts_said(speech):
-    from voiceagent.stt.whisper import WhisperSTT
+@pytest.mark.parametrize("model", ["parakeet-tdt-0.6b-v2", "whisper-small"])
+def test_stt_hears_what_tts_said(speech, model):
+    from voiceagent.stt import load_stt
 
-    heard = WhisperSTT().transcribe(speech).lower()
+    heard = load_stt(Settings(stt_model=model)).transcribe(speech).lower()
     assert "note" in heard and "meeting" in heard and "tomorrow" in heard
 
 

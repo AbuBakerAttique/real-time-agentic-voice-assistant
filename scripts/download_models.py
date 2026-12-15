@@ -13,6 +13,11 @@ from voiceagent.core.settings import Settings  # noqa: E402
 # local name -> (repo, pinned revision, file patterns)
 MODELS: dict[str, tuple[str, str | None, list[str] | None]] = {
     "qwen3-4b-instruct-4bit": ("mlx-community/Qwen3-4B-Instruct-2507-4bit", None, None),
+    "parakeet-tdt-0.6b-v2": (
+        "mlx-community/parakeet-tdt-0.6b-v2",
+        "8ae155301e23d820d82aa60d24817c900e69e487",
+        None,
+    ),
     "whisper-small": ("mlx-community/whisper-small-mlx", None, None),
     "kokoro-82m": (
         "mlx-community/Kokoro-82M-bf16",

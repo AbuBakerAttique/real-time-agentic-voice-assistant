@@ -1,7 +1,7 @@
 {
  "environment": {
-  "date": "2026-12-15T10:49",
-  "commit": "f1ce76f",
+  "date": "2026-12-15T10:56",
+  "commit": "0d98744",
   "uncommitted_changes": true,
   "chip": "Apple M4 Pro",
   "memory_gb": 24,
@@ -506,6 +506,64 @@
      ]
     ]
    }
+  }
+ ],
+ "loudness_gate": [
+  {
+   "noise": "kitchen",
+   "db_quieter_than_user": 25,
+   "utterances": 0,
+   "answered_without_gate": 0,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "kitchen",
+   "db_quieter_than_user": 20,
+   "utterances": 0,
+   "answered_without_gate": 0,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "kitchen",
+   "db_quieter_than_user": 15,
+   "utterances": 0,
+   "answered_without_gate": 0,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "kitchen",
+   "db_quieter_than_user": 10,
+   "utterances": 0,
+   "answered_without_gate": 0,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "cafeteria",
+   "db_quieter_than_user": 25,
+   "utterances": 7,
+   "answered_without_gate": 5,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "cafeteria",
+   "db_quieter_than_user": 20,
+   "utterances": 29,
+   "answered_without_gate": 16,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "cafeteria",
+   "db_quieter_than_user": 15,
+   "utterances": 22,
+   "answered_without_gate": 12,
+   "answered_with_gate": 0
+  },
+  {
+   "noise": "cafeteria",
+   "db_quieter_than_user": 10,
+   "utterances": 19,
+   "answered_without_gate": 7,
+   "answered_with_gate": 7
   }
  ]
 }

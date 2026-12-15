@@ -22,7 +22,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
 | Continuous integration (lint and tests) | ✅ Done |
 | Basic voice conversation (terminal) | ✅ Done |
-| Speech and latency benchmarks | 🔄 In progress: LLM and text-to-speech latency measured |
+| Speech and latency benchmarks | 🔄 In progress: speech recognition accuracy, LLM and text-to-speech latency measured |
 | Tool calling | ⬜ Planned |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
@@ -38,17 +38,18 @@ A spoken conversation in the terminal: you speak, pause, and hear the answer. It
 ```mermaid
 flowchart LR
   Mic([Microphone<br/>16 kHz]) --> VAD[Silero VAD<br/>+ end-of-turn detection]
-  VAD -->|utterance| STT[Whisper<br/>+ hallucination filter]
+  VAD -->|utterance| STT[Loudness check<br/>+ Parakeet]
   STT --> LLM[Qwen3-4B<br/>with conversation history]
   LLM -->|tokens| Chunk[Sentence<br/>chunker]
   Chunk -->|sentences| TTS[Kokoro]
   TTS -->|audio queue| Spk([Speaker])
 ```
 
-- **Streaming between the LLM and speech:** each sentence is turned into speech as soon as it is written, while the LLM writes the next one. The answer starts playing before the whole reply exists. Whisper itself transcribes each finished utterance as one batch; it is not a streaming model.
+- **Streaming between the LLM and speech:** each sentence is turned into speech as soon as it is written, while the LLM writes the next one. The answer starts playing before the whole reply exists. Speech recognition is not streaming here: each finished utterance is transcribed as one batch.
 - **Never blocks the microphone:** the models run on worker threads, and an asyncio event loop keeps reading audio.
 - **Recovers from failures:** if speech recognition, the LLM or text-to-speech fails, the error is logged, the turn is dropped and the assistant listens again. `uv run voiceagent --fail-once llm` demonstrates it.
-- **Ignores non-speech:** a 2-minute test of silence and typing produced no replies.
+- **Ignores non-speech:** a 2-minute live test of silence and typing produced no replies (recorded with Whisper, before the switch to Parakeet).
+- **Ignores quiet background voices:** speech more than 12 dB below the user's recent turns is not answered.
 
 - **Reuses what the LLM has already read:** the KV cache is kept between turns, so only the new message is processed (prompt caching).
 
@@ -73,10 +74,38 @@ uv run python benchmarks/latency.py tts
 
 The "before" column was recorded before old turns were dropped in groups. That change alone made no real difference (p50 907 ms); it is there so the cache stays usable.
 
-**Full voice loop.** One live 11-turn session, recorded before prompt caching, so not a benchmark. Times start when the end of the user's turn is detected, 0.7 s after they stop talking. Whisper took 140 ms (median), and the first audio played after 1,057 ms (median) and 1,239 ms (worst). An end-to-end benchmark, speech recognition accuracy and a Whisper vs Parakeet comparison come next.
+**Speech recognition: why Parakeet replaced Whisper.** Word error rate (WER, lower is better) on the same audio:
+
+| Audio | Whisper Small | Parakeet 0.6B v2 |
+|---|---|---|
+| Clean read speech | 3.5% | 2.0% |
+| Kitchen noise, 0 dB SNR | 4.8% | 2.1% |
+| Cafeteria noise, 10 dB SNR | 4.6% | 2.3% |
+| Cafeteria noise, 0 dB SNR | 14.8% | 6.9% |
+| Accented conversations | 25.5% | 17.3% |
+
+| | Whisper Small | Parakeet 0.6B v2 |
+|---|---|---|
+| Time for clips up to 5 s, p50 / p95 | 126 / 152 ms | 45 / 72 ms |
+| Peak memory | 1.5 GB | 3.5 GB |
+
+Read speech: 320 LibriSpeech test-clean sentences from 40 speakers. Parakeet was trained on other LibriSpeech speakers, which favours it there. Conversations: 533 EdAcc clips from 15 speakers, too few per accent to compare accents. Measured on mains power.
+
+Parakeet's weak point is that it also transcribes people talking in the background. In five minutes of cafeteria noise set 15 dB or more below the user, the loudness check cut false replies from between 5 and 16 to none. At 10 dB below, it did not help (7 with and without).
+
+```bash
+uv run python benchmarks/stt_accuracy.py whisper     # then: parakeet, compare
+uv run python benchmarks/stt_accents.py whisper      # then: parakeet, compare
+uv run python benchmarks/stt_false_turns.py
+```
+
+Test audio: [LibriSpeech](https://www.openslr.org/12) (CC BY 4.0), [DEMAND](https://zenodo.org/records/1227121) (CC BY 4.0) and [EdAcc](https://groups.inf.ed.ac.uk/edacc/) (CC BY-SA). It is not included in this repository.
+
+**Full voice loop.** One live 11-turn session, recorded with Whisper and before prompt caching, so not a benchmark. Times start when the end of the user's turn is detected, 0.7 s after they stop talking. Whisper took 140 ms (median), and the first audio played after 1,057 ms (median) and 1,239 ms (worst). An end-to-end benchmark comes next.
 
 **Current limitations**
 
+- In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
 - Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
 - Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
@@ -95,7 +124,7 @@ flowchart LR
 
   subgraph Mac["Backend: everything runs locally on the Mac"]
     VAD[Silero VAD<br/>is someone speaking?]
-    STT[Whisper<br/>speech to text]
+    STT[Parakeet<br/>speech to text]
     Agent[Agent<br/>LangGraph]
     LLM[Qwen3-4B<br/>to be fine-tuned]
     TTS[Kokoro<br/>text to speech]
@@ -168,7 +197,8 @@ flowchart LR
 | Role | Model | Licence |
 |---|---|---|
 | Language model (to be fine-tuned) | Qwen3-4B-Instruct-2507, 4-bit | Apache-2.0 |
-| Speech-to-text | Whisper Small (MLX) | Apache-2.0 (upstream) |
+| Speech-to-text | Parakeet TDT 0.6B v2 (NVIDIA, MLX) | CC BY 4.0 |
+| Speech-to-text, alternative | Whisper Small (MLX) | Apache-2.0 (upstream) |
 | Text-to-speech | Kokoro 82M | Apache-2.0 |
 | Voice activity detection | Silero VAD | MIT |
 | Embeddings | BGE-small-en-v1.5 | MIT |
@@ -177,7 +207,7 @@ Why these were chosen, with memory estimates and risks: [docs/FEASIBILITY.md](do
 
 ## Setup
 
-Requirements: Apple Silicon Mac, [Homebrew](https://brew.sh), about 5 GB of free disk for models and dependencies beyond the Python environment.
+Requirements: Apple Silicon Mac, [Homebrew](https://brew.sh), about 8 GB of free disk for models and dependencies beyond the Python environment.
 
 ```bash
 git clone https://github.com/AbuBakerAttique/real-time-agentic-voice-assistant.git
@@ -185,7 +215,7 @@ cd real-time-agentic-voice-assistant
 ./scripts/setup_macos.sh
 ```
 
-The script installs the system libraries and Python environment, downloads the models (about 3-4 GB, one time only) and runs the tests. Add `--with-comparison` to also fetch Qwen3.5-4B (about 3 GB).
+The script installs the system libraries and Python environment, downloads the models (about 6 GB, one time only) and runs the tests. Add `--with-comparison` to also fetch Qwen3.5-4B (about 3 GB).
 
 Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
