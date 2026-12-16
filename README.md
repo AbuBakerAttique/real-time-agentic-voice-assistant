@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. Tools, memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. The first five tools exist but are not connected to the voice conversation yet. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -23,7 +23,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Continuous integration (lint and tests) | ✅ Done |
 | Basic voice conversation (terminal) | ✅ Done |
 | Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
-| Tool calling | ⬜ Planned |
+| First five tools with permissions and approval (typed test only) | ✅ Done |
+| Agent loop, tools in the voice conversation | 🔨 Next |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
@@ -80,11 +81,11 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 - Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
 - Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
-- No tools, no long-term memory, English only.
+- The voice conversation cannot use the tools yet. No long-term memory, English only.
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; the agent, tools, memory, interruption and web interface are not.
+This is the target design. The voice pipeline above is built; the first tools exist but are not connected to it; the agent, memory, interruption and web interface are not built.
 
 ```mermaid
 flowchart LR
@@ -207,13 +208,13 @@ uv run python scripts/listen.py            # see what the voice activity detecto
 uv run pytest                                              # tests, with network access blocked for model tests
 uv run python scripts/try_model.py tts "Hello there"       # text to speech
 uv run python scripts/try_model.py stt                     # transcribe that audio
-uv run python scripts/try_model.py tool "Save a note to call Sam"
+uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks before saving
 ```
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, asyncio, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-**Planned:** QLoRA fine-tuning with MLX-LM, LangGraph, MCP, FastAPI, SQLite, Qdrant, MLflow, React, TypeScript.
+**In use:** Python 3.12, uv, asyncio, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
+**Planned:** QLoRA fine-tuning with MLX-LM, LangGraph, MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
 
 ## Privacy
 

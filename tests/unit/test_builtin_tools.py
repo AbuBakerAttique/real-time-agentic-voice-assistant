@@ -4,9 +4,11 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from voiceagent.llm.tool_calls import ToolCall
+from voiceagent.memory.notes import NoteStore
 from voiceagent.tools import default_registry
 from voiceagent.tools.base import Permission
 from voiceagent.tools.builtin.calculate import Calculate
+from voiceagent.tools.builtin.create_note import CreateNote
 from voiceagent.tools.builtin.get_datetime import GetDatetime
 from voiceagent.tools.builtin.git_status import GitStatus
 from voiceagent.tools.builtin.search_files import SearchFiles
@@ -108,6 +110,7 @@ async def test_get_datetime_invalid_arguments():
 
 CALLS = [
     ("calculate", {"expression": "1+1"}),
+    ("create_note", {"text": "Buy milk"}),
     ("get_datetime", {}),
     ("git_status", {}),
     ("search_files", {"query": "hello"}),
@@ -118,6 +121,7 @@ def build(name, root):
     workspace = Workspace(root)
     return {
         "calculate": Calculate,
+        "create_note": lambda: CreateNote(NoteStore(root / "notes.db")),
         "get_datetime": GetDatetime,
         "git_status": lambda: GitStatus(workspace),
         "search_files": lambda: SearchFiles(workspace),
@@ -135,7 +139,12 @@ async def test_timeout(name, arguments, monkeypatch, tmp_path):
     tool = build(name, tmp_path)
     monkeypatch.setattr(type(tool), "run", lambda self, args: release.wait(10))
     monkeypatch.setattr(type(tool), "timeout_s", 0.05)
-    result = await ToolRegistry([tool]).execute(ToolCall(name=name, arguments=arguments))
+
+    async def approve(tool, args):
+        return True
+
+    call = ToolCall(name=name, arguments=arguments)
+    result = await ToolRegistry([tool]).execute(call, approve)
     release.set()
     assert result.status is Status.TIMEOUT
 
@@ -143,7 +152,8 @@ async def test_timeout(name, arguments, monkeypatch, tmp_path):
 @pytest.mark.parametrize(("name", "arguments"), CALLS)
 async def test_permission_denial(name, arguments, monkeypatch, tmp_path):
     tool = build(name, tmp_path)
-    assert tool.permission is Permission.SAFE
+    guarded = name == "create_note"
+    assert tool.permission is (Permission.APPROVAL_REQUIRED if guarded else Permission.SAFE)
     monkeypatch.setattr(type(tool), "permission", Permission.APPROVAL_REQUIRED)
     result = await ToolRegistry([tool]).execute(ToolCall(name=name, arguments=arguments))
     assert result.status is Status.PERMISSION_DENIED

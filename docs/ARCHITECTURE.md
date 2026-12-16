@@ -115,7 +115,7 @@ First five (Phase 6):
 | `calculate` (AST-based, no `eval`) | safe |
 | `search_files` (allow-listed directories only) | safe, read-only |
 | `git_status` (fixed git arguments) | safe, read-only |
-| `create_note` | safe, writes only to the app database |
+| `create_note` | approval required, writes only to the app database |
 
 Later (Phase 11): repository analysis, code explanation and review, git diff and log summaries, sandboxed test runs, failure explanation, proposed fixes (shown as a diff, applied only after approval), tasks, document search, memory tools.
 

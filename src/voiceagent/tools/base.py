@@ -46,6 +46,10 @@ class Tool(ABC):
     def run(self, args) -> BaseModel:
         """Do the work and return an `Output`. Raise ToolError for expected failures."""
 
+    def approval_question(self, args) -> str:
+        """What the user is asked before a guarded call. Show everything that will happen."""
+        return f"Run {self.name} with {args.model_dump_json()}?"
+
     def schema(self) -> dict:
         """The function description that goes into the LLM's prompt."""
         parameters = _without_titles(self.Input.model_json_schema())

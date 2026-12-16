@@ -9,6 +9,7 @@ uv run python scripts/try_model.py embed "I like Python" "Which language do I pr
 """
 
 import argparse
+import asyncio
 import time
 
 from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
@@ -20,18 +21,35 @@ from scipy.io import wavfile  # noqa: E402
 
 WAV = PROJECT_ROOT / "storage" / "try.wav"
 
-NOTE_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "create_note",
-        "description": "Save a note for the user",
-        "parameters": {
-            "type": "object",
-            "properties": {"text": {"type": "string"}},
-            "required": ["text"],
-        },
-    },
-}
+
+def ask_on_terminal(question: str) -> bool:
+    return input(f"\n{question} [y/N] ").strip().lower() in ("y", "yes")
+
+
+def run_with_tools(llm, text: str) -> None:
+    """One round: the LLM proposes calls, code checks and runs them, the LLM answers."""
+    from voiceagent.llm.tool_calls import parse_tool_calls
+    from voiceagent.tools import default_registry
+
+    async def approve(tool, args) -> bool:
+        return await asyncio.to_thread(ask_on_terminal, tool.approval_question(args))
+
+    registry = default_registry()
+    tools = registry.schemas()
+    messages = [{"role": "user", "content": text}]
+    reply = llm.generate(messages, tools=tools)
+    calls = parse_tool_calls(reply)
+    if not calls:
+        print("No tool call. Reply:", reply)
+        return
+    requested = [call.model_dump() for call in calls]
+    messages.append({"role": "assistant", "content": "", "tool_calls": requested})
+    for call in calls:
+        print("The LLM asks for:", call.name, call.arguments)
+        result = asyncio.run(registry.execute(call, approve))
+        print("Result:", result.for_llm())
+        messages.append({"role": "tool", "content": result.for_llm()})
+    print("Reply:", llm.generate(messages, tools=tools))
 
 
 def load_audio() -> np.ndarray:
@@ -78,19 +96,17 @@ def main() -> None:
 
     elif args.model in ("llm", "tool"):
         from voiceagent.llm.engine import LLMEngine
-        from voiceagent.llm.tool_calls import parse_tool_calls
 
         llm = LLMEngine()
-        tools = [NOTE_TOOL] if args.model == "tool" else None
+        if args.model == "tool":
+            run_with_tools(llm, text)
+            return
         start = time.perf_counter()
-        first, reply = None, ""
-        for piece in llm.stream([{"role": "user", "content": text}], tools=tools):
+        first = None
+        for piece in llm.stream([{"role": "user", "content": text}]):
             first = first or time.perf_counter() - start
-            reply += piece
             print(piece, end="", flush=True)
         print(f"\n\nFirst token after {first:.2f} s")
-        if tools:
-            print("Parsed tool calls:", parse_tool_calls(reply))
 
     else:
         from voiceagent.memory.embeddings import Embedder
