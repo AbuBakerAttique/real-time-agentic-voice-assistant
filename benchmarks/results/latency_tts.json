@@ -1,12 +1,12 @@
 {
  "environment": {
-  "date": "2026-12-15T10:17",
-  "commit": "f0f97b4",
+  "date": "2026-12-16T11:16",
+  "commit": "5ea6f6a",
   "uncommitted_changes": true,
   "chip": "Apple M4 Pro",
   "memory_gb": 24,
   "macos": "27.2.1",
-  "power": "battery",
+  "power": "mains",
   "packages": {
    "mlx": "0.32.5",
    "mlx-lm": "0.32.2",
@@ -17,132 +17,132 @@
  "summary": {
   "sentence_ms": {
    "n": 60,
-   "p50": 169.2,
-   "p95": 296.5,
-   "max": 441.0
+   "p50": 174.2,
+   "p95": 295.5,
+   "max": 503.5
   },
   "real_time_factor": {
    "n": 60,
    "p50": 0.034,
-   "p95": 0.039,
-   "max": 0.06
+   "p95": 0.038,
+   "max": 0.039
   },
   "peak_mlx_memory_gb": 2.74
  },
  "samples": [
   {
    "characters": 47,
-   "ms": 116.9,
+   "ms": 118.7,
    "audio_s": 3.08
   },
   {
    "characters": 81,
-   "ms": 168.5,
+   "ms": 176.1,
    "audio_s": 5.1
   },
   {
    "characters": 45,
-   "ms": 221.6,
+   "ms": 226.1,
    "audio_s": 6.62
   },
   {
    "characters": 34,
-   "ms": 109.5,
+   "ms": 106.8,
    "audio_s": 2.83
   },
   {
    "characters": 61,
-   "ms": 134.3,
+   "ms": 132.5,
    "audio_s": 3.7
   },
   {
    "characters": 96,
-   "ms": 215.0,
+   "ms": 213.4,
    "audio_s": 6.38
   },
   {
    "characters": 53,
-   "ms": 136.9,
+   "ms": 135.2,
    "audio_s": 3.75
   },
   {
    "characters": 90,
-   "ms": 199.7,
+   "ms": 201.4,
    "audio_s": 6.03
   },
   {
    "characters": 55,
-   "ms": 139.6,
+   "ms": 139.9,
    "audio_s": 3.98
   },
   {
    "characters": 57,
-   "ms": 143.6,
+   "ms": 144.6,
    "audio_s": 4.22
   },
   {
    "characters": 49,
-   "ms": 125.4,
+   "ms": 125.3,
    "audio_s": 3.42
   },
   {
    "characters": 31,
-   "ms": 137.5,
+   "ms": 88.9,
    "audio_s": 2.3
   },
   {
    "characters": 55,
-   "ms": 134.8,
+   "ms": 125.9,
    "audio_s": 3.88
   },
   {
    "characters": 59,
-   "ms": 139.5,
+   "ms": 132.8,
    "audio_s": 3.95
   },
   {
    "characters": 29,
-   "ms": 93.3,
+   "ms": 91.0,
    "audio_s": 2.42
   },
   {
    "characters": 99,
-   "ms": 291.3,
+   "ms": 294.8,
    "audio_s": 8.95
   },
   {
    "characters": 52,
-   "ms": 134.0,
+   "ms": 137.6,
    "audio_s": 3.62
   },
   {
    "characters": 73,
-   "ms": 165.5,
+   "ms": 172.3,
    "audio_s": 4.95
   },
   {
    "characters": 58,
-   "ms": 137.9,
+   "ms": 141.7,
    "audio_s": 3.95
   },
   {
    "characters": 33,
-   "ms": 94.1,
+   "ms": 93.0,
    "audio_s": 2.4
   },
   {
    "characters": 51,
-   "ms": 125.3,
+   "ms": 123.0,
    "audio_s": 3.65
   },
   {
    "characters": 105,
-   "ms": 228.2,
+   "ms": 227.8,
    "audio_s": 7.03
   },
   {
    "characters": 67,
-   "ms": 169.8,
+   "ms": 168.8,
    "audio_s": 4.88
   },
   {
@@ -152,182 +152,182 @@
   },
   {
    "characters": 85,
-   "ms": 178.9,
+   "ms": 177.7,
    "audio_s": 5.4
   },
   {
    "characters": 131,
-   "ms": 258.7,
+   "ms": 264.9,
    "audio_s": 8.1
   },
   {
    "characters": 66,
-   "ms": 155.5,
+   "ms": 152.1,
    "audio_s": 4.42
   },
   {
    "characters": 111,
-   "ms": 233.6,
+   "ms": 230.0,
    "audio_s": 7.28
   },
   {
    "characters": 96,
-   "ms": 209.3,
+   "ms": 201.3,
    "audio_s": 6.33
   },
   {
    "characters": 38,
-   "ms": 101.6,
+   "ms": 95.5,
    "audio_s": 2.58
   },
   {
    "characters": 81,
-   "ms": 160.5,
+   "ms": 155.1,
    "audio_s": 4.83
   },
   {
    "characters": 95,
-   "ms": 192.9,
+   "ms": 184.2,
    "audio_s": 5.83
   },
   {
    "characters": 86,
-   "ms": 199.5,
+   "ms": 188.0,
    "audio_s": 6.0
   },
   {
    "characters": 66,
-   "ms": 140.8,
+   "ms": 135.1,
    "audio_s": 3.92
   },
   {
    "characters": 42,
-   "ms": 108.8,
+   "ms": 95.4,
    "audio_s": 2.67
   },
   {
    "characters": 66,
-   "ms": 152.6,
+   "ms": 145.9,
    "audio_s": 4.5
   },
   {
    "characters": 44,
-   "ms": 110.0,
+   "ms": 107.1,
    "audio_s": 3.1
   },
   {
    "characters": 23,
-   "ms": 84.5,
+   "ms": 79.6,
    "audio_s": 2.15
   },
   {
    "characters": 52,
-   "ms": 127.4,
+   "ms": 118.1,
    "audio_s": 3.62
   },
   {
    "characters": 62,
-   "ms": 141.1,
+   "ms": 133.1,
    "audio_s": 4.12
   },
   {
    "characters": 70,
-   "ms": 157.0,
+   "ms": 149.8,
    "audio_s": 4.7
   },
   {
    "characters": 122,
-   "ms": 294.3,
+   "ms": 248.3,
    "audio_s": 8.0
   },
   {
    "characters": 88,
-   "ms": 197.5,
+   "ms": 187.3,
    "audio_s": 5.72
   },
   {
    "characters": 137,
-   "ms": 247.5,
+   "ms": 249.3,
    "audio_s": 7.53
   },
   {
    "characters": 139,
-   "ms": 281.4,
+   "ms": 283.5,
    "audio_s": 8.8
   },
   {
    "characters": 107,
-   "ms": 267.2,
+   "ms": 279.1,
    "audio_s": 8.35
   },
   {
    "characters": 119,
-   "ms": 277.1,
+   "ms": 276.3,
    "audio_s": 8.72
   },
   {
    "characters": 38,
-   "ms": 111.2,
+   "ms": 108.7,
    "audio_s": 2.83
   },
   {
    "characters": 141,
-   "ms": 295.9,
+   "ms": 308.3,
    "audio_s": 9.2
   },
   {
    "characters": 103,
-   "ms": 211.0,
+   "ms": 231.2,
    "audio_s": 6.47
   },
   {
    "characters": 103,
-   "ms": 237.3,
+   "ms": 250.3,
    "audio_s": 7.33
   },
   {
    "characters": 91,
-   "ms": 202.3,
+   "ms": 202.0,
    "audio_s": 5.8
   },
   {
    "characters": 161,
-   "ms": 348.9,
+   "ms": 371.9,
    "audio_s": 11.07
   },
   {
    "characters": 78,
-   "ms": 177.4,
+   "ms": 190.6,
    "audio_s": 5.3
   },
   {
    "characters": 191,
-   "ms": 441.0,
+   "ms": 503.5,
    "audio_s": 15.12
   },
   {
    "characters": 125,
-   "ms": 239.9,
+   "ms": 255.6,
    "audio_s": 7.67
   },
   {
    "characters": 127,
-   "ms": 308.8,
+   "ms": 289.2,
    "audio_s": 9.35
   },
   {
    "characters": 123,
-   "ms": 259.5,
+   "ms": 257.2,
    "audio_s": 8.05
   },
   {
    "characters": 117,
-   "ms": 239.2,
+   "ms": 241.2,
    "audio_s": 7.6
   },
   {
    "characters": 123,
-   "ms": 258.1,
+   "ms": 248.1,
    "audio_s": 7.72
   }
  ]
