@@ -53,55 +53,26 @@ flowchart LR
 
 - **Reuses what the LLM has already read:** the KV cache is kept between turns, so only the new message is processed (prompt caching).
 
-### Measurements so far
+### Measurements
 
-**LLM first token, before and after prompt caching.** Three scripted 16-turn conversations, 48 replies, temperature 0, with the LLM running alone:
+M4 Pro with 24 GB, on mains power, with the original model before fine-tuning:
 
-| | Before | After |
+| | Result | Target |
 |---|---|---|
-| p50 | 891 ms | 53 ms |
-| p95 | 1,387 ms | 582 ms |
+| End of speech to first audio, p50 / p95 | 1.44 s / 2.14 s | p50 under 2.5 s |
+| LLM time to first token, p50 | 52 ms (891 ms before prompt caching) | under 500 ms |
+| LLM speed, p50 | 86 tokens/s | at least 25 |
+| Peak memory, all models loaded | 9.9 GB | under 16 GB |
 
-Generation speed is about 85 tokens/s in both cases. Kokoro, also running alone, needs 169 ms (p50) and 297 ms (p95) per sentence over 60 sentences.
-
-Measured on an M4 Pro with 24 GB, on battery power. Raw results are in [benchmarks/results](benchmarks/results). To repeat them:
-
-```bash
-uv run python benchmarks/latency.py llm --label prompt_cache
-VOICEAGENT_PROMPT_CACHE=false uv run python benchmarks/latency.py llm --label no_cache
-uv run python benchmarks/latency.py tts
-```
-
-The "before" column was recorded before old turns were dropped in groups. That change alone made no real difference (p50 907 ms); it is there so the cache stays usable.
-
-**Speech recognition: why Parakeet replaced Whisper.** Word error rate (WER, lower is better) on the same audio:
-
-| Audio | Whisper Small | Parakeet 0.6B v2 |
+| Word error rate (lower is better) | Whisper Small | Parakeet 0.6B v2 |
 |---|---|---|
 | Clean read speech | 3.5% | 2.0% |
-| Kitchen noise, 0 dB SNR | 4.8% | 2.1% |
-| Cafeteria noise, 10 dB SNR | 4.6% | 2.3% |
-| Cafeteria noise, 0 dB SNR | 14.8% | 6.9% |
+| Cafeteria noise as loud as the speaker | 14.8% | 6.9% |
 | Accented conversations | 25.5% | 17.3% |
 
-| | Whisper Small | Parakeet 0.6B v2 |
-|---|---|---|
-| Time for clips up to 5 s, p50 / p95 | 126 / 152 ms | 45 / 72 ms |
-| Peak memory | 1.5 GB | 3.5 GB |
+Parakeet replaced Whisper because of these results. The read speech favours it, because it was trained on other recordings from the same collection.
 
-Read speech: 320 LibriSpeech test-clean sentences from 40 speakers. Parakeet was trained on other LibriSpeech speakers, which favours it there. Conversations: 533 EdAcc clips from 15 speakers, too few per accent to compare accents. Measured on mains power.
-
-Parakeet's weak point is that it also transcribes people talking in the background. In five minutes of cafeteria noise set 15 dB or more below the user, the loudness check cut false replies from between 5 and 16 to none. At 10 dB below, it did not help (7 with and without).
-
-```bash
-uv run python benchmarks/stt_accuracy.py whisper     # then: parakeet, compare
-uv run python benchmarks/stt_accents.py whisper      # then: parakeet, compare
-uv run python benchmarks/stt_false_turns.py
-```
-
-Test audio: [LibriSpeech](https://www.openslr.org/12) (CC BY 4.0), [DEMAND](https://zenodo.org/records/1227121) (CC BY 4.0) and [EdAcc](https://groups.inf.ed.ac.uk/edacc/) (CC BY-SA). It is not included in this repository.
-
-**Full voice loop.** One live 11-turn session, recorded with Whisper and before prompt caching, so not a benchmark. Times start when the end of the user's turn is detected, 0.7 s after they stop talking. Whisper took 140 ms (median), and the first audio played after 1,057 ms (median) and 1,239 ms (worst). An end-to-end benchmark comes next.
+End-to-end latency comes from 48 questions spoken by a synthetic voice, without microphone and speaker delay. All results, methods, limits and the commands to repeat them are in the **[benchmark report](benchmarks/REPORT.md)**.
 
 **Current limitations**
 

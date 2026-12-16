@@ -1,0 +1,132 @@
+# Benchmark report: speech and latency
+
+Measured on 15 and 16 December 2026, with the original Qwen3-4B model, before any fine-tuning.
+
+After you stop talking, the assistant starts to answer in **1.44 s** (p50) and **2.14 s** (p95). All models together need at most **9.9 GB** of memory. The measurements led to two changes: Parakeet replaced Whisper for speech recognition, and the LLM now reuses what it has already read.
+
+| Target | Result | Met |
+|---|---|---|
+| End of speech to first audio, p50 under 2.5 s | 1.44 s | Yes |
+| LLM time to first token, p50 under 500 ms | 52 ms alone, 83 ms in the full pipeline | Yes |
+| LLM speed of at least 25 tokens/s | 86 tokens/s (p50) | Yes |
+| Peak memory under 16 GB, all models loaded | 9.9 GB | Yes |
+
+p50 is the typical case: half the samples are faster. p95 is the slow case: 1 in 20 is slower.
+
+**Test machine:** MacBook Pro, Apple M4 Pro, 24 GB, macOS 27.2.1, on mains power. mlx 0.32.5, mlx-lm 0.32.2, mlx-audio 0.6.10, mlx-whisper 0.4.3. Model revisions are in [models.lock.json](../models.lock.json).
+
+## 1. End-to-end latency
+
+48 spoken questions, in three conversations of 16 turns, were played into the real pipeline in real time. All 48 were answered.
+
+| Stage | p50 | p95 |
+|---|---|---|
+| Detecting that the user has finished | 705 ms | 738 ms |
+| Speech recognition (Parakeet) | 81 ms | 93 ms |
+| LLM, time to first token | 83 ms | 538 ms |
+| Rest of the first sentence, plus turning it into speech | 562 ms | 826 ms |
+| **End of speech to first audio** | **1,443 ms** | **2,139 ms** |
+
+The stage percentiles do not add up exactly to the total, because each is calculated separately.
+
+- **The largest part is a deliberate wait.** The assistant waits for 0.7 s of silence before it decides that the user has finished. A shorter wait would speed up every reply, but would cut people off more often.
+- **The three slowest replies (2.26 to 2.32 s) were all turn 14.** Section 2 explains why.
+
+**Not covered:** the questions were spoken by a synthetic voice over faint noise. The delay of the microphone and speaker hardware is not included, so real use is slightly slower.
+
+## 2. LLM: reusing earlier turns
+
+An LLM has no memory between calls, so every request contains the conversation so far. Reading it again each turn made the wait grow with the conversation. The engine now keeps the model's KV cache, its internal record of the text already read, and reads only the new message.
+
+| LLM alone, 48 replies | Without cache | With cache |
+|---|---|---|
+| Time to first token, p50 | 891 ms | **52 ms** |
+| Time to first token, p95 | 1,286 ms | 568 ms |
+| Mean at turn 1 | 248 ms | 113 ms |
+| Mean at turn 12 | 1,197 ms | 60 ms |
+| Mean at turn 14 | 1,040 ms | 872 ms |
+| Generation speed, p50 | 87.5 tokens/s | 86.2 tokens/s |
+
+- **Turn 14 is still slow.** At most 12 exchanges are remembered. When that limit is passed, the oldest four are dropped, the start of the prompt changes, and the rest must be read again. Dropping them one at a time would cause this on every later turn.
+- **Replies can be worded differently with the cache**, even at temperature 0. In a check against uncached runs, 42 of 48 replies differed. Reading a prompt in parts rounds differently from reading it at once, which can flip a near-tie between two words. Splitting a prompt without any cache reuse shifted the probabilities by a similar amount.
+
+## 3. Text to speech
+
+Kokoro alone needed 174 ms (p50) and 296 ms (p95) per sentence, over 60 sentences. That is about 3% of the length of the audio it produces.
+
+## 4. Speech recognition: Whisper or Parakeet
+
+Word error rate (WER) is the number of wrong, missing and added words divided by the number of words spoken. Lower is better. Both models heard exactly the same audio.
+
+| Audio | Whisper Small | Parakeet 0.6B v2 | Difference, 95% interval (points) |
+|---|---|---|---|
+| Clean | 3.5% | **2.0%** | 1.1 to 1.9 |
+| Kitchen noise, 20 dB | 3.6% | **1.9%** | 1.2 to 2.1 |
+| Kitchen noise, 10 dB | 4.0% | **2.0%** | 1.4 to 2.5 |
+| Kitchen noise, 0 dB | 4.8% | **2.1%** | 2.2 to 3.2 |
+| Cafeteria noise, 20 dB | 3.8% | **1.9%** | 1.4 to 2.3 |
+| Cafeteria noise, 10 dB | 4.6% | **2.3%** | 1.8 to 2.9 |
+| Cafeteria noise, 0 dB | 14.8% | **6.9%** | 6.5 to 9.3 |
+| Accented conversations | 25.5% | **17.3%** | 5.3 to 11.8 |
+
+The dB value compares speech with noise: at 20 dB the noise is faint, at 0 dB it is as loud as the speech.
+
+| | Whisper Small | Parakeet 0.6B v2 |
+|---|---|---|
+| Clips up to 5 s, p50 / p95 | 126 / 152 ms | **45 / 72 ms** |
+| Peak memory, model alone | **1.5 GB** | 3.5 GB |
+
+**Decision: Parakeet.** It made fewer errors in every condition and was faster. The cost is about 2 GB more memory, which fits the budget.
+
+How far these numbers can be trusted:
+
+- **The first seven rows favour Parakeet.** They use 320 LibriSpeech test-clean sentences (40 speakers). Parakeet was trained on recordings of other speakers from the same collection.
+- **The conversations are the more important test.** They are 533 EdAcc clips of 15 speakers talking with friends. Parakeet did better in all nine accent groups, but with one to three speakers per group the data cannot say how well either model handles a particular accent.
+- **Conversation is hard for both models.** Even the two mainstream US English speakers had a WER of 29% with Whisper and 22% with Parakeet.
+
+### Replies to background voices
+
+Parakeet also transcribes people talking nearby, and it gives no confidence score that could be used to reject them. The assistant therefore ignores speech more than 12 dB quieter than the user's recent turns. This table shows false replies in five minutes of cafeteria noise while nobody spoke to the assistant:
+
+| Background compared with the user | Without the check | With the check |
+|---|---|---|
+| 25 dB quieter | 5 | 0 |
+| 20 dB quieter | 16 | 0 |
+| 15 dB quieter | 12 | 0 |
+| 10 dB quieter | 7 | 7 |
+
+Kitchen noise caused no replies at any level. The 12 dB limit was chosen from speech recordings before this test. With that limit, the check wrongly ignored the real speaker in 0 of 800 read sentences and 4 of 533 conversation clips. It cannot judge the first turn of a session, and it does not stop nearby voices that are almost as loud as the user.
+
+## 5. What is still open
+
+- A two-minute live check with silence and typing passed with Whisper. It has to be repeated with Parakeet.
+- The slow turn after old exchanges are dropped could be avoided by reading the shortened history while the user is listening.
+- The end-of-turn wait will be looked at together with interruption, in Phase 13.
+- All LLM measurements are without tools, which make the prompt longer.
+
+## 6. Repeat the measurements
+
+Run these from the project folder, with the laptop plugged in and other heavy apps closed. Results are written to [results](results).
+
+```bash
+uv run python benchmarks/end_to_end.py --label mains
+uv run python benchmarks/latency.py llm --label prompt_cache_mains
+VOICEAGENT_PROMPT_CACHE=false uv run python benchmarks/latency.py llm --label no_cache_mains
+uv run python benchmarks/latency.py tts
+```
+
+The speech recognition tests need about 1.4 GB of test audio, which is not part of this repository:
+
+```bash
+mkdir -p data/raw/demand
+curl -L --fail -o data/raw/test-clean.tar.gz https://www.openslr.org/resources/12/test-clean.tar.gz
+curl -L --fail -o data/raw/demand/DKITCHEN_16k.zip "https://zenodo.org/records/1227121/files/DKITCHEN_16k.zip?download=1"
+curl -L --fail -o data/raw/demand/PCAFETER_16k.zip "https://zenodo.org/records/1227121/files/PCAFETER_16k.zip?download=1"
+uv run hf download edinburghcstr/edacc --repo-type dataset --revision d9ae7bd3 --include "data/test-00001-*" --include "data/test-00004-*" --include "data/test-00009-*" --local-dir data/raw/edacc
+
+for step in whisper parakeet compare; do uv run python benchmarks/stt_accuracy.py $step; done
+for step in whisper parakeet compare; do uv run python benchmarks/stt_accents.py $step; done
+uv run python benchmarks/stt_false_turns.py
+```
+
+**Test audio:** [LibriSpeech](https://www.openslr.org/12) (Panayotov et al. 2015, CC BY 4.0), [DEMAND](https://zenodo.org/records/1227121) (Thiemann et al. 2013, CC BY 4.0) and [EdAcc](https://groups.inf.ed.ac.uk/edacc/) (Sanabria et al. 2023, CC BY-SA). The raw EdAcc results contain its transcripts and are therefore not published here, only the summary.
