@@ -97,9 +97,12 @@ Parakeet also transcribes people talking nearby, and it gives no confidence scor
 
 Kitchen noise caused no replies at any level. The 12 dB limit was chosen from speech recordings before this test. With that limit, the check wrongly ignored the real speaker in 0 of 800 read sentences and 4 of 533 conversation clips. It cannot judge the first turn of a session, and it does not stop nearby voices that are almost as loud as the user.
 
+### Silence and typing
+
+In a live two-minute test with Parakeet, with nobody speaking and someone typing normally, the assistant gave no replies.
+
 ## 5. What is still open
 
-- A two-minute live check with silence and typing passed with Whisper. It has to be repeated with Parakeet.
 - The slow turn after old exchanges are dropped could be avoided by reading the shortened history while the user is listening.
 - The end-of-turn wait will be looked at together with interruption, in Phase 13.
 - All LLM measurements are without tools, which make the prompt longer.

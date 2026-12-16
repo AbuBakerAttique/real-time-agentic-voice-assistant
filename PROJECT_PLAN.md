@@ -29,7 +29,7 @@ Effort assumes part-time work and is a rough estimate.
 | 2 | Model selection and architecture | done, awaiting your approval |
 | 3 | Download and test pretrained models | done |
 | 4 | Basic voice conversation | done |
-| 5 | Speech and LLM benchmarks | 2-3 days |
+| 5 | Speech and LLM benchmarks | done |
 | 6 | First five tools | 4-5 days |
 | 7 | Dataset pipeline | 1.5-2 weeks |
 | 8 | Baseline evaluation | 1 week |

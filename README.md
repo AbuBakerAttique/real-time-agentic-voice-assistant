@@ -22,7 +22,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
 | Continuous integration (lint and tests) | ✅ Done |
 | Basic voice conversation (terminal) | ✅ Done |
-| Speech and latency benchmarks | 🔄 In progress: speech recognition accuracy, LLM and text-to-speech latency measured |
+| Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
 | Tool calling | ⬜ Planned |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
@@ -48,7 +48,7 @@ flowchart LR
 - **Streaming between the LLM and speech:** each sentence is turned into speech as soon as it is written, while the LLM writes the next one. The answer starts playing before the whole reply exists. Speech recognition is not streaming here: each finished utterance is transcribed as one batch.
 - **Never blocks the microphone:** the models run on worker threads, and an asyncio event loop keeps reading audio.
 - **Recovers from failures:** if speech recognition, the LLM or text-to-speech fails, the error is logged, the turn is dropped and the assistant listens again. `uv run voiceagent --fail-once llm` demonstrates it.
-- **Ignores non-speech:** a 2-minute live test of silence and typing produced no replies (recorded with Whisper, before the switch to Parakeet).
+- **Ignores non-speech:** a 2-minute live test of silence and typing produced no replies.
 - **Ignores quiet background voices:** speech more than 12 dB below the user's recent turns is not answered.
 
 - **Reuses what the LLM has already read:** the KV cache is kept between turns, so only the new message is processed (prompt caching).
