@@ -8,7 +8,10 @@ from voiceagent.tools import default_registry
 from voiceagent.tools.base import Permission
 from voiceagent.tools.builtin.calculate import Calculate
 from voiceagent.tools.builtin.get_datetime import GetDatetime
+from voiceagent.tools.builtin.git_status import GitStatus
+from voiceagent.tools.builtin.search_files import SearchFiles
 from voiceagent.tools.registry import Status, ToolRegistry
+from voiceagent.tools.sandbox import Workspace
 
 
 async def calculate(expression):
@@ -103,24 +106,44 @@ async def test_get_datetime_invalid_arguments():
     assert (await default_registry().execute(call)).status is Status.INVALID_ARGUMENTS
 
 
-CALLS = [(Calculate, {"expression": "1+1"}), (GetDatetime, {})]
+CALLS = [
+    ("calculate", {"expression": "1+1"}),
+    ("get_datetime", {}),
+    ("git_status", {}),
+    ("search_files", {"query": "hello"}),
+]
 
 
-@pytest.mark.parametrize(("tool_class", "arguments"), CALLS)
-async def test_timeout(tool_class, arguments, monkeypatch):
+def build(name, root):
+    workspace = Workspace(root)
+    return {
+        "calculate": Calculate,
+        "get_datetime": GetDatetime,
+        "git_status": lambda: GitStatus(workspace),
+        "search_files": lambda: SearchFiles(workspace),
+    }[name]()
+
+
+def test_every_tool_is_covered_below():
+    names = [schema["function"]["name"] for schema in default_registry().schemas()]
+    assert names == [name for name, _ in CALLS]
+
+
+@pytest.mark.parametrize(("name", "arguments"), CALLS)
+async def test_timeout(name, arguments, monkeypatch, tmp_path):
     release = threading.Event()
-    monkeypatch.setattr(tool_class, "run", lambda self, args: release.wait(10))
-    monkeypatch.setattr(tool_class, "timeout_s", 0.05)
-    call = ToolCall(name=tool_class.name, arguments=arguments)
-    result = await ToolRegistry([tool_class()]).execute(call)
+    tool = build(name, tmp_path)
+    monkeypatch.setattr(type(tool), "run", lambda self, args: release.wait(10))
+    monkeypatch.setattr(type(tool), "timeout_s", 0.05)
+    result = await ToolRegistry([tool]).execute(ToolCall(name=name, arguments=arguments))
     release.set()
     assert result.status is Status.TIMEOUT
 
 
-@pytest.mark.parametrize(("tool_class", "arguments"), CALLS)
-async def test_permission_denial(tool_class, arguments, monkeypatch):
-    assert tool_class.permission is Permission.SAFE
-    monkeypatch.setattr(tool_class, "permission", Permission.APPROVAL_REQUIRED)
-    call = ToolCall(name=tool_class.name, arguments=arguments)
-    result = await ToolRegistry([tool_class()]).execute(call)
+@pytest.mark.parametrize(("name", "arguments"), CALLS)
+async def test_permission_denial(name, arguments, monkeypatch, tmp_path):
+    tool = build(name, tmp_path)
+    assert tool.permission is Permission.SAFE
+    monkeypatch.setattr(type(tool), "permission", Permission.APPROVAL_REQUIRED)
+    result = await ToolRegistry([tool]).execute(ToolCall(name=name, arguments=arguments))
     assert result.status is Status.PERMISSION_DENIED
