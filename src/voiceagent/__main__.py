@@ -116,7 +116,7 @@ async def run(args) -> None:
     stt = await run_mlx(load_stt, settings)
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
-    await run_mlx(llm.warm_up)
+    await run_mlx(llm.warm_up, VOICE_SYSTEM_PROMPT)
     # mlx-audio prints "Creating new KokoroPipeline..." on first use. Nothing else
     # prints during start-up, so hiding stdout for these two calls hides only that.
     with contextlib.redirect_stdout(io.StringIO()):

@@ -95,3 +95,15 @@ def test_failed_generation_does_not_keep_the_cache(monkeypatch):
             llm.generate(messages)
     assert llm._cache is None
     assert llm.generate(messages)
+
+
+def test_warm_up_reads_the_system_prompt_for_the_first_turn():
+    from voiceagent.llm.conversation import Conversation
+    from voiceagent.llm.engine import LLMEngine
+    from voiceagent.llm.prompts import VOICE_SYSTEM_PROMPT
+
+    llm = LLMEngine(Settings(temperature=0.0))
+    llm.warm_up(VOICE_SYSTEM_PROMPT)
+    messages = Conversation(VOICE_SYSTEM_PROMPT).messages_for("What is the capital of Italy?")
+    assert "Rome" in llm.generate(messages)
+    assert llm.reused_tokens >= len(llm.tokenizer.encode(VOICE_SYSTEM_PROMPT))

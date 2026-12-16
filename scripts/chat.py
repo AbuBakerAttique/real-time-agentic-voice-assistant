@@ -92,7 +92,7 @@ async def main_async(mute: bool) -> None:
     settings = Settings()
     print("Loading models...")
     llm = await run_mlx(LLMEngine, settings)
-    await run_mlx(llm.warm_up)
+    await run_mlx(llm.warm_up, VOICE_SYSTEM_PROMPT)
     conversation = Conversation(VOICE_SYSTEM_PROMPT, max_turns=settings.history_turns)
 
     async with contextlib.AsyncExitStack() as stack:
