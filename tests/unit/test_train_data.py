@@ -9,7 +9,7 @@ from ml.data.build import split
 from ml.data.example import TrainExample, argument_problems, our_tools, problems
 from ml.data.public import Rejected, clean_tool, invented_numbers, parse_calls, when2call
 from ml.data.synthetic import calls, fails, generate, says, user, work_out
-from ml.data.wording import clock, misheard, number_words
+from ml.data.wording import clock, euros, misheard, number_words, say_price
 from ml.evaluation.test_set import load, normalise
 
 
@@ -50,7 +50,9 @@ def test_the_spoken_result_is_the_calculated_one(ours):
     for e in ours:
         if e.category == "calculate":
             result = json.loads(e.messages[2]["content"])["output"]
-            assert synthetic.spoken(type("Out", (), result)) in e.messages[-1]["content"]
+            number = synthetic.spoken(type("Out", (), result))
+            price = euros(float(result["result"]))
+            assert any(text in e.messages[-1]["content"] for text in (number, price))
 
 
 def test_asking_for_an_earlier_question():
@@ -139,6 +141,16 @@ def test_split_never_divides_a_template(ours):
     assert not groups[0] & groups[1]
     assert len(train) + len(valid) == len(ours)
     assert 0.05 < len(valid) / len(ours) < 0.15
+
+
+def test_prices_sound_natural():
+    assert euros(163.5) == "163 euros 50"
+    assert euros(42) == "42 euros"
+    assert euros(39.999) == "40 euros"
+    assert {say_price(4.5, random.Random(n)) for n in range(20)} == {
+        "4.50 euros",
+        "four euros fifty",
+    }
 
 
 def test_wording():

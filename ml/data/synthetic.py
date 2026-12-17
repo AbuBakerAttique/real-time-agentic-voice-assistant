@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from ml.data.example import TrainExample, our_tools
-from ml.data.wording import clock, misheard, say
+from ml.data.wording import clock, euros, misheard, say, say_price
 from voiceagent.tools.base import ToolError
 from voiceagent.tools.builtin.calculate import Calculate, CalculateInput
 from voiceagent.tools.builtin.create_note import CreateNoteOutput
@@ -179,7 +179,14 @@ def _money(rng: R) -> float:
     return rng.randint(2, 90) + rng.choice([0.2, 0.25, 0.4, 0.5, 0.75, 0.8, 0.95])
 
 
-# name -> (what the user says, expression, reply). {a} is spoken in the question.
+def _snack_price(rng: R) -> float:
+    """Between 2 and 8 euros."""
+    price = _money(rng)
+    return 2 + price % 6
+
+
+PRICED = {"coffee", "change"}  # here {b} is a price
+# name -> (what the user says, expression, reply). {r} is the result, {e} the result in euros.
 Sum = tuple[list[str], Callable[[R], dict], str, str]
 SUMS: dict[str, Sum] = {
     "times": (["What do you get for {a} times {b}?", "Multiply {a} by {b}.", "{a} times {b}?"],
@@ -201,10 +208,10 @@ SUMS: dict[str, Sum] = {
     "tax": (["Something costs {b} euros before tax, and tax is {a} percent. What's the full price?",
              "Add {a} percent tax to {b} euros."],
             lambda r: {"a": r.choice([7, 10, 19, 20, 21]), "b": r.randint(4, 90) * 5},
-            "{b} * (1 + {a}/100)", "With tax it is {r} euros."),
+            "{b} * (1 + {a}/100)", "With tax it is {e}."),
     "raise": (["I earn {b} euros a month and get {a} percent more. What will I earn?"],
               lambda r: {"a": r.randint(2, 12), "b": r.randint(18, 60) * 100},
-              "{b} * (1 + {a}/100)", "You will earn {r} euros a month."),
+              "{b} * (1 + {a}/100)", "You will earn {e} a month."),
     "root": (["Square root of {a}?", "Tell me the square root of {a}."],
              lambda r: {"a": r.randint(11, 60) ** 2}, "sqrt({a})", "It's {r}."),
     "power": (["{a} to the power of {b}?", "Raise {a} to the power of {b}."],
@@ -221,12 +228,12 @@ SUMS: dict[str, Sum] = {
               "What's the area of a garden of {a} by {b} metres?"],
              lambda r: {"a": r.randint(3, 25) + 0.5, "b": r.randint(3, 19)}, "{a} * {b}",
              "It has {r} square metres."),
-    "coffee": (["I buy {a} coffees a week for {b} euros each. What does that cost me a week?",
-                "{a} sandwiches at {b} euros each, how much is that altogether?"],
-               lambda r: {"a": r.randint(3, 14), "b": _money(r)}, "{a} * {b}",
-               "That comes to {r} euros."),
+    "coffee": (["I buy {a} coffees a week for {b} each. What does that cost me a week?",
+                "{a} sandwiches at {b} each, how much is that altogether?"],
+               lambda r: {"a": r.randint(3, 14), "b": _snack_price(r)}, "{a} * {b}",
+               "That comes to {e}."),
     "change": (["I pay with {a} euros and it costs {b}. How much change do I get?"],
-               lambda r: {"a": 100, "b": _money(r)}, "{a} - {b}", "You get {r} euros back."),
+               lambda r: {"a": 100, "b": _money(r)}, "{a} - {b}", "You get {e} back."),
     "pages": (["My book has {a} pages and I have {b} days. How many pages a day is that?",
                "I have to read {a} pages in {b} days. How much is that per day?"],
               lambda r: {"a": r.randint(12, 60) * 10, "b": r.randint(4, 21)}, "{a} / {b}",
@@ -239,7 +246,7 @@ SUMS: dict[str, Sum] = {
              "You need {r} grams of flour."),
     "left": (["I had {a} euros and spent {b} and then {c}. How much do I have now?"],
              lambda r: {"a": r.randint(200, 900), "b": r.randint(10, 95), "c": r.randint(10, 95)},
-             "{a} - {b} - {c}", "You have {r} euros left."),
+             "{a} - {b} - {c}", "You have {e} left."),
 }  # fmt: skip
 
 
@@ -248,10 +255,14 @@ def sum_turn(rng: R) -> tuple[str, Turns]:
     phrases, numbers, expression, reply = SUMS[kind]
     place = rng.randrange(len(phrases))
     values = numbers(rng)
-    words = {name: say(value, rng) for name, value in values.items()}
+    words = {
+        name: (say_price if kind in PRICED and name == "b" else say)(value, rng)
+        for name, value in values.items()
+    }
     question = phrases[place].format(**words)
     work, answer = work_out(expression.format(**values))
-    text = reply.format(**values, r=answer)
+    amount = json.loads(work[1]["content"])["output"]["result"]
+    text = reply.format(**values, r=answer, e=euros(float(amount)))
     return f"sum-{kind}-{place}", [user(question[0].upper() + question[1:]), *work, says(text)]
 
 
@@ -938,11 +949,11 @@ def _missing_detail(rng: R) -> Turns:
                 says(f"It's in {file_name(topic[2])}.")]  # fmt: skip
     if kind == 2:
         a, b = rng.randint(30, 400), rng.randint(3, 9)
-        work, answer = work_out(f"{a} / {b}")
+        work, _ = work_out(f"{a} / {b}")
         return [user("How much is that per person?"),
                 says("What is the total, and how many people are there?"),
                 user(f"{say(a, rng).capitalize()} euros and {say(b, rng)} people."), *work,
-                says(f"That is {answer} euros each.")]  # fmt: skip
+                says(f"That is {euros(a / b)} each.")]  # fmt: skip
     return [user("Save a note please."), says("Sure, what should the note say?"),
             user(rng.choice(["Not now, later.", "Actually, I don't need it.", "Cancel that."])),
             says("Okay, I won't save anything.")]  # fmt: skip

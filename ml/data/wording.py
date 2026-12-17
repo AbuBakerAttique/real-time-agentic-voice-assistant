@@ -60,6 +60,20 @@ def say(value: int | float, rng: random.Random) -> str:
     return words + (" point " + " ".join(_ONES[int(d)] for d in decimals) if decimals else "")
 
 
+def euros(amount: float) -> str:
+    """People say "163 euros 50", not "163.5 euros"."""
+    whole, cents = divmod(round(amount * 100), 100)
+    return f"{whole} euro{'s' * (whole != 1)}" + (f" {cents:02d}" if cents else "")
+
+
+def say_price(amount: float, rng: random.Random) -> str:
+    """A price in the user's sentence: "4.50 euros" or "four euros fifty"."""
+    if rng.random() < 0.35:
+        return f"{amount:.2f} euros"
+    whole, cents = divmod(round(amount * 100), 100)
+    return f"{number_words(whole)} euros" + (f" {number_words(cents)}" if cents else "")
+
+
 def clock(hour: int, minute: int) -> str:
     part = "in the morning" if hour < 12 else "in the afternoon" if hour < 18 else "in the evening"
     if (hour, minute) == (12, 0):
