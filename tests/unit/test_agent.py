@@ -44,22 +44,23 @@ class Setup:
     def __init__(self, tmp_path, *replies, answer=True):
         self.llm = ScriptedLLM(*replies)
         self.questions = []
+        self.answer = answer
         self.results = []
         self.notes = NoteStore(tmp_path / "notes.db")
-
-        async def ask(question):
-            self.questions.append(question)
-            return answer
 
         self.agent = Agent(
             self.llm,
             default_registry(database=tmp_path / "notes.db"),
-            ask,
             on_tool=lambda call, result: self.results.append((call.name, str(result.status))),
         )
 
+    async def ask(self, question):
+        self.questions.append(question)
+        return self.answer
+
     async def say(self, text="question"):
-        return "".join([p async for p in self.agent.reply([{"role": "user", "content": text}])])
+        messages = [{"role": "user", "content": text}]
+        return "".join([piece async for piece in self.agent.reply(messages, self.ask)])
 
 
 async def test_direct_answer_uses_no_tool(tmp_path):
@@ -90,7 +91,7 @@ async def test_several_calls_in_one_reply_run_in_order(tmp_path):
 async def test_note_is_saved_once_after_a_yes(tmp_path):
     setup = Setup(tmp_path, NOTE, "Saved.")
     assert await setup.say() == "Saved."
-    assert setup.questions == ["Save this note? \"Call Sam\""]  # fmt: skip
+    assert setup.questions == ['Save this note? "Call Sam" Yes or no?']
     assert setup.notes.all() == [(1, "Call Sam")]
 
 
@@ -99,6 +100,12 @@ async def test_no_note_without_a_clear_yes(tmp_path, answer):
     setup = Setup(tmp_path, NOTE, "Not saved.", answer=answer)
     await setup.say()
     assert setup.results == [("create_note", "permission_denied")]
+    assert setup.notes.all() == []
+
+
+async def test_no_note_when_nobody_can_be_asked(tmp_path):
+    setup = Setup(tmp_path, NOTE, "Not saved.")
+    assert [piece async for piece in setup.agent.reply([])]
     assert setup.notes.all() == []
 
 

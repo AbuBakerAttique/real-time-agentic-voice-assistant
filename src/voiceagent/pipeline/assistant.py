@@ -3,6 +3,7 @@
     LISTENING  mic -> VAD -> endpointer, waiting for a finished utterance
     THINKING   speech to text, then the LLM until the first sentence has been synthesised
     SPEAKING   the reply plays; the LLM may still be writing later sentences
+    CONFIRMING a tool needs approval: the question was spoken, waiting for yes or no
 
 Half-duplex: while THINKING or SPEAKING the microphone is still read (so its buffer
 never overflows), but turn events are ignored and the endpointer is reset when the
@@ -25,13 +26,16 @@ from enum import StrEnum
 
 from voiceagent.audio.speaker import Speaker
 from voiceagent.core.errors import StageError
-from voiceagent.core.workers import run_mlx
+from voiceagent.core.workers import run_mlx, run_tts
 from voiceagent.llm.conversation import Conversation
+from voiceagent.pipeline.consent import parse_consent
 from voiceagent.pipeline.listener import detect_turns
 from voiceagent.pipeline.speech import respond_aloud
 from voiceagent.stt.filters import rejection_reason
 from voiceagent.vad.endpointer import Endpointer, Utterance
 from voiceagent.vad.loudness import LoudnessGate, speech_level
+
+CONFIRM_TIMEOUT_S = 10.0  # silence means no
 
 log = logging.getLogger(__name__)
 
@@ -40,6 +44,7 @@ class State(StrEnum):
     LISTENING = "listening"
     THINKING = "thinking"
     SPEAKING = "speaking"
+    CONFIRMING = "confirming"
 
 
 @dataclass
@@ -86,6 +91,8 @@ class VoiceAssistant:
         self._on_turn = on_turn or (lambda record: None)
         self.state = State.LISTENING
         self.turns: list[TurnRecord] = []
+        self._answer_audio: asyncio.Future[Utterance] | None = None  # set while CONFIRMING
+        self._clear_hearing: Callable[[], None] = lambda: None  # set by run()
 
     def _set_state(self, state: State) -> None:
         if state != self.state:
@@ -145,16 +152,75 @@ class VoiceAssistant:
             self.conversation,
             transcript.text,
             on_sentence=lambda sentence: self._on_text("assistant", sentence),
-            on_first_audio=lambda: self._set_state(State.SPEAKING),
+            on_audio=lambda: self._set_state(State.SPEAKING),
+            confirm=self._confirm,
         )
         record.first_token_s = record.stt_s + stats.llm.first_token_s
         record.first_audio_s = record.stt_s + stats.first_audio_s
         if len(self.conversation.turns) > turns_before:
             record.reply = self.conversation.turns[-1][1]
 
+    async def _confirm(self, question: str) -> bool:
+        """Listen for yes or no. The question has just been spoken. Silence means no."""
+        for last_try in (False, True):
+            answer = await self._hear_answer()
+            if answer is None:
+                self._on_text("you", "(no answer)")
+                return False
+            self._on_text("you", answer)
+            consent = parse_consent(answer)
+            if consent is not None:
+                return consent
+            if not last_try:
+                await self._say("Sorry, please say just yes or no.")
+        return False
+
+    async def _hear_answer(self) -> str | None:
+        """The next thing the user says, or None if nothing usable comes in time."""
+        try:
+            async with asyncio.timeout(CONFIRM_TIMEOUT_S):
+                while True:
+                    self._clear_hearing()  # also drops our own question
+                    self._answer_audio = asyncio.get_running_loop().create_future()
+                    self._set_state(State.CONFIRMING)
+                    utterance = await self._answer_audio
+                    self._set_state(State.THINKING)
+                    # Someone else in the room must not be able to approve.
+                    if self.loudness is not None and self.loudness.too_quiet(
+                        speech_level(utterance.audio)
+                    ):
+                        continue
+                    try:
+                        transcript = await run_mlx(self.stt.transcribe_detailed, utterance.audio)
+                    except Exception as error:
+                        raise StageError("stt", error) from error
+                    if not rejection_reason(transcript):
+                        return transcript.text
+        except TimeoutError:
+            return None
+        finally:
+            self._answer_audio = None
+            self._set_state(State.THINKING)
+
+    async def _say(self, text: str) -> None:
+        self._on_text("assistant", text)
+        try:
+            audio = await run_tts(self.tts.synthesize, text)
+        except Exception as error:
+            raise StageError("tts", error) from error
+        self._set_state(State.SPEAKING)
+        self.speaker.play(audio)
+        await self.speaker.drained()
+
     async def run(self, mic, vad, endpointer: Endpointer) -> None:
         """Listen forever (until cancelled), answering one utterance at a time."""
         pending: asyncio.Queue[Utterance] = asyncio.Queue(maxsize=1)
+
+        def clear_hearing() -> None:
+            endpointer.reset()
+            vad.reset()
+
+        self._clear_hearing = clear_hearing
 
         async def answer_turns() -> None:
             while True:
@@ -162,8 +228,7 @@ class VoiceAssistant:
                 await self.handle_utterance(utterance)
                 # Throw away what the mic picked up while we were busy, including our
                 # own voice, so the next turn starts clean.
-                endpointer.reset()
-                vad.reset()
+                clear_hearing()
 
         worker = asyncio.create_task(answer_turns())
         self.state = State.LISTENING
@@ -173,6 +238,10 @@ class VoiceAssistant:
             async for event in detect_turns(mic, vad, endpointer):
                 if worker.done():  # only a bug can end the worker; surface it
                     worker.result()
+                if self._answer_audio is not None:
+                    if isinstance(event, Utterance) and not self._answer_audio.done():
+                        self._answer_audio.set_result(event)
+                    continue
                 if self.state != State.LISTENING or not pending.empty():
                     continue  # half-duplex
                 if isinstance(event, Utterance):

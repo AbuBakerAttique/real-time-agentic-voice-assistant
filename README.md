@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. The first five tools exist but work in the typed chat but not in the voice conversation yet. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -24,8 +24,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Basic voice conversation (terminal) | ✅ Done |
 | Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
 | First five tools with permissions and approval (typed test only) | ✅ Done |
-| Agent loop with tools in the typed chat (LangGraph) | ✅ Done |
-| Tools and spoken approval in the voice conversation | 🔨 Next |
+| Agent loop with tools and spoken approval (LangGraph) | 🔨 Built, live test pending |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
@@ -35,7 +34,7 @@ The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.m
 
 ## What works today
 
-A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers up to 12 recent exchanges, so follow-up questions work.
+A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers up to 12 recent exchanges, so follow-up questions work. Before it saves a note, it reads the note back and waits for a spoken yes; "no", silence or an unclear answer saves nothing.
 
 ```mermaid
 flowchart LR
@@ -82,11 +81,12 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 - Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
 - Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
-- The voice conversation cannot use the tools yet. No long-term memory, English only.
+- The base model sometimes answers without calling a tool it needs. The response times in the report were measured without tools.
+- No long-term memory, English only.
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; the agent and the first tools work in the typed chat only; memory, interruption and web interface are not built.
+This is the target design. The voice pipeline above is built; the agent has its first five tools; memory, interruption and web interface are not built.
 
 ```mermaid
 flowchart LR

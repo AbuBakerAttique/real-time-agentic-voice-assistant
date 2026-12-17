@@ -54,14 +54,12 @@ class Agent:
         self,
         llm,
         registry: ToolRegistry,
-        ask: Ask,
         on_tool: Callable[[ToolCall, ToolResult], None] | None = None,
     ):
         self.llm = llm
         self.registry = registry
         self.tools = registry.schemas()
         self.turn_messages: list[dict] = []  # what the last finished turn added
-        self._ask = ask
         self._on_tool = on_tool or (lambda call, result: None)
         self._memory = InMemorySaver()  # holds a paused turn; emptied after each turn
         graph = StateGraph(AgentState)
@@ -74,8 +72,10 @@ class Agent:
         graph.add_conditional_edges("run", self._next, ["think", "ask", "run", END])
         self._graph = graph.compile(checkpointer=self._memory)
 
-    async def reply(self, messages: list[dict]) -> AsyncIterator[str]:
+    async def reply(self, messages: list[dict], ask: Ask | None = None) -> AsyncIterator[str]:
         """Yield the text for the user as it is written. Tool calls are not part of it.
+
+        `ask` puts a question to the user. Without it, every guarded tool is refused.
 
         Afterwards `turn_messages` holds everything the turn added, for the history.
         """
@@ -104,7 +104,8 @@ class Agent:
                             question = data["__interrupt__"][0].value
                 graph_input = None
                 if question is not None:
-                    graph_input = Command(resume=await self._ask(question) is True)
+                    approved = ask is not None and await ask(question) is True
+                    graph_input = Command(resume=approved)
             final = await self._graph.aget_state(config)
             self.turn_messages = final.values["messages"][len(messages) :]
         finally:

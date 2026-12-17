@@ -40,7 +40,7 @@ class CreateNote(Tool):
         self._store = store
 
     def approval_question(self, args: CreateNoteInput) -> str:
-        return f'Save this note? "{args.text}"'
+        return f'Save this note? "{args.text}" Yes or no?'
 
     def run(self, args: CreateNoteInput) -> CreateNoteOutput:
         try:

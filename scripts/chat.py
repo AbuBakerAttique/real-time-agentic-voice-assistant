@@ -49,7 +49,7 @@ class Assistant:
     async def _answer_in_text(self, text: str) -> None:
         stats = ReplyStats()
         print("assistant> ", end="", flush=True)
-        async for piece in stream_reply(self.llm, self.conversation, text, stats):
+        async for piece in stream_reply(self.llm, self.conversation, text, stats, ask=ask):
             print(piece, end="", flush=True)
         print(
             f"\n  [first token {stats.first_token_s * 1000:.0f} ms, "
@@ -67,6 +67,7 @@ class Assistant:
             self.conversation,
             text,
             on_sentence=lambda s: print(f"assistant> {s}", flush=True),
+            confirm=ask,
         )
         tts_ms = sum(stats.tts_s) / max(len(stats.tts_s), 1) * 1000
         print(
@@ -79,7 +80,7 @@ class Assistant:
 
 
 async def ask(question: str) -> bool:
-    answer = await asyncio.to_thread(input, f"\n{question} [y/N] ")
+    answer = await asyncio.to_thread(input, f"\n{question} [y/n] ")
     return answer.strip().lower() in ("y", "yes")
 
 
@@ -105,7 +106,7 @@ async def main_async(mute: bool) -> None:
     settings = Settings()
     print("Loading models...")
     llm = await run_mlx(LLMEngine, settings)
-    agent = Agent(llm, default_registry(), ask, on_tool=show_tool)
+    agent = Agent(llm, default_registry(), on_tool=show_tool)
     await run_mlx(llm.warm_up, AGENT_SYSTEM_PROMPT, agent.tools)
     conversation = Conversation(AGENT_SYSTEM_PROMPT, max_turns=settings.history_turns)
 

@@ -12,6 +12,9 @@ already writing sentence 2. The user hears the start of the reply after roughly
 A TaskGroup runs the two tasks: if either fails, the other is cancelled, playback
 stops, and a StageError ("llm" or "tts") reaches the caller, which logs it and goes
 back to listening.
+
+If a tool needs approval, `write` speaks the question through the same queue, waits until it
+has been played, and only then lets `confirm` collect the answer.
 """
 
 import asyncio
@@ -20,7 +23,7 @@ from collections.abc import Callable
 from contextlib import aclosing
 from dataclasses import dataclass, field
 
-from voiceagent.agent.graph import Agent
+from voiceagent.agent.graph import Agent, Ask
 from voiceagent.audio.speaker import Speaker
 from voiceagent.core.errors import StageError
 from voiceagent.core.workers import run_tts
@@ -48,7 +51,8 @@ async def respond_aloud(
     user_text: str,
     stats: SpokenReplyStats | None = None,
     on_sentence: Callable[[str], None] | None = None,
-    on_first_audio: Callable[[], None] | None = None,
+    on_audio: Callable[[], None] | None = None,  # called for every sentence that is played
+    confirm: Ask | None = None,
 ) -> SpokenReplyStats:
     stats = stats if stats is not None else SpokenReplyStats()
     sentences: asyncio.Queue[str | None] = asyncio.Queue()
@@ -61,8 +65,27 @@ async def respond_aloud(
 
     async def write() -> None:
         chunker = SentenceChunker()
+
+        async def ask(question: str) -> bool:
+            # Say what the LLM wrote before the tool call, then the question.
+            for sentence in chunker.flush():
+                emit(sentence)
+            spoken = SentenceChunker()  # a long note is spoken in parts, like a reply
+            for sentence in [*spoken.push(question), *spoken.flush()]:
+                emit(sentence)
+            await sentences.join()
+            await speaker.drained()
+            return await confirm(question)
+
         try:
-            reply = stream_reply(llm, conversation, user_text, stats.llm, commit=False)
+            reply = stream_reply(
+                llm,
+                conversation,
+                user_text,
+                stats.llm,
+                commit=False,
+                ask=ask if confirm is not None else None,
+            )
             async with aclosing(reply) as pieces:
                 async for piece in pieces:
                     for sentence in chunker.push(piece):
@@ -71,6 +94,8 @@ async def respond_aloud(
             # comes out here, when the reply ends.
             for sentence in chunker.flush():
                 emit(sentence)
+        except StageError:  # from confirm, which names its own stage
+            raise
         except Exception as error:
             raise StageError("llm", error) from error
         finally:
@@ -90,8 +115,9 @@ async def respond_aloud(
             speaker.play(audio)
             if not stats.first_audio_s:
                 stats.first_audio_s = time.perf_counter() - start
-                if on_first_audio is not None:
-                    on_first_audio()
+            if on_audio is not None:
+                on_audio()
+            sentences.task_done()
 
     try:
         async with asyncio.TaskGroup() as group:

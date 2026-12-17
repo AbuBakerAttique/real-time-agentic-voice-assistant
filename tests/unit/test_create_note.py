@@ -49,7 +49,7 @@ async def test_the_user_confirms_exactly_what_is_saved(database):
 
     # Carriage return, terminal escape and right-to-left override could hide the real text.
     result = await create(database, approve, text=" Call\r\nSam\x1b[2K‮ now ")
-    assert questions == ['Save this note? "Call Sam[2K now"']
+    assert questions == ['Save this note? "Call Sam[2K now" Yes or no?']
     assert result.output["saved_text"] == "Call Sam[2K now"
 
 
