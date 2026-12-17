@@ -1,6 +1,9 @@
-"""End-to-end latency and memory of the whole voice pipeline.
+r"""End-to-end latency and memory of the whole voice pipeline.
 
-    uv run python benchmarks/end_to_end.py
+    uv run python benchmarks/end_to_end.py                                # without tools
+    uv run python benchmarks/end_to_end.py --tools --label tools_chat     # same questions
+    uv run python benchmarks/end_to_end.py --tools --label tools_used \
+        --questions benchmarks/latency_tool_conversations.json            # mostly need a tool
 
 Three scripted 16-turn conversations (48 questions) are played into the real pipeline at
 real-time speed: VAD, end-of-turn detection, loudness check, speech recognition, LLM,
@@ -12,6 +15,9 @@ handed to the speaker. That includes the end-of-turn pause (end_silence_ms).
 Differences from real use: the questions are spoken by a Kokoro voice over faint noise,
 the reply is not played aloud (so the next question comes sooner), and the delay of the
 microphone and speaker hardware is not included. Temperature is 0.
+
+With --tools the LLM is the agent with its real tools, reading this repository. create_note is
+not measured, because its first audio is a question and the rest waits for the user.
 """
 
 import argparse
@@ -101,17 +107,19 @@ def peak_memory_gb() -> float | None:
     return round(float(match[1]) / (1 if match[2] == "G" else 1024), 2)
 
 
-async def run(label: str) -> None:
+async def run(label: str, with_tools: bool, conversations: list[list[str]]) -> None:
     import mlx.core as mx
 
+    from voiceagent.agent.graph import Agent
     from voiceagent.audio.resample import resample
     from voiceagent.core.workers import run_mlx, run_tts
     from voiceagent.llm.conversation import Conversation
     from voiceagent.llm.engine import LLMEngine
-    from voiceagent.llm.prompts import VOICE_SYSTEM_PROMPT
+    from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, VOICE_SYSTEM_PROMPT
     from voiceagent.memory.embeddings import Embedder
     from voiceagent.pipeline.assistant import State, VoiceAssistant
     from voiceagent.stt import load_stt
+    from voiceagent.tools import default_registry
     from voiceagent.tts.kokoro import KokoroTTS
     from voiceagent.vad.endpointer import Endpointer
     from voiceagent.vad.loudness import LoudnessGate
@@ -121,6 +129,15 @@ async def run(label: str) -> None:
     stt = await run_mlx(load_stt, settings)
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
+    used: list[dict] = []  # tool calls of the current turn
+    agent = Agent(
+        llm,
+        default_registry(),
+        on_tool=lambda call, result: used.append({"tool": call.name, "status": str(result.status)}),
+    )
+    brain = agent if with_tools else llm
+    system_prompt = AGENT_SYSTEM_PROMPT if with_tools else VOICE_SYSTEM_PROMPT
+    tools = agent.tools if with_tools else None
     with contextlib.redirect_stdout(io.StringIO()):
         tts = await run_tts(KokoroTTS, settings)
         await run_tts(tts.synthesize, "Warm up.")
@@ -128,7 +145,6 @@ async def run(label: str) -> None:
     embedder.embed(["Warm up."])
     vad = SileroVAD(settings)
 
-    conversations = json.loads(CONVERSATIONS.read_text())
     tts.settings = settings.model_copy(update={"tts_voice": QUESTION_VOICE})
     spoken = [
         [
@@ -142,20 +158,21 @@ async def run(label: str) -> None:
     rows: list[dict] = []
     for c, questions in enumerate(conversations):
         # A fresh start-up for each conversation, as when the app is opened.
-        await run_mlx(llm.warm_up, VOICE_SYSTEM_PROMPT)
+        await run_mlx(llm.warm_up, system_prompt, tools)
         mic, speaker = ScriptedMicrophone(), SilentSpeaker()
         assistant = VoiceAssistant(
             stt,
-            llm,
+            brain,
             tts,
             speaker,
-            Conversation(VOICE_SYSTEM_PROMPT, max_turns=settings.history_turns),
+            Conversation(system_prompt, max_turns=settings.history_turns),
             loudness=LoudnessGate(settings.background_margin_db),
         )
         endpointer = Endpointer.from_settings(settings, frame_size=FRAME)
         task = asyncio.create_task(assistant.run(mic, vad, endpointer))
         for turn, question in enumerate(questions, start=1):
             await asyncio.sleep(0.6)
+            used.clear()
             before, speaker.first_play = len(assistant.turns), None
             mic.say(spoken[c][turn - 1])
             deadline = time.perf_counter() + 60
@@ -180,6 +197,7 @@ async def run(label: str) -> None:
                     "question": question,
                     "heard": record.user_text,
                     "reply": record.reply,
+                    "tools": list(used),
                     "valid": valid,
                     "end_to_end_ms": round(latency * 1000) if valid else None,
                     "transcript_ms": round(record.stt_s * 1000, 1),
@@ -194,8 +212,8 @@ async def run(label: str) -> None:
 
     good = [r for r in rows if r["valid"]]
 
-    def stage(key: str, items: list[dict]) -> dict:
-        return summarise([r[key] for r in items])
+    def stage(key: str, items: list[dict]) -> dict | None:
+        return summarise([r[key] for r in items]) if items else None
 
     for r in good:
         r["turn_end_detection_ms"] = round(
@@ -217,6 +235,10 @@ async def run(label: str) -> None:
                 "first_sentence_and_speech_ms",
             )
         },
+        "end_to_end_ms_without_tool_call": stage(
+            "end_to_end_ms", [r for r in good if not r["tools"]]
+        ),
+        "end_to_end_ms_with_tool_call": stage("end_to_end_ms", [r for r in good if r["tools"]]),
         "first_turns_llm_first_token_ms": [r["llm_first_token_ms"] for r in rows if r["turn"] == 1],
         "peak_process_memory_gb": peak_memory_gb(),
         "peak_mlx_memory_gb": round(mx.get_peak_memory() / 1e9, 2),
@@ -234,7 +256,10 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--label", default="latest", help="name of the result file")
-    asyncio.run(run(parser.parse_args().label))
+    parser.add_argument("--tools", action="store_true", help="answer with the agent and its tools")
+    parser.add_argument("--questions", type=Path, default=CONVERSATIONS)
+    args = parser.parse_args()
+    asyncio.run(run(args.label, args.tools, json.loads(args.questions.read_text())))
 
 
 if __name__ == "__main__":
