@@ -1,6 +1,6 @@
 # Test set for tool use
 
-**Status: draft, 60 of 240 examples, 20 of them reviewed. Not frozen yet.**
+**Status: draft, 120 of 240 examples, 60 of them reviewed. Not frozen yet.**
 
 This set measures how well the assistant decides what to do next: call the right tool with the right arguments, answer directly, ask for missing information, or say that it cannot do something. It is used to compare the original model with the fine-tuned one.
 
