@@ -24,7 +24,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Basic voice conversation (terminal) | ✅ Done |
 | Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
 | First five tools with permissions and approval (typed test only) | ✅ Done |
-| Agent loop with tools and spoken approval (LangGraph) | 🔨 Built, live test pending |
+| Agent loop with tools and spoken approval (LangGraph) | ✅ Done |
+| Response times with tools | 🔨 Next |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
