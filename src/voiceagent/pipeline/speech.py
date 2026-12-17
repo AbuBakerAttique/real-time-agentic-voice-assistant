@@ -20,6 +20,7 @@ from collections.abc import Callable
 from contextlib import aclosing
 from dataclasses import dataclass, field
 
+from voiceagent.agent.graph import Agent
 from voiceagent.audio.speaker import Speaker
 from voiceagent.core.errors import StageError
 from voiceagent.core.workers import run_tts
@@ -40,7 +41,7 @@ class SpokenReplyStats:
 
 
 async def respond_aloud(
-    llm: LLMEngine,
+    llm: LLMEngine | Agent,
     tts: KokoroTTS,
     speaker: Speaker,
     conversation: Conversation,
@@ -109,5 +110,5 @@ async def respond_aloud(
         raise
     # Only now, with the whole reply written and played, does the turn enter the
     # history: the model must not believe the user heard something they did not.
-    conversation.commit(user_text, stats.llm.text)
+    conversation.commit(user_text, stats.llm.text, stats.llm.messages)
     return stats

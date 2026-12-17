@@ -44,3 +44,14 @@ def test_old_turns_are_dropped_in_groups_so_the_prompt_start_stays_stable():
     assert starts[:12] == ["q0"] * 12
     assert starts[12:16] == ["q4"] * 4
     assert starts[16:] == ["q8"] * 4
+
+
+def test_tool_messages_are_dropped_together_with_their_turn():
+    conversation = Conversation("system", max_turns=2)
+    for number in range(3):
+        steps = [{"role": "tool", "content": f"r{number}"}, {"role": "assistant", "content": "a"}]
+        conversation.commit(f"q{number}", "a", steps)
+    contents = [m["content"] for m in conversation.messages_for("new")]
+    assert contents == ["system", "q1", "r1", "a", "q2", "r2", "a", "new"]
+    conversation.clear()
+    assert len(conversation.messages_for("new")) == 2

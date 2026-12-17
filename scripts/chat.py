@@ -3,6 +3,8 @@
 uv run python scripts/chat.py           # type; /reset clears history, /quit ends
 uv run python scripts/chat.py --mute    # print replies only, no speech
 
+The assistant can use its tools here. It asks before it saves a note.
+
 Useful to test the LLM and TTS without the microphone. To talk by voice: uv run voiceagent
 
 After each reply: time to first token, to first sentence and to first audio (all from
@@ -18,10 +20,12 @@ from voiceagent.core.settings import Settings, enforce_offline
 
 enforce_offline()
 
+from voiceagent.agent.graph import Agent  # noqa: E402
 from voiceagent.core.workers import run_mlx, run_tts  # noqa: E402
 from voiceagent.llm.conversation import Conversation  # noqa: E402
-from voiceagent.llm.prompts import VOICE_SYSTEM_PROMPT  # noqa: E402
+from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT  # noqa: E402
 from voiceagent.pipeline.responder import ReplyStats, stream_reply  # noqa: E402
+from voiceagent.tools import default_registry  # noqa: E402
 
 log = logging.getLogger("chat")
 
@@ -49,7 +53,7 @@ class Assistant:
             print(piece, end="", flush=True)
         print(
             f"\n  [first token {stats.first_token_s * 1000:.0f} ms, "
-            f"{stats.tokens_per_s:.0f} tokens/s, "
+            f"total {stats.total_s * 1000:.0f} ms, "
             f"remembering {len(self.conversation.turns)} turns]\n"
         )
 
@@ -74,6 +78,15 @@ class Assistant:
         )
 
 
+async def ask(question: str) -> bool:
+    answer = await asyncio.to_thread(input, f"\n{question} [y/N] ")
+    return answer.strip().lower() in ("y", "yes")
+
+
+def show_tool(call, result) -> None:
+    print(f"\n  [{call.name} {call.arguments}: {result.status}]", flush=True)
+
+
 async def keyboard_chat(assistant: Assistant) -> None:
     while True:
         text = (await asyncio.to_thread(input, "you> ")).strip()
@@ -92,8 +105,9 @@ async def main_async(mute: bool) -> None:
     settings = Settings()
     print("Loading models...")
     llm = await run_mlx(LLMEngine, settings)
-    await run_mlx(llm.warm_up, VOICE_SYSTEM_PROMPT)
-    conversation = Conversation(VOICE_SYSTEM_PROMPT, max_turns=settings.history_turns)
+    agent = Agent(llm, default_registry(), ask, on_tool=show_tool)
+    await run_mlx(llm.warm_up, AGENT_SYSTEM_PROMPT, agent.tools)
+    conversation = Conversation(AGENT_SYSTEM_PROMPT, max_turns=settings.history_turns)
 
     async with contextlib.AsyncExitStack() as stack:
         tts = speaker = None
@@ -104,7 +118,7 @@ async def main_async(mute: bool) -> None:
             tts = await run_tts(KokoroTTS, settings)
             await run_tts(tts.synthesize, "Warm up.")
             speaker = await stack.enter_async_context(Speaker(tts.sample_rate))
-        await keyboard_chat(Assistant(llm, conversation, tts, speaker))
+        await keyboard_chat(Assistant(agent, conversation, tts, speaker))
 
 
 def main() -> None:

@@ -5,6 +5,7 @@ from collections.abc import AsyncIterator
 from contextlib import aclosing
 from dataclasses import dataclass
 
+from voiceagent.agent.graph import Agent
 from voiceagent.core.workers import stream_mlx
 from voiceagent.llm.conversation import Conversation
 from voiceagent.llm.engine import LLMEngine
@@ -16,6 +17,7 @@ class ReplyStats:
     total_s: float = 0.0
     tokens: int = 0
     text: str = ""
+    messages: list[dict] | None = None  # with the tool calls and results, if there were any
 
     @property
     def tokens_per_s(self) -> float:
@@ -24,7 +26,7 @@ class ReplyStats:
 
 
 async def stream_reply(
-    llm: LLMEngine,
+    llm: LLMEngine | Agent,
     conversation: Conversation,
     user_text: str,
     stats: ReplyStats | None = None,
@@ -40,7 +42,11 @@ async def stream_reply(
     messages = conversation.messages_for(user_text)
     pieces: list[str] = []
     start = time.perf_counter()
-    async with aclosing(stream_mlx(lambda: llm.stream(messages))) as tokens:
+    if isinstance(llm, Agent):  # may run tools in between; only the text arrives here
+        source = llm.reply(messages)
+    else:
+        source = stream_mlx(lambda: llm.stream(messages))
+    async with aclosing(source) as tokens:
         async for piece in tokens:
             if not pieces:
                 stats.first_token_s = time.perf_counter() - start
@@ -49,5 +55,7 @@ async def stream_reply(
             yield piece
     stats.total_s = time.perf_counter() - start
     stats.text = "".join(pieces).strip()
+    if isinstance(llm, Agent):
+        stats.messages = llm.turn_messages
     if commit:
-        conversation.commit(user_text, stats.text)
+        conversation.commit(user_text, stats.text, stats.messages)

@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. The first five tools exist but are not connected to the voice conversation yet. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. The first five tools exist but work in the typed chat but not in the voice conversation yet. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -24,7 +24,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Basic voice conversation (terminal) | ✅ Done |
 | Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
 | First five tools with permissions and approval (typed test only) | ✅ Done |
-| Agent loop, tools in the voice conversation | 🔨 Next |
+| Agent loop with tools in the typed chat (LangGraph) | ✅ Done |
+| Tools and spoken approval in the voice conversation | 🔨 Next |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
@@ -85,7 +86,7 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; the first tools exist but are not connected to it; the agent, memory, interruption and web interface are not built.
+This is the target design. The voice pipeline above is built; the agent and the first tools work in the typed chat only; memory, interruption and web interface are not built.
 
 ```mermaid
 flowchart LR
@@ -198,7 +199,7 @@ still leak into the microphone. macOS asks for microphone permission on the firs
 
 ```bash
 uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop
-uv run python scripts/chat.py              # type instead of speaking
+uv run python scripts/chat.py              # type instead of speaking; can use the tools
 uv run python scripts/listen.py            # see what the voice activity detector hears
 ```
 
@@ -213,8 +214,8 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, asyncio, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-**Planned:** QLoRA fine-tuning with MLX-LM, LangGraph, MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
+**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
+**Planned:** QLoRA fine-tuning with MLX-LM, MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
 
 ## Privacy
 

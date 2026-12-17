@@ -93,14 +93,15 @@ class LLMEngine:
         # The last generated token has been sampled but not always read by the model.
         self._cache, self._cached_tokens = cache, tokens[: cache[0].offset]
 
-    def warm_up(self, system_prompt: str | None = None) -> None:
+    def warm_up(self, system_prompt: str | None = None, tools: list[dict] | None = None) -> None:
         """Do the slow first-time work now, not on the user's first turn.
 
         Compiles the kernels and, given the system prompt, reads it into the prompt cache.
+        Pass the same tools as later, because they are written into the system message.
         The first real turn then shares that prefix and only has to read the question.
         """
         messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
-        self.generate([*messages, {"role": "user", "content": "Hi"}], max_tokens=2)
+        self.generate([*messages, {"role": "user", "content": "Hi"}], tools=tools, max_tokens=2)
 
     def generate(self, messages: list[dict], **kwargs) -> str:
         return "".join(self.stream(messages, **kwargs))

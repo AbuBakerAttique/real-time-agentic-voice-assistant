@@ -21,6 +21,7 @@ dependencies = [
     "misaki[en]; sys_platform == 'darwin'",
     # spaCy English model used by misaki. Installed up front so it is never fetched at runtime.
     "en-core-web-sm; sys_platform == 'darwin'",
+    "langgraph>=1.3.4",
 ]
 
 [project.scripts]

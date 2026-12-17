@@ -34,3 +34,36 @@ def parse_tool_calls(text: str) -> list[ToolCall]:
             continue
         position = end  # text inside the arguments is never read as another call
     return calls
+
+
+class ToolCallFilter:
+    """Splits a token stream into text for the user and tool calls, which must not be spoken.
+
+    Everything from the first <tool_call> on is hidden. A possible beginning of the tag, such
+    as "<too", is held back until the next piece shows what it is.
+    """
+
+    TAG = "<tool_call>"
+
+    def __init__(self):
+        self._held = ""
+        self.found_call = False
+
+    def push(self, piece: str) -> str:
+        """Return the text that is now certain to be for the user."""
+        if self.found_call:
+            return ""
+        text = self._held + piece
+        before, tag, _ = text.partition(self.TAG)
+        if tag:
+            self.found_call = True
+            self._held = ""
+            return before
+        keep = next((n for n in range(len(self.TAG) - 1, 0, -1) if text.endswith(self.TAG[:n])), 0)
+        self._held = text[len(text) - keep :]
+        return text[: len(text) - keep]
+
+    def flush(self) -> str:
+        """Call at the end of the stream."""
+        text, self._held = self._held, ""
+        return text

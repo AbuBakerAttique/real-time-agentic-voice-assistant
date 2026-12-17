@@ -11,7 +11,10 @@ of the earlier turns.
 
 A turn is committed only when its reply is complete. If the LLM fails half-way, the
 user's message is not stored either, so the history never holds a question without an
-answer, and user and assistant messages always alternate.
+answer.
+
+Tool calls and their results stay in the history too. With only the spoken text, the model
+sees itself give the time without using a tool, copies that, and invents the next answer.
 """
 
 from dataclasses import dataclass, field
@@ -21,21 +24,28 @@ from dataclasses import dataclass, field
 class Conversation:
     system_prompt: str
     max_turns: int = 12
-    turns: list[tuple[str, str]] = field(default_factory=list)  # (user, assistant)
+    turns: list[tuple[str, str]] = field(default_factory=list)  # (user, what was said)
+    # For each turn, all messages after the user's: tool calls, tool results, the answer.
+    _messages: list[list[dict]] = field(default_factory=list, repr=False)
 
     def messages_for(self, user_text: str) -> list[dict]:
         """The full prompt for a new user message: system, recent turns, new message."""
         messages = [{"role": "system", "content": self.system_prompt}]
-        for user, assistant in self.turns:
+        for (user, _), answer in zip(self.turns, self._messages, strict=True):
             messages.append({"role": "user", "content": user})
-            messages.append({"role": "assistant", "content": assistant})
+            messages.extend(answer)
         messages.append({"role": "user", "content": user_text})
         return messages
 
-    def commit(self, user_text: str, reply: str) -> None:
+    def commit(self, user_text: str, reply: str, messages: list[dict] | None = None) -> None:
+        """Store a finished turn. `messages` is needed only if tools were used."""
         self.turns.append((user_text, reply))
+        self._messages.append(messages or [{"role": "assistant", "content": reply}])
         if len(self.turns) > self.max_turns:
-            del self.turns[: max(1, self.max_turns // 3)]
+            dropped = max(1, self.max_turns // 3)
+            del self.turns[:dropped]
+            del self._messages[:dropped]
 
     def clear(self) -> None:
         self.turns.clear()
+        self._messages.clear()

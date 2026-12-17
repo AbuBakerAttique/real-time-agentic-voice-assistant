@@ -73,6 +73,16 @@ class ToolRegistry:
             if self._tools[name].permission is not Permission.FORBIDDEN
         ]
 
+    def approval_question(self, call: ToolCall) -> str | None:
+        """The question for the user, or None if this call needs none or will be refused anyway."""
+        tool = self._tools.get(call.name)
+        if tool is None or tool.permission is not Permission.APPROVAL_REQUIRED:
+            return None
+        try:
+            return tool.approval_question(tool.Input.model_validate(call.arguments))
+        except ValidationError:
+            return None
+
     async def execute(self, call: ToolCall, approve: Approver | None = None) -> ToolResult:
         """Run one call. Never raises for a bad call or a broken tool: the LLM gets the error."""
         result = await self._execute(call, approve)
