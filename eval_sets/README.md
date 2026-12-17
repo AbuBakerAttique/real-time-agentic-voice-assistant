@@ -1,6 +1,6 @@
 # Test set for tool use
 
-**Status: draft, 180 of 240 examples, 120 of them reviewed. Not frozen yet.**
+**Status: all 240 examples are written, 120 of them reviewed by the project owner. Not frozen yet.**
 
 This set measures how well the assistant decides what to do next: call the right tool with the right arguments, answer directly, ask for missing information, or say that it cannot do something. It is used to compare the original model with the fine-tuned one.
 
@@ -38,6 +38,6 @@ uv run python -m ml.evaluation.test_set --show    # or --new for the ones not ye
 
 ## How the examples are made
 
-The examples are drafted with an AI coding assistant and then reviewed one by one by the project owner, who corrects or rejects them and adds their own. They are invented, and contain no personal data.
+All examples are drafted with an AI coding assistant. They are invented, and contain no personal data. The project owner reviewed and approved the first 120 (`"reviewed": true`). The other 120 have so far been checked only by the AI assistant and by the automatic checks. The set contains no sentences from real users, which is a limitation: results may differ on real speech.
 
 The check for `clarify`, `answer` and `refuse` is limited: the reply text can only be tested for certain words. How these are scored is decided in Phase 8, before the first run.
