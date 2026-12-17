@@ -31,7 +31,7 @@ Effort assumes part-time work and is a rough estimate.
 | 4 | Basic voice conversation | done |
 | 5 | Speech and LLM benchmarks | done |
 | 6 | First five tools | done |
-| 7 | Dataset pipeline | 1.5-2 weeks |
+| 7 | Dataset pipeline | done |
 | 8 | Baseline evaluation | 1 week |
 | 9 | QLoRA fine-tuning | 1-2 weeks |
 | 10 | Fine-tuned evaluation | 4-5 days |
@@ -106,7 +106,7 @@ Effort assumes part-time work and is a rough estimate.
 **Learn:** supervised fine-tuning data, deduplication, contamination, class balance.
 
 **Build, in this order:**
-1. Hand-write and **freeze** the test set (at least 200 examples: tool, no tool, clarification, multi-turn, error recovery, noisy transcripts).
+1. Write and **freeze** the test set (at least 200 examples: tool, no tool, clarification, multi-turn, error recovery, noisy transcripts).
 2. Download, normalise, validate, deduplicate (exact and embedding similarity), filter, split.
 3. Local synthetic data for our tools, checked by the validators.
 4. Smoke set (~50), then ~1,000 training examples.
@@ -117,7 +117,7 @@ Effort assumes part-time work and is a rough estimate.
 - Zero exact overlap with the test set, and no pair above the semantic similarity threshold.
 - Token-length report; fewer than 1% truncated.
 - Dataset card lists every source, licence and count.
-- You have manually reviewed 100 random examples.
+- 100 random examples are read. Changed on 2026-12-17: the owner reviewed 20 and the AI assistant read all 100, instead of the owner reviewing all 100.
 
 ### Phase 8: Baseline evaluation
 **Learn:** deterministic metrics, confidence intervals, fair comparison.

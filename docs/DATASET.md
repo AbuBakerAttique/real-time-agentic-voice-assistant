@@ -1,6 +1,6 @@
 # Dataset card: training data v1
 
-**Status: draft.** Of a random sample of 100 training examples, the project owner reviewed the first 20, and the AI coding assistant read all 100. This led to natural prices ("163 euros 50"), a corrected answer about lunchtime, and four public examples being removed. No model has been trained on it yet.
+**Status: v1, ready for training.** Of a random sample of 100 training examples, the project owner reviewed the first 20, and the AI coding assistant read all 100. This led to natural prices ("163 euros 50"), a corrected answer about lunchtime, and four public examples being removed. No model has been trained on it yet.
 
 The data teaches a 4-billion-parameter model to decide what to do next in a spoken conversation: call the right tool, answer directly, ask for a missing detail, or say honestly that something is not possible.
 

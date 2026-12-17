@@ -26,7 +26,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | First five tools with permissions and approval (typed test only) | ✅ Done |
 | Agent loop with tools and spoken approval (LangGraph) | ✅ Done |
 | Frozen test set for tool use ([details](eval_sets/README.md)) | ✅ Done |
-| Training data v1 ([dataset card](docs/DATASET.md)) | 🔄 In review |
+| Training data v1 ([dataset card](docs/DATASET.md)) | ✅ Done |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
 | Web interface | ⬜ Planned |
