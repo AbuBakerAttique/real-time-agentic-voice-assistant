@@ -1,0 +1,16 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "set_timer",
+   "description": "Start a countdown timer.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "minutes": {"type": "integer", "description": "Length in minutes"}
+    },
+    "required": ["minutes"]
+   }
+  }
+ }
+]
