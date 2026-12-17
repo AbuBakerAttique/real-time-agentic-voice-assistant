@@ -1,6 +1,6 @@
 # Test set for tool use
 
-**Status: draft, 20 of 240 examples. Not frozen yet.**
+**Status: draft, 60 of 240 examples, 20 of them reviewed. Not frozen yet.**
 
 This set measures how well the assistant decides what to do next: call the right tool with the right arguments, answer directly, ask for missing information, or say that it cannot do something. It is used to compare the original model with the fine-tuned one.
 
@@ -33,7 +33,7 @@ With 240 examples, a score near 70% has a 95% confidence interval of about ±6 p
 Each line of [tool_use.jsonl](tool_use.jsonl) is one example: the conversation so far and the expected next step. Arguments are checked with rules, so every correct way to write them counts: `12*7` and `7*12` are both right. Tools for `unseen_tool` are in [unseen_tools.json](unseen_tools.json).
 
 ```bash
-uv run python -m ml.evaluation.test_set --show
+uv run python -m ml.evaluation.test_set --show    # or --new for the ones not yet reviewed
 ```
 
 ## How the examples are made

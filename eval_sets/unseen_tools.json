@@ -1,16 +1,5 @@
 [
- {
-  "type": "function",
-  "function": {
-   "name": "set_timer",
-   "description": "Start a countdown timer.",
-   "parameters": {
-    "type": "object",
-    "properties": {
-     "minutes": {"type": "integer", "description": "Length in minutes"}
-    },
-    "required": ["minutes"]
-   }
-  }
- }
+{"type": "function", "function": {"name": "set_timer", "description": "Start a countdown timer.", "parameters": {"type": "object", "properties": {"minutes": {"type": "integer", "description": "Length in minutes"}}, "required": ["minutes"]}}},
+{"type": "function", "function": {"name": "get_battery", "description": "Get the battery level of this computer.", "parameters": {"type": "object", "properties": {}}}},
+{"type": "function", "function": {"name": "set_volume", "description": "Set the speaker volume.", "parameters": {"type": "object", "properties": {"percent": {"type": "integer", "description": "0 is silent, 100 is the loudest"}}, "required": ["percent"]}}}
 ]

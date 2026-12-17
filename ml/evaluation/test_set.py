@@ -117,6 +117,7 @@ class Example(Strict):
     unseen_tools: list[str] = Field(default_factory=list)  # offered besides our own five
     expected: Expected
     why: str  # what this example tests, for the reviewer
+    reviewed: bool = False  # the project owner has read and accepted it
 
     @property
     def last_user_text(self) -> str:
@@ -271,16 +272,18 @@ def show(example: Example) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--show", action="store_true", help="print every example")
+    parser.add_argument("--new", action="store_true", help="print the ones not yet reviewed")
     args = parser.parse_args()
     examples = load()
-    if args.show:
-        for example in examples:
+    for example in examples:
+        if args.show or (args.new and not example.reviewed):
             show(example)
     counts = Counter(example.category for example in examples)
     print(f"\n{'category':<18} have  target")
     for category, target in TARGET.items():
         print(f"{category:<18} {counts[category]:>4}  {target:>6}")
     print(f"{'total':<18} {len(examples):>4}  {sum(TARGET.values()):>6}")
+    print(f"{'reviewed':<18} {sum(example.reviewed for example in examples):>4}")
     if found := problems(examples):
         raise SystemExit("\n" + "\n".join(found))
     print("\nNo problems found.")
