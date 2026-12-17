@@ -122,6 +122,14 @@ async def test_follow_up_turn_sees_earlier_turn_in_the_prompt():
     assert "capital of France" in contents and "how many people live there" in contents
 
 
+async def test_reply_is_recorded_on_the_turn_that_drops_old_history():
+    assistant, _ = make(stt=FakeSTT(["one", "two", "three"]))
+    assistant.conversation.max_turns = 2
+    for _ in range(3):
+        record = await assistant.handle_utterance(utterance())
+    assert record.reply == "You said three."
+
+
 # --- the full loop with a fake microphone and VAD ---------------------------------
 
 SPEECH, SILENCE = 1.0, 0.0

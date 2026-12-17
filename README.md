@@ -25,7 +25,6 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
 | First five tools with permissions and approval (typed test only) | ✅ Done |
 | Agent loop with tools and spoken approval (LangGraph) | ✅ Done |
-| Response times with tools | 🔨 Next |
 | Dataset pipeline | ⬜ Planned |
 | Baseline evaluation, QLoRA fine-tuning, comparison | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
@@ -62,6 +61,7 @@ M4 Pro with 24 GB, on mains power, with the original model before fine-tuning:
 | | Result | Target |
 |---|---|---|
 | End of speech to first audio, p50 / p95 | 1.44 s / 2.14 s | p50 under 2.5 s |
+| The same when the reply uses a tool | 1.64 s / 3.11 s | not set |
 | LLM time to first token, p50 | 52 ms (891 ms before prompt caching) | under 500 ms |
 | LLM speed, p50 | 86 tokens/s | at least 25 |
 | Peak memory, all models loaded | 9.9 GB | under 16 GB |
@@ -80,9 +80,9 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
 - Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
-- Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark).
+- Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
-- The base model sometimes answers without calling a tool it needs. The response times in the report were measured without tools.
+- The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
 - No long-term memory, English only.
 
 ## Planned architecture

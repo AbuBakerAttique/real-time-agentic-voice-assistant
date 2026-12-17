@@ -1,15 +1,15 @@
 # Benchmark report: speech and latency
 
-Measured on 15 and 16 December 2026, with the original Qwen3-4B model, before any fine-tuning.
+Measured from 15 to 17 December 2026, with the original Qwen3-4B model, before any fine-tuning.
 
-After you stop talking, the assistant starts to answer in **1.44 s** (p50) and **2.14 s** (p95). All models together need at most **9.9 GB** of memory. The measurements led to two changes: Parakeet replaced Whisper for speech recognition, and the LLM now reuses what it has already read.
+After you stop talking, the assistant starts to answer in **1.44 s** (p50) and **2.14 s** (p95). All models together need at most **9.9 GB** of memory. When it has to use a tool, the typical wait is **1.64 s** and the slow case **3.11 s**. The measurements led to two changes: Parakeet replaced Whisper for speech recognition, and the LLM now reuses what it has already read.
 
 | Target | Result | Met |
 |---|---|---|
 | End of speech to first audio, p50 under 2.5 s | 1.44 s | Yes |
 | LLM time to first token, p50 under 500 ms | 52 ms alone, 83 ms in the full pipeline | Yes |
 | LLM speed of at least 25 tokens/s | 86 tokens/s (p50) | Yes |
-| Peak memory under 16 GB, all models loaded | 9.9 GB | Yes |
+| Peak memory under 16 GB, all models loaded | 9.9 GB, 10.7 GB with tools | Yes |
 
 p50 is the typical case: half the samples are faster. p95 is the slow case: 1 in 20 is slower.
 
@@ -33,6 +33,27 @@ The stage percentiles do not add up exactly to the total, because each is calcul
 - **The three slowest replies (2.26 to 2.32 s) were all turn 14.** Section 2 explains why.
 
 **Not covered:** the questions were spoken by a synthetic voice over faint noise. The delay of the microphone and speaker hardware is not included, so real use is slightly slower.
+
+### With tools
+
+Measured after the agent and its five tools were added. Each run has 48 spoken questions, and all were answered. The run without tools was repeated on the same day for a fair comparison.
+
+| End of speech to first audio | Replies | p50 | p95 | Slowest |
+|---|---|---|---|---|
+| Phase 5 questions, no tools | 48 | 1,449 ms | 2,137 ms | 2,341 ms |
+| Same questions, tools available but not used | 48 | 1,472 ms | 2,056 ms | 2,529 ms |
+| New questions, reply used a tool | 27 | **1,639 ms** | **3,107 ms** | 3,765 ms |
+| New questions, reply used no tool | 21 | 1,146 ms | 1,465 ms | 2,603 ms |
+
+- **Having tools costs almost nothing in ordinary conversation.** Their descriptions make the prompt longer, but they are read once at start-up and stay in the cache.
+- **Using a tool needs two LLM calls:** one to ask for the tool and one to answer with its result.
+- **The slow turn 14 gets worse.** Tool results stay in the history, so there is more to read again after old turns are dropped. The slowest replies in both tool rows were turn 14, at up to 3.8 s.
+- The two question sets differ, so rows 1 and 2 should not be compared with rows 3 and 4. The new questions have shorter answers.
+- Saving a note was not measured, because its time depends on how fast the user says yes.
+
+**Tool use is not reliable yet.** This run measures speed, not accuracy, but the replies show a weakness. 39 of the 48 new questions were meant for a tool and 27 used one. Of the other 12, two were misheard, and the rest were answered from earlier results or without the calculator. That is risky for things that change: late in a conversation the model gave the time without checking the clock. Improving this is a goal of the fine-tuning.
+
+In the saved results, the reply text of turn 13 is empty. The replies were spoken and timed; a bug left them out of the record, and it has been fixed since.
 
 ## 2. LLM: reusing earlier turns
 
@@ -105,7 +126,8 @@ In a live two-minute test with Parakeet, with nobody speaking and someone typing
 
 - The slow turn after old exchanges are dropped could be avoided by reading the shortened history while the user is listening.
 - The end-of-turn wait will be looked at together with interruption, in Phase 13.
-- All LLM measurements are without tools, which make the prompt longer.
+- Tool use needs its own accuracy test, on a frozen test set.
+- Section 2 was measured without tools.
 
 ## 6. Repeat the measurements
 
@@ -113,6 +135,8 @@ Run these from the project folder, with the laptop plugged in and other heavy ap
 
 ```bash
 uv run python benchmarks/end_to_end.py --label mains
+uv run python benchmarks/end_to_end.py --tools --label tools_chat
+uv run python benchmarks/end_to_end.py --tools --label tools_used --questions benchmarks/latency_tool_conversations.json
 uv run python benchmarks/latency.py llm --label prompt_cache_mains
 VOICEAGENT_PROMPT_CACHE=false uv run python benchmarks/latency.py llm --label no_cache_mains
 uv run python benchmarks/latency.py tts

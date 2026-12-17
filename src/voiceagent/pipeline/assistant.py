@@ -144,7 +144,6 @@ class VoiceAssistant:
             self.loudness.learn(level)
         self._on_text("you", transcript.text)
 
-        turns_before = len(self.conversation.turns)
         stats = await respond_aloud(
             self.llm,
             self.tts,
@@ -157,8 +156,7 @@ class VoiceAssistant:
         )
         record.first_token_s = record.stt_s + stats.llm.first_token_s
         record.first_audio_s = record.stt_s + stats.first_audio_s
-        if len(self.conversation.turns) > turns_before:
-            record.reply = self.conversation.turns[-1][1]
+        record.reply = stats.llm.text
 
     async def _confirm(self, question: str) -> bool:
         """Listen for yes or no. The question has just been spoken. Silence means no."""

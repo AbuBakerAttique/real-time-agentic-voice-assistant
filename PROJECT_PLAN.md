@@ -30,7 +30,7 @@ Effort assumes part-time work and is a rough estimate.
 | 3 | Download and test pretrained models | done |
 | 4 | Basic voice conversation | done |
 | 5 | Speech and LLM benchmarks | done |
-| 6 | First five tools | 4-5 days |
+| 6 | First five tools | done |
 | 7 | Dataset pipeline | 1.5-2 weeks |
 | 8 | Baseline evaluation | 1 week |
 | 9 | QLoRA fine-tuning | 1-2 weeks |
