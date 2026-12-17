@@ -1,0 +1,10 @@
+{
+  "name": "v1",
+  "seed": 7,
+  "public": {"toolace": {"tool_call": 260}, "when2call": {"clarify": 90, "unsupported": 60}},
+  "valid_share": 0.1,
+  "smoke": 50,
+  "max_similarity_to_test": 0.88,
+  "max_similarity_public": 0.9,
+  "max_tokens": 2048
+}

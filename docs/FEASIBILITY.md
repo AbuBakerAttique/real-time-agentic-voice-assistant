@@ -86,11 +86,11 @@ Limits of this check:
 |---|---|---|
 | Custom examples for our own tools | Ours | Training and test. The most important source |
 | `Salesforce/xlam-function-calling-60k` | CC-BY-4.0, gated (free Hugging Face account, accept terms) | Training: tool calls |
-| `NousResearch/hermes-function-calling-v1` | Apache-2.0 | Training: tool calls, multi-turn |
+| `NousResearch/hermes-function-calling-v1` | Apache-2.0 | Not used in v1: requests are far too long for speech |
 | `Team-ACE/ToolACE` | Apache-2.0 | Training: tool calls, multi-turn |
 | `glaiveai/glaive-function-calling-v2` | Apache-2.0 | Training, only after heavy filtering (older, needs parsing) |
-| `nvidia/When2Call` | CC-BY-4.0 | Call a tool vs. ask for clarification vs. answer directly |
-| `HuggingFaceTB/everyday-conversations-llama3.1-2k` | Apache-2.0 | Training: conversation without tools |
+| `nvidia/When2Call` | CC-BY-4.0 | Asking for clarification and refusing. Its training part contains no tool calls |
+| `HuggingFaceTB/everyday-conversations-llama3.1-2k` | Apache-2.0, but generated with Llama 3.1 | **Excluded** (the Llama licence requires "Llama" at the beginning of the name of a distributed model trained on its output) |
 | `ise-uiuc/Magicoder-OSS-Instruct-75K` | MIT | Training: small software-engineering share |
 | `gorilla-llm/Berkeley-Function-Calling-Leaderboard` | Apache-2.0 | **Evaluation only, never trained on** |
 | `Salesforce/APIGen-MT-5k` | CC-BY-**NC**-4.0 | **Excluded** (non-commercial) |

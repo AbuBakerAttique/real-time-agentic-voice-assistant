@@ -225,7 +225,7 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 │   ├── training/                MLX-LM wrapper, checkpoints, MLflow callback
 │   └── evaluation/              metrics, runners, reports, speech tests
 ├── data/                        raw/ and processed/ (git-ignored, DVC-tracked)
-├── eval_sets/                   Frozen, human-reviewed test sets (in git)
+├── eval_sets/                   Frozen test sets (in git)
 ├── models/                      Weights and adapters (git-ignored)
 ├── frontend/                    React + TypeScript + Tailwind
 ├── tests/                       unit/, integration/, e2e/, security/

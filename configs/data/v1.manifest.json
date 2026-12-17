@@ -1,0 +1,123 @@
+{
+  "public": {
+    "toolace": {
+      "usable": 1721,
+      "rejected": {
+        "question is not like speech": 5043,
+        "too many or too long tools": 1419,
+        "no tool call": 926,
+        "too many calls": 532,
+        "no tools in the prompt": 528,
+        "a number the user did not say": 416,
+        "not plain English text": 359,
+        "broken row": 220,
+        "unknown argument type": 68,
+        "unreadable call": 35,
+        "mentions a held-out tool": 33
+      }
+    },
+    "when2call": {
+      "usable": 2902,
+      "rejected": {
+        "unknown argument type": 8346,
+        "question is not like speech": 2324,
+        "too many or too long tools": 1343,
+        "not plain English text": 45,
+        "mentions a held-out tool": 30,
+        "reply is not fit for speech": 9,
+        "neither a question nor a refusal": 1
+      }
+    }
+  },
+  "leaks_removed": {
+    "ours: too similar": 40
+  },
+  "recipe": {
+    "name": "v1",
+    "seed": 7,
+    "public": {
+      "toolace": {
+        "tool_call": 260
+      },
+      "when2call": {
+        "clarify": 90,
+        "unsupported": 60
+      }
+    },
+    "valid_share": 0.1,
+    "smoke": 50,
+    "max_similarity_to_test": 0.88,
+    "max_similarity_public": 0.9,
+    "max_tokens": 2048
+  },
+  "test_set": "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a",
+  "files": {
+    "train": {
+      "examples": 988,
+      "sha256": "0123f9e6dae6660e7faead2e0de09ab647a874ce5cbda7e0a73b8098e540f891"
+    },
+    "valid": {
+      "examples": 115,
+      "sha256": "662ada2c71d1619b714c3473f6f67488e272c9e577405e99cbf73af6a473b83f"
+    },
+    "smoke": {
+      "examples": 50,
+      "sha256": "5827d06f2b5ddf31d9f3b94f5bd87e37088d7229526e65d9924ee7b2496f83e8"
+    }
+  },
+  "categories": {
+    "train": {
+      "ours/answer": 67,
+      "ours/calculate": 85,
+      "ours/clarify": 21,
+      "ours/dialogue": 113,
+      "ours/error": 62,
+      "ours/git": 22,
+      "ours/noisy": 63,
+      "ours/note": 57,
+      "ours/search": 66,
+      "ours/time": 36,
+      "ours/unsupported": 27,
+      "toolace/tool_call": 234,
+      "when2call/clarify": 81,
+      "when2call/unsupported": 54
+    },
+    "valid": {
+      "ours/answer": 8,
+      "ours/calculate": 9,
+      "ours/clarify": 2,
+      "ours/dialogue": 12,
+      "ours/error": 7,
+      "ours/git": 6,
+      "ours/noisy": 11,
+      "ours/note": 8,
+      "ours/search": 4,
+      "ours/time": 4,
+      "ours/unsupported": 3,
+      "toolace/tool_call": 26,
+      "when2call/clarify": 9,
+      "when2call/unsupported": 6
+    },
+    "smoke": {
+      "ours/answer": 5,
+      "ours/calculate": 2,
+      "ours/dialogue": 5,
+      "ours/error": 4,
+      "ours/git": 2,
+      "ours/noisy": 4,
+      "ours/note": 2,
+      "ours/search": 5,
+      "ours/time": 2,
+      "ours/unsupported": 2,
+      "toolace/tool_call": 12,
+      "when2call/clarify": 2,
+      "when2call/unsupported": 3
+    }
+  },
+  "tokens": {
+    "median": 784,
+    "p95": 886,
+    "max": 1008,
+    "removed_as_too_long": 0
+  }
+}
