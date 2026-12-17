@@ -3,11 +3,14 @@
     uv run python -m ml.evaluation.test_set           # check the file and print a summary
     uv run python -m ml.evaluation.test_set --show    # print every example for review
 
+The set is frozen: its fingerprint is in `FROZEN`, and a test fails if the content changes.
+
 An example is the conversation so far plus what a correct next step looks like. Expected arguments
 are rules, not one exact text: "12*7" and "7 * 12" are both right.
 """
 
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -29,6 +32,9 @@ from voiceagent.tools.registry import Status
 EVAL_SETS = PROJECT_ROOT / "eval_sets"
 TEST_SET = EVAL_SETS / "tool_use.jsonl"
 UNSEEN_TOOLS = EVAL_SETS / "unseen_tools.json"
+# Set on 2026-12-17, before any training data was made. A change needs a new version of the set, and
+# every model has to be measured again on it.
+FROZEN = "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a"
 # Sentences we have already tried on the model. They must not be used again.
 USED = [
     PROJECT_ROOT / "benchmarks" / name
@@ -159,6 +165,19 @@ def load(path: Path = TEST_SET) -> list[Example]:
     return [Example.model_validate_json(line) for line in lines if line.strip()]
 
 
+def fingerprint(test_set: Path = TEST_SET, unseen_tools: Path = UNSEEN_TOOLS) -> str:
+    """SHA-256 of everything that can influence a score.
+
+    `reviewed` is left out: reading an example later does not change what is measured.
+    """
+    rows = [json.loads(line) for line in test_set.read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        row.pop("reviewed", None)
+    content = [rows, json.loads(unseen_tools.read_text(encoding="utf-8"))]
+    text = json.dumps(content, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def normalise(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
 
@@ -284,6 +303,9 @@ def main() -> None:
         print(f"{category:<18} {counts[category]:>4}  {target:>6}")
     print(f"{'total':<18} {len(examples):>4}  {sum(TARGET.values()):>6}")
     print(f"{'reviewed':<18} {sum(example.reviewed for example in examples):>4}")
+    print(f"{'fingerprint':<18} {fingerprint()[:12]}")
+    if fingerprint() != FROZEN:
+        raise SystemExit("\nThe test set has changed since it was frozen.")
     if found := problems(examples):
         raise SystemExit("\n" + "\n".join(found))
     print("\nNo problems found.")

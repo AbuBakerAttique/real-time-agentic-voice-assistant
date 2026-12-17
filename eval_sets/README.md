@@ -1,12 +1,14 @@
 # Test set for tool use
 
-**Status: all 240 examples are written, 120 of them reviewed by the project owner. Not frozen yet.**
+**Status: frozen on 2026-12-17, before any training data was made. 240 examples, 120 of them reviewed by the project owner.**
+
+SHA-256 fingerprint: `3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a`
 
 This set measures how well the assistant decides what to do next: call the right tool with the right arguments, answer directly, ask for missing information, or say that it cannot do something. It is used to compare the original model with the fine-tuned one.
 
 ## Rules
 
-1. The set is finished and frozen **before** any training data is made. After that, its file hash is recorded and it does not change.
+1. The set is finished and frozen **before** any training data is made. The fingerprint covers the examples and the unseen tools, but not the `reviewed` marks, which do not affect a score. A test fails if the content changes.
 2. It is never used for training or for choosing prompts and settings. A separate validation set is for that.
 3. The model is not run on the examples while they are being written. Choosing questions because the model fails them would make the comparison unfair.
 4. Sentences that were already tried on the model in our benchmarks are not allowed. A check enforces this.

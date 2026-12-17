@@ -3,7 +3,17 @@
 import json
 
 import pytest
-from ml.evaluation.test_set import ArgumentRule, Example, contains_any, load, problems
+from ml.evaluation.test_set import (
+    FROZEN,
+    TARGET,
+    TEST_SET,
+    ArgumentRule,
+    Example,
+    contains_any,
+    fingerprint,
+    load,
+    problems,
+)
 
 
 def example(**changes):
@@ -32,6 +42,20 @@ def expecting(**call):
 
 def test_the_real_set_has_no_problems():
     assert problems(load()) == []
+
+
+def test_the_real_set_is_complete_and_frozen():
+    assert len(load()) == sum(TARGET.values())
+    assert fingerprint() == FROZEN, "the frozen test set was changed"
+
+
+def test_fingerprint_ignores_reviews_but_not_content(tmp_path):
+    copy = tmp_path / "set.jsonl"
+    text = TEST_SET.read_text(encoding="utf-8")
+    copy.write_text(text.replace('"reviewed": true', '"reviewed": false'), encoding="utf-8")
+    assert fingerprint(copy) == FROZEN
+    copy.write_text(text.replace("midnight", "noon", 1), encoding="utf-8")
+    assert fingerprint(copy) != FROZEN
 
 
 def test_a_good_example_has_no_problems():
