@@ -95,6 +95,13 @@ def _weekend(now: datetime) -> str:
     return f"It's {now:%A}, so the weekend is {left} day{'s' * (left != 1)} away."
 
 
+def _lunch(now: datetime) -> str:
+    time = clock(now.hour, now.minute)
+    if now.hour < 12:
+        return f"Not yet, it's {time}."
+    return f"Yes, it's {time}." if now.hour < 15 else f"It's already {time}, so lunchtime is over."
+
+
 TIME: dict[str, tuple[list[str], Callable[[datetime], str]]] = {
     "time": (
         ["What does the clock say?", "Give me the current time.", "Tell me how late it is.",
@@ -132,9 +139,7 @@ TIME: dict[str, tuple[list[str], Callable[[datetime], str]]] = {
     ),
     "lunch": (
         ["Is it lunchtime already?", "Can I go for lunch yet? I eat at twelve."],
-        lambda now: (
-            f"{'Yes' if now.hour >= 12 else 'Not yet'}, it's {clock(now.hour, now.minute)}."
-        ),
+        _lunch,
     ),
     "until_17": (
         ["My shift ends at five in the afternoon. How long is that?",

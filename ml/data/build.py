@@ -59,7 +59,9 @@ def choose_public(recipe: dict, report: dict) -> list[TrainExample]:
             )
             pool, dropped = no_leaks([pool[i] for i in keep], recipe["max_similarity_to_test"])
             report["leaks_removed"].update(dropped)
-            chosen += pool[:number]
+            # Examples that a person found to be wrong or unsuitable while reading a sample.
+            rejected = recipe["rejected_in_review"]
+            chosen += [example for example in pool[:number] if example.id not in rejected]
     return chosen
 
 

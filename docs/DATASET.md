@@ -1,12 +1,12 @@
 # Dataset card: training data v1
 
-**Status: draft. The project owner's review of 100 random examples is still open.** No model has been trained on it yet.
+**Status: draft.** Of a random sample of 100 training examples, the project owner reviewed the first 20, and the AI coding assistant read all 100. This led to natural prices ("163 euros 50"), a corrected answer about lunchtime, and four public examples being removed. No model has been trained on it yet.
 
 The data teaches a 4-billion-parameter model to decide what to do next in a spoken conversation: call the right tool, answer directly, ask for a missing detail, or say honestly that something is not possible.
 
 | File | Examples |
 |---|---|
-| `train.jsonl` | 988 |
+| `train.jsonl` | 984 |
 | `valid.jsonl` | 115 |
 | `smoke.jsonl` | 50, taken from `train`, only to test the training code |
 
@@ -15,8 +15,8 @@ The data teaches a 4-billion-parameter model to decide what to do next in a spok
 | Source | Licence | Examples (train + valid) | What it adds |
 |---|---|---|---|
 | Our own generator ([synthetic.py](../ml/data/synthetic.py)) | Ours | 693 | Our five tools, several turns, errors, unclear speech |
-| [ToolACE](https://huggingface.co/datasets/Team-ACE/ToolACE) | Apache-2.0 | 260 | Many different tools, so the model learns to read a tool description |
-| [When2Call](https://huggingface.co/datasets/nvidia/When2Call) (NVIDIA) | CC-BY-4.0 | 150 | Asking for missing details, refusing |
+| [ToolACE](https://huggingface.co/datasets/Team-ACE/ToolACE) | Apache-2.0 | 257 | Many different tools, so the model learns to read a tool description |
+| [When2Call](https://huggingface.co/datasets/nvidia/When2Call) (NVIDIA) | CC-BY-4.0 | 149 | Asking for missing details, refusing |
 
 Changes to the public data: rows were filtered, tool names and argument types were brought to standard JSON schema, and long results were left out.
 
@@ -44,7 +44,7 @@ A program fills templates. The template fixes what the user wants, so the correc
 - In ToolACE, calls with a number that the user did not say are removed, because many rows invent a year or a page. This removed 416 rows.
 - Replies must be fit for speech: no markdown, links or lists, and at most 70 words.
 - The validation file uses other templates than the training file.
-- Length: median 784 tokens, 95% below 886, longest 1,009. Nothing is cut off at the limit of 2,048.
+- Length: median 787 tokens, 95% below 887, longest 1,009. Nothing is cut off at the limit of 2,048.
 
 ## Known limits
 

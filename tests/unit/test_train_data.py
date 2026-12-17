@@ -2,6 +2,7 @@
 
 import json
 import random
+from datetime import datetime
 
 import pytest
 from ml.data import synthetic
@@ -151,6 +152,13 @@ def test_prices_sound_natural():
         "4.50 euros",
         "four euros fifty",
     }
+
+
+def test_lunchtime_ends():
+    reply = synthetic.TIME["lunch"][1]
+    assert reply(datetime(2026, 5, 4, 9, 30)).startswith("Not yet")
+    assert reply(datetime(2026, 5, 4, 12, 30)).startswith("Yes")
+    assert "over" in reply(datetime(2026, 5, 4, 21, 26))
 
 
 def test_wording():

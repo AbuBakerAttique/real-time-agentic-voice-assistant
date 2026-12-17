@@ -44,6 +44,12 @@
         "unsupported": 60
       }
     },
+    "rejected_in_review": [
+      "when2call-04013",
+      "toolace-01865",
+      "toolace-00132",
+      "toolace-01605"
+    ],
     "valid_share": 0.1,
     "smoke": 50,
     "max_similarity_to_test": 0.88,
@@ -53,16 +59,16 @@
   "test_set": "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a",
   "files": {
     "train": {
-      "examples": 988,
-      "sha256": "773194c64ea104770e94047fc6f41064ced1eb51680c4415a525b64f8406ca71"
+      "examples": 984,
+      "sha256": "0ba8a4adf901fee7fdd49b6ac7789c198aeb5e9c1e27b0f395d5116b1accf09d"
     },
     "valid": {
       "examples": 115,
-      "sha256": "dffb5e6de93b21215a17c9ea2eecac96062c79fb6b607e8c82c44e5a997a3fad"
+      "sha256": "ad7e03ee534b296c4b5d6c4ec828b4feed21b52e96a02612af6007b653ee75dd"
     },
     "smoke": {
       "examples": 50,
-      "sha256": "943972b85effc53ca3dd300dd2d47f627110984b301b5b52afd092e4678a6692"
+      "sha256": "8dcc332647adbaf02ddcfa6dab1a9ea21aa068bb9f1a9e70ee3656c0d5ac9cde"
     }
   },
   "categories": {
@@ -78,8 +84,8 @@
       "ours/search": 66,
       "ours/time": 36,
       "ours/unsupported": 27,
-      "toolace/tool_call": 234,
-      "when2call/clarify": 81,
+      "toolace/tool_call": 231,
+      "when2call/clarify": 80,
       "when2call/unsupported": 54
     },
     "valid": {
@@ -99,24 +105,24 @@
       "when2call/unsupported": 6
     },
     "smoke": {
-      "ours/answer": 5,
-      "ours/calculate": 2,
-      "ours/dialogue": 5,
-      "ours/error": 4,
+      "ours/answer": 4,
+      "ours/calculate": 4,
+      "ours/clarify": 3,
+      "ours/dialogue": 6,
+      "ours/error": 2,
       "ours/git": 2,
-      "ours/noisy": 4,
-      "ours/note": 2,
+      "ours/noisy": 2,
+      "ours/note": 1,
       "ours/search": 5,
       "ours/time": 2,
-      "ours/unsupported": 2,
-      "toolace/tool_call": 12,
-      "when2call/clarify": 2,
-      "when2call/unsupported": 3
+      "ours/unsupported": 3,
+      "toolace/tool_call": 10,
+      "when2call/clarify": 6
     }
   },
   "tokens": {
-    "median": 784,
-    "p95": 886,
+    "median": 787,
+    "p95": 887,
     "max": 1009,
     "removed_as_too_long": 0
   }

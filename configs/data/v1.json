@@ -2,6 +2,7 @@
   "name": "v1",
   "seed": 7,
   "public": {"toolace": {"tool_call": 260}, "when2call": {"clarify": 90, "unsupported": 60}},
+  "rejected_in_review": ["when2call-04013", "toolace-01865", "toolace-00132", "toolace-01605"],
   "valid_share": 0.1,
   "smoke": 50,
   "max_similarity_to_test": 0.88,
