@@ -33,7 +33,10 @@ class LLMEngine:
 
         self.settings = settings or Settings()
         path = self.settings.model_path(self.settings.llm_model)
-        self.model, tokenizer = load(str(path))
+        adapter = self.settings.llm_adapter
+        if adapter and not (adapter / "adapters.safetensors").exists():
+            raise FileNotFoundError(f"There are no trained weights in {adapter}")
+        self.model, tokenizer = load(str(path), adapter_path=str(adapter) if adapter else None)
         self.tokenizer = use_project_template(tokenizer)
         self._cache = None
         self._cached_tokens: list[int] = []  # the tokens self._cache has already read

@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     models_dir: Path = PROJECT_ROOT / "models"
 
     llm_model: str = "qwen3-4b-instruct-4bit"
+    llm_adapter: Path | None = None  # folder with trained LoRA weights; None: original model
     stt_model: str = "parakeet-tdt-0.6b-v2"  # or "whisper-small"
     tts_model: str = "kokoro-82m"
     tts_voice: str = "af_heart"

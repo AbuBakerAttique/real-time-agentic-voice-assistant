@@ -2,6 +2,8 @@
 
     uv run --no-sync python -m ml.evaluation.run --set valid     # trial run
     uv run --no-sync python -m ml.evaluation.run --set test      # the frozen test set
+    uv run --no-sync python -m ml.evaluation.run --set valid --conditions C E \\
+        --adapter models/adapters/v1/best                        # the fine-tuned model
 
 It can be stopped with Ctrl+C at any time. The same command continues where it stopped.
 """
@@ -9,6 +11,7 @@ It can be stopped with Ctrl+C at any time. The same command continues where it s
 import argparse
 import asyncio
 import contextlib
+import hashlib
 import json
 import subprocess
 import time
@@ -26,11 +29,13 @@ from voiceagent.tools.base import ToolError
 RESULTS = PROJECT_ROOT / "ml/evaluation/results"
 VALID = PROJECT_ROOT / "data/processed/v1/valid.jsonl"
 MINIMAL_PROMPT = "You are a helpful voice assistant."
-# condition -> (system prompt, with the agent loop)
+# condition -> (system prompt, with the agent loop, with the fine-tuned model)
 CONDITIONS = {
-    "A": (MINIMAL_PROMPT, False),
-    "B": (AGENT_SYSTEM_PROMPT, False),
-    "D": (AGENT_SYSTEM_PROMPT, True),
+    "A": (MINIMAL_PROMPT, False, False),
+    "B": (AGENT_SYSTEM_PROMPT, False, False),
+    "C": (MINIMAL_PROMPT, False, True),
+    "D": (AGENT_SYSTEM_PROMPT, True, False),
+    "E": (AGENT_SYSTEM_PROMPT, True, True),
 }
 _CATEGORIES = {
     "answer": Category.NO_TOOL,
@@ -138,22 +143,50 @@ def result_file(folder: Path, set_name: str, model: str, condition: str) -> Path
     return folder / f"{set_name}_{model}_{condition}.jsonl"
 
 
+def current_commit() -> str:
+    command = ["git", "rev-parse", "--short", "HEAD"]
+    return subprocess.run(command, cwd=PROJECT_ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def describe_adapter(folder: Path) -> dict:
+    """Which trained weights were used, and how they were made."""
+    state = json.loads((folder / "state.json").read_text())
+    weights = (folder / "adapters.safetensors").read_bytes()
+    return {
+        "name": state["config"]["name"],
+        "step": state["step"],
+        "sha256": hashlib.sha256(weights).hexdigest(),
+        "config": state["config"],
+    }
+
+
 def run_info(set_name: str, settings: Settings) -> dict:
     """Everything needed to repeat the run."""
     lock = json.loads((PROJECT_ROOT / "models.lock.json").read_text())
-    commit = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    return {
+    adapter = settings.llm_adapter
+    info = {
         "set": set_name,
         "test_set": FROZEN if set_name == "test" else None,
         "model": settings.llm_model,
         "revision": lock[settings.llm_model]["revision"],
         "temperature": settings.temperature,
         "max_tokens": settings.max_tokens,
-        "prompts": {name: prompt for name, (prompt, _) in CONDITIONS.items()},
-        "commit": commit,
+        "prompts": {
+            n: prompt for n, (prompt, _, tuned) in CONDITIONS.items() if tuned == bool(adapter)
+        },
     }
+    return info | ({"adapter": describe_adapter(adapter)} if adapter else {})
+
+
+def write_info(path: Path, info: dict, conditions: list[str]) -> None:
+    """Keep the description of earlier runs, and never mix answers made with different settings."""
+    saved = json.loads(path.read_text()) if path.exists() else info
+    if changed := [key for key in info if saved.get(key) != info[key]]:
+        raise SystemExit(
+            f"{path.name} describes a run with another {', '.join(changed)}. Use another --out."
+        )
+    saved["commits"] = saved.get("commits", {}) | dict.fromkeys(conditions, current_commit())
+    path.write_text(json.dumps(saved, indent=2) + "\n")
 
 
 def main() -> None:
@@ -162,14 +195,19 @@ def main() -> None:
     parser.add_argument(
         "--conditions", nargs="+", choices=list(CONDITIONS), default=["A", "B", "D"]
     )
+    parser.add_argument("--adapter", type=Path, help="trained weights, for C and E")
     parser.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args()
+    if {CONDITIONS[name][2] for name in args.conditions} != {bool(args.adapter)}:
+        parser.error("C and E need --adapter. A, B and D must run without it.")
 
     enforce_offline()
     examples = examples_of(args.set)
     # Temperature 0: always the most likely word. No prompt cache: the answer to one example must
     # not depend on the one before.
-    settings = Settings(temperature=0.0, max_tokens=256, prompt_cache=False)
+    settings = Settings(
+        temperature=0.0, max_tokens=256, prompt_cache=False, llm_adapter=args.adapter
+    )
     args.out.mkdir(parents=True, exist_ok=True)
 
     from voiceagent.core.workers import run_mlx
@@ -178,10 +216,11 @@ def main() -> None:
     async def work() -> None:
         print(f"Loading {settings.llm_model} ...", flush=True)
         llm = await run_mlx(LLMEngine, settings)
-        info = args.out / f"{args.set}_{settings.llm_model}_info.json"
-        info.write_text(json.dumps(run_info(args.set, settings), indent=2) + "\n")
+        tuned = "_finetuned" if args.adapter else ""
+        path = args.out / f"{args.set}_{settings.llm_model}{tuned}_info.json"
+        write_info(path, run_info(args.set, settings), args.conditions)
         for condition in args.conditions:
-            prompt, agent_loop = CONDITIONS[condition]
+            prompt, agent_loop, _ = CONDITIONS[condition]
             path = result_file(args.out, args.set, settings.llm_model, condition)
             lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
             finished = {json.loads(line)["id"] for line in lines}
