@@ -27,7 +27,11 @@ from voiceagent.llm.tool_calls import ToolCallFilter, parse_tool_calls
 from voiceagent.tools.base import ToolError
 
 RESULTS = PROJECT_ROOT / "ml/evaluation/results"
-VALID = PROJECT_ROOT / "data/processed/v1/valid.jsonl"
+# The validation file of each version of the training data
+VALID = {
+    "valid": PROJECT_ROOT / "data/processed/v1/valid.jsonl",
+    "valid2": PROJECT_ROOT / "data/processed/v2/valid.jsonl",
+}
 MINIMAL_PROMPT = "You are a helpful voice assistant."
 # condition -> (system prompt, with the agent loop, with the fine-tuned model)
 CONDITIONS = {
@@ -39,7 +43,10 @@ CONDITIONS = {
 }
 _CATEGORIES = {
     "answer": Category.NO_TOOL,
+    "remark": Category.NO_TOOL,
     "clarify": Category.CLARIFY,
+    "ask_back": Category.CLARIFY,
+    "ask_then_do": Category.MULTI_TURN,
     "unsupported": Category.UNSUPPORTED,
     "error": Category.ERROR,
     "dialogue": Category.MULTI_TURN,
@@ -56,7 +63,8 @@ def from_training(row: TrainExample) -> Example:
         if i > start and m["role"] == "assistant" and i not in row.skip
     )
     target = row.messages[step]
-    intent = {"clarify": "clarify", "unsupported": "refuse"}.get(row.category, "answer")
+    intents = {"clarify": "clarify", "ask_back": "clarify", "unsupported": "refuse"}
+    intent = intents.get(row.category, "answer")
     if row.category == "error" and says_no(target["content"]):
         intent = "refuse"
     expected: dict = {"intent": "tool" if target.get("tool_calls") else intent}
@@ -100,7 +108,7 @@ def convert(rows: list[TrainExample]) -> list[Example]:
 def examples_of(name: str) -> list[Example]:
     if name in SETS:
         return load_frozen(name)
-    rows = [TrainExample.model_validate_json(line) for line in VALID.read_text().splitlines()]
+    rows = [TrainExample.model_validate_json(line) for line in VALID[name].read_text().splitlines()]
     return convert(rows)
 
 
@@ -189,7 +197,7 @@ def write_info(path: Path, info: dict, conditions: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--set", choices=["valid", *SETS], required=True)
+    parser.add_argument("--set", choices=[*VALID, *SETS], required=True)
     parser.add_argument(
         "--conditions", nargs="+", choices=list(CONDITIONS), default=["A", "B", "D"]
     )

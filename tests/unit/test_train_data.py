@@ -5,7 +5,7 @@ import random
 from datetime import datetime
 
 import pytest
-from ml.data import synthetic
+from ml.data import ask_back, synthetic
 from ml.data.build import split
 from ml.data.example import TrainExample, argument_problems, our_tools, problems
 from ml.data.public import Rejected, clean_tool, invented_numbers, parse_calls, when2call
@@ -168,3 +168,38 @@ def test_wording():
     assert clock(14, 20) == "2:20 in the afternoon"
     assert clock(12, 0) == "noon"
     assert misheard("Add two.", random.Random(1)) == misheard("Add two.", random.Random(1))
+
+
+@pytest.fixture(scope="module")
+def asking():
+    return generate(seed=7, plan=ask_back.PLAN)
+
+
+def test_every_ask_back_example_is_valid(asking):
+    assert [(e.id, found) for e in asking if (found := problems(e))] == []
+    assert asking == generate(seed=7, plan=ask_back.PLAN)
+
+
+def test_it_asks_only_when_something_is_missing(asking):
+    for e in asking:
+        called = any(m.get("tool_calls") for m in e.messages)
+        asks = any(m["content"].endswith("?") for m in e.messages if m["role"] == "assistant")
+        if e.category == "ask_back":
+            assert e.messages[-1]["content"].count("?") == 1 and not called
+        elif e.category == "ask_then_do":
+            assert called and e.messages[1]["content"].endswith("?")
+        elif e.category == "complete":
+            assert called and not asks
+        else:
+            assert not called
+
+
+def test_the_question_speaks_to_the_user(asking):
+    questions = [e.messages[-1]["content"] for e in asking if e.category == "ask_back"]
+    assert not [q for q in questions if " my " in f" {q.lower()} "]
+
+
+def test_that_number_is_only_unclear_without_a_number_before_it(asking):
+    for e in asking:
+        if e.group in ("ask-multiply", "ask-add", "ask-percent-of", "ask-explain"):
+            assert len(e.messages) == 2

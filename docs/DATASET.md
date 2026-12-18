@@ -1,6 +1,6 @@
 # Dataset card: training data v1
 
-**Status: v1, ready for training.** Of a random sample of 100 training examples, the project owner reviewed the first 20, and the AI coding assistant read all 100. This led to natural prices ("163 euros 50"), a corrected answer about lunchtime, and four public examples being removed. No model has been trained on it yet.
+**Status: v1, ready for training.** Of a random sample of 100 training examples, the project owner reviewed the first 20, and the AI coding assistant read all 100. This led to natural prices ("163 euros 50"), a corrected answer about lunchtime, and four public examples being removed. The first fine-tuned model was trained on it. Version 2 is described [below](#version-2).
 
 The data teaches a 4-billion-parameter model to decide what to do next in a spoken conversation: call the right tool, answer directly, ask for a missing detail, or say honestly that something is not possible.
 
@@ -62,3 +62,25 @@ uv run python -m ml.data.build --sample 100  # print 100 random examples
 ```
 
 The recipe is in [v1.json](../configs/data/v1.json). Hashes, counts and the reasons for every rejected row are in [v1.manifest.json](../configs/data/v1.manifest.json). The raw files are downloaded at these commits: ToolACE `6bda777c`, When2Call `0582f774`.
+
+## Version 2
+
+**Status: ready for training.** 1,227 training and 146 validation examples. The AI coding assistant read a sample of the new examples and corrected wrong ones. The project owner has not reviewed them yet.
+
+The model trained on v1 used tools much more reliably, but on the test set it asked back in only 35% of the cases where something was missing (original model: 85%). It made up the missing detail instead. Only 21 of the 984 training examples showed our own assistant asking back. Version 2 keeps everything from v1 and adds four groups, made by [ask_back.py](../ml/data/ask_back.py):
+
+| Group | Train | Valid | What it shows |
+|---|---|---|---|
+| `ask_back` | 144 | 16 | Something is missing, so the assistant asks for exactly that |
+| `ask_then_do` | 33 | 4 | The user answers the question, and now the tool is called |
+| `complete` | 59 | 5 | Almost the same request with everything in it, so it must not ask |
+| `remark` | 23 | 3 | The user only mentions notes, files or numbers and wants nothing done |
+
+The last two are there on purpose: with more questions alone, the model could learn to ask about everything. Tool calls are now about 41% of the learned messages.
+
+- Examples too similar to either of the two test sets are removed. The [second test set](../eval_sets/README.md#second-set) was frozen before this data was made.
+- The validation files of v1 and v2 differ, so their losses cannot be compared. 22 of the 105 validation examples of our own in v2 use a template that v1 was trained on.
+
+```bash
+uv run python -m ml.data.build --recipe v2 --check
+```

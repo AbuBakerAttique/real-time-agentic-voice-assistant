@@ -1,0 +1,18 @@
+# Second run, with more examples that ask back. Run v1 was best after 250 of 738 steps and got worse
+# in the third pass through the data, so this one stops after about one and a half passes.
+name: v2
+data: v2/train.jsonl
+examples: null
+valid: v2/valid.jsonl
+seed: 7
+steps: 500
+batch_size: 4
+learning_rate: 1.0e-4
+warmup_steps: 40
+rank: 16
+scale: 2.0
+layers: 16
+report_every: 10
+save_every: 50
+valid_every: 50
+max_tokens: 2048

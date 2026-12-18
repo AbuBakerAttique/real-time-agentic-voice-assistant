@@ -1023,11 +1023,11 @@ PLAN: dict[str, tuple[int, Callable]] = {
 OPENERS = ["", "", "", "Hey, ", "Okay, ", "Right, ", "One question, ", "Please help me, "]
 
 
-def generate(seed: int, extra: float = 1.0) -> list[TrainExample]:
+def generate(seed: int, extra: float = 1.0, plan=None) -> list[TrainExample]:
     """The same seed always gives the same examples. No conversation appears twice."""
     tools = our_tools().schemas()
     examples = []
-    for category, (number, make) in PLAN.items():
+    for category, (number, make) in (plan or PLAN).items():
         rng = R(f"{seed}-{category}")
         seen: set[str] = set()
         wanted = round(number * extra)
