@@ -78,6 +78,42 @@
       },
       "seconds_per_example": 1.43
     },
+    "C": {
+      "examples": 240,
+      "correct": 0.875,
+      "interval": [
+        0.8291666666666667,
+        0.9166666666666666
+      ],
+      "correct_or_right_without_tool": 0.875,
+      "categories": {
+        "clarify": 0.15,
+        "error_recovery": 0.95,
+        "multi_turn": 0.975,
+        "no_tool": 0.975,
+        "noisy_transcript": 0.8,
+        "single_tool": 0.9538461538461539,
+        "unseen_tool": 0.9333333333333333,
+        "unsupported": 0.9333333333333333
+      },
+      "details": {
+        "tool used when needed": 0.9689922480620154,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.14414414414414414,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "needless tool call": 16,
+        "wrong arguments": 5,
+        "no tool call": 4,
+        "did not ask back": 3,
+        "refused a normal question": 1,
+        "wrong or missing content": 1
+      },
+      "seconds_per_example": 1.08
+    },
     "D": {
       "examples": 240,
       "correct": 0.8125,
@@ -116,6 +152,45 @@
         "changed something without being asked": 1
       },
       "seconds_per_example": 2.1
+    },
+    "E": {
+      "examples": 240,
+      "correct": 0.8583333333333333,
+      "interval": [
+        0.8125,
+        0.9
+      ],
+      "correct_or_right_without_tool": 0.8583333333333333,
+      "categories": {
+        "clarify": 0.35,
+        "error_recovery": 0.9,
+        "multi_turn": 0.95,
+        "no_tool": 0.925,
+        "noisy_transcript": 0.8,
+        "single_tool": 0.9076923076923077,
+        "unseen_tool": 0.9333333333333333,
+        "unsupported": 0.8666666666666667
+      },
+      "details": {
+        "tool used when needed": 0.9534883720930233,
+        "right tool when one was used": 0.991869918699187,
+        "needless tool call": 0.16216216216216217,
+        "calls with valid arguments": 0.9724137931034482,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "did not ask back": 8,
+        "changed something without being asked": 7,
+        "no tool call": 6,
+        "wrong arguments": 4,
+        "wrong or missing content": 4,
+        "did not say that it cannot": 2,
+        "no answer": 1,
+        "wrong tool": 1,
+        "refused a normal question": 1
+      },
+      "seconds_per_example": 2.45
     }
   },
   "comparisons": {
@@ -124,15 +199,50 @@
       "only B right": 10,
       "p": 0.07075554598122835
     },
+    "A vs C": {
+      "only A right": 21,
+      "only C right": 25,
+      "p": 0.6587380770236564
+    },
     "A vs D": {
       "only A right": 21,
       "only D right": 10,
       "p": 0.07075554598122835
     },
+    "A vs E": {
+      "only A right": 23,
+      "only E right": 23,
+      "p": 1.0
+    },
+    "B vs C": {
+      "only B right": 16,
+      "only C right": 31,
+      "p": 0.03998605682605216
+    },
     "B vs D": {
       "only B right": 0,
       "only D right": 0,
       "p": 1.0
+    },
+    "B vs E": {
+      "only B right": 15,
+      "only E right": 26,
+      "p": 0.11727520595741225
+    },
+    "C vs D": {
+      "only C right": 31,
+      "only D right": 16,
+      "p": 0.03998605682605216
+    },
+    "C vs E": {
+      "only C right": 8,
+      "only E right": 4,
+      "p": 0.3876953125
+    },
+    "D vs E": {
+      "only D right": 15,
+      "only E right": 26,
+      "p": 0.11727520595741225
     }
   }
 }
