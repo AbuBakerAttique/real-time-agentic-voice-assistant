@@ -43,3 +43,22 @@ uv run python -m ml.evaluation.test_set --show    # or --new for the ones not ye
 All examples are drafted with an AI coding assistant. They are invented, and contain no personal data. The project owner reviewed and approved the first 120 (`"reviewed": true`). The other 120 have so far been checked only by the AI assistant and by the automatic checks. The set contains no sentences from real users, which is a limitation: results may differ on real speech.
 
 The check for `clarify`, `answer` and `refuse` is limited: the reply text can only be tested for certain words. How these are scored is decided in Phase 8, before the first run.
+
+## Second set
+
+[tool_use_2.jsonl](tool_use_2.jsonl) has 160 new questions, frozen on 2026-12-19. Fingerprint: `497b36504967bd72f82bb35b1d5f86b55b84cca22a1528ba455831f6ab083647`
+
+The first fine-tuned model (v1) was tested on the first set. The results showed that it invents missing details instead of asking for them, and the training data v2 is made to correct this. From then on the first set is no longer a blind test, so a second one was needed. Both are reported.
+
+- It was written after the results of v1 were known, but before the data v2 was made, and no model was run on it before it was frozen.
+- 40 of the 160 questions lack something that the assistant has to ask for (first set: 20 of 240). Others look similar but are complete, because a model that always asks back would be wrong too. The total scores of the two sets can therefore not be compared with each other.
+- No question has a cosine similarity of 0.88 or more to a question in the first set or to a sentence in the training data v1. This is checked for the last user message.
+- It was written by the AI coding assistant. The project owner has not reviewed it yet.
+
+| `clarify` | `single_tool` | `multi_turn` | `no_tool` | `noisy_transcript` | `error_recovery` | `unsupported` | `unseen_tool` |
+|---|---|---|---|---|---|---|---|
+| 40 | 35 | 22 | 20 | 13 | 10 | 10 | 10 |
+
+```bash
+uv run python -m ml.evaluation.test_set --set test2 --new
+```

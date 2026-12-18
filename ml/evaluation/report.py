@@ -12,7 +12,7 @@ from pathlib import Path
 from ml.evaluation.run import CONDITIONS, RESULTS, examples_of, result_file
 from ml.evaluation.scoring import RIGHT_WITHOUT_TOOL, Prediction, Score, score, valid_call
 from ml.evaluation.stats import confidence_interval, mcnemar
-from ml.evaluation.test_set import Example
+from ml.evaluation.test_set import SETS, Example
 from voiceagent.core.settings import Settings
 
 
@@ -142,7 +142,7 @@ def show_answers(loaded: tuple, only_wrong: bool) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--set", choices=["valid", "test"], required=True)
+    parser.add_argument("--set", choices=["valid", *SETS], required=True)
     parser.add_argument("--wrong", choices=list(CONDITIONS), help="print the mistakes")
     parser.add_argument("--answers", choices=list(CONDITIONS), help="print every answer")
     parser.add_argument("--out", type=Path, default=RESULTS)

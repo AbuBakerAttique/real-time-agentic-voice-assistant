@@ -20,7 +20,7 @@ from pathlib import Path
 from ml.data.example import TrainExample
 from ml.evaluation.environment import make_registry
 from ml.evaluation.scoring import Call, Prediction, says_no
-from ml.evaluation.test_set import FROZEN, Category, Example, fingerprint, load
+from ml.evaluation.test_set import SETS, Category, Example, load_frozen
 from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
 from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT
 from voiceagent.llm.tool_calls import ToolCallFilter, parse_tool_calls
@@ -98,10 +98,8 @@ def convert(rows: list[TrainExample]) -> list[Example]:
 
 
 def examples_of(name: str) -> list[Example]:
-    if name == "test":
-        if fingerprint() != FROZEN:
-            raise SystemExit("The test set has changed since it was frozen.")
-        return load()
+    if name in SETS:
+        return load_frozen(name)
     rows = [TrainExample.model_validate_json(line) for line in VALID.read_text().splitlines()]
     return convert(rows)
 
@@ -166,7 +164,7 @@ def run_info(set_name: str, settings: Settings) -> dict:
     adapter = settings.llm_adapter
     info = {
         "set": set_name,
-        "test_set": FROZEN if set_name == "test" else None,
+        "test_set": SETS[set_name].fingerprint if set_name in SETS else None,
         "model": settings.llm_model,
         "revision": lock[settings.llm_model]["revision"],
         "temperature": settings.temperature,
@@ -191,7 +189,7 @@ def write_info(path: Path, info: dict, conditions: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--set", choices=["valid", "test"], required=True)
+    parser.add_argument("--set", choices=["valid", *SETS], required=True)
     parser.add_argument(
         "--conditions", nargs="+", choices=list(CONDITIONS), default=["A", "B", "D"]
     )
