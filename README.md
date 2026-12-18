@@ -219,7 +219,7 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 
 **In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
 **Planned:** QLoRA fine-tuning with MLX-LM, MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
-
+practice update
 ## Privacy
 
 All speech processing and inference are designed to run locally. The network is needed only to install dependencies and download models.
