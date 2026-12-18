@@ -1,0 +1,203 @@
+"""Let the model answer an evaluation set. Scores are calculated later by `ml.evaluation.report`.
+
+    uv run --no-sync python -m ml.evaluation.run --set valid     # trial run
+    uv run --no-sync python -m ml.evaluation.run --set test      # the frozen test set
+
+It can be stopped with Ctrl+C at any time. The same command continues where it stopped.
+"""
+
+import argparse
+import asyncio
+import json
+import subprocess
+import time
+from pathlib import Path
+
+from ml.data.example import TrainExample
+from ml.evaluation.environment import make_registry
+from ml.evaluation.scoring import Call, Prediction
+from ml.evaluation.test_set import FROZEN, Category, Example, fingerprint, load
+from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
+from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT
+from voiceagent.llm.tool_calls import ToolCallFilter, parse_tool_calls
+
+RESULTS = PROJECT_ROOT / "ml/evaluation/results"
+VALID = PROJECT_ROOT / "data/processed/v1/valid.jsonl"
+MINIMAL_PROMPT = "You are a helpful voice assistant."
+# condition -> (system prompt, with the agent loop)
+CONDITIONS = {
+    "A": (MINIMAL_PROMPT, False),
+    "B": (AGENT_SYSTEM_PROMPT, False),
+    "D": (AGENT_SYSTEM_PROMPT, True),
+}
+_CATEGORIES = {
+    "answer": Category.NO_TOOL,
+    "clarify": Category.CLARIFY,
+    "unsupported": Category.UNSUPPORTED,
+    "error": Category.ERROR,
+    "dialogue": Category.MULTI_TURN,
+    "noisy": Category.NOISY,
+}
+
+
+def from_training(row: TrainExample) -> Example:
+    """Turn one of our validation conversations into a question with an expected next step."""
+    start = max(i for i, m in enumerate(row.messages) if m["role"] == "user")
+    step = next(
+        i
+        for i, m in enumerate(row.messages)
+        if i > start and m["role"] == "assistant" and i not in row.skip
+    )
+    target = row.messages[step]
+    intent = {"clarify": "clarify", "unsupported": "refuse"}.get(row.category, "answer")
+    expected: dict = {"intent": "tool" if target.get("tool_calls") else intent}
+    if target.get("tool_calls"):
+        expected["calls"] = [_rules(call) for call in target["tool_calls"]]
+    return Example(
+        id=row.id,
+        category=_CATEGORIES.get(row.category, Category.SINGLE),
+        messages=row.messages[:step],
+        expected=expected,
+        why="from the validation data",
+    )
+
+
+def _rules(call: dict) -> dict:
+    name, arguments = call["name"], call["arguments"]
+    rules = {}
+    if name == "calculate":
+        from voiceagent.tools.builtin.calculate import Calculate, CalculateInput
+
+        rules = {"expression": {"result": Calculate().run(CalculateInput(**arguments)).result}}
+    elif name == "search_files":
+        rules = {"query": {"contains": ["|".join(arguments["query"].split())]}}
+    elif name == "create_note":
+        words = [w.strip(".,").lower() for w in arguments["text"].split()]
+        rules = {"text": {"contains": [w for w in words if len(w) > 4]}}
+    return {"name": name, "rules": rules, "sample": arguments}
+
+
+def examples_of(name: str) -> list[Example]:
+    if name == "test":
+        if fingerprint() != FROZEN:
+            raise SystemExit("The test set has changed since it was frozen.")
+        return load()
+    rows = [TrainExample.model_validate_json(line) for line in VALID.read_text().splitlines()]
+    # Only our own tools: the evaluation has no stand-ins for the tools of the public data.
+    return [from_training(row) for row in rows if row.source == "ours"]
+
+
+def next_step(llm, example: Example, prompt: str) -> Prediction:
+    messages = [{"role": "system", "content": prompt}, *example.messages]
+    tools = make_registry(example.unseen_tools).schemas()
+    text = llm.generate(messages, tools=tools)
+    before, tag, _ = text.partition(ToolCallFilter.TAG)
+    calls = [Call(**call.model_dump()) for call in parse_tool_calls(text)]
+    return Prediction(
+        id=example.id,
+        condition="",
+        calls=calls,
+        broken_call=bool(tag) and not calls,
+        reply=before.strip(),
+    )
+
+
+async def whole_turn(llm, example: Example, prompt: str) -> Prediction:
+    from voiceagent.agent.graph import Agent
+
+    calls: list[Call] = []
+    agent = Agent(
+        llm,
+        make_registry(example.unseen_tools),
+        on_tool=lambda call, result: calls.append(Call(**call.model_dump(), ok=result.ok)),
+    )
+
+    async def yes(question: str) -> bool:
+        return True  # the simulated user agrees, so a needless note really counts as saved
+
+    messages = [{"role": "system", "content": prompt}, *example.messages]
+    reply = "".join([piece async for piece in agent.reply(messages, ask=yes)])
+    return Prediction(id=example.id, condition="", calls=calls, reply=reply.strip())
+
+
+def result_file(folder: Path, set_name: str, model: str, condition: str) -> Path:
+    return folder / f"{set_name}_{model}_{condition}.jsonl"
+
+
+def run_info(set_name: str, settings: Settings) -> dict:
+    """Everything needed to repeat the run."""
+    lock = json.loads((PROJECT_ROOT / "models.lock.json").read_text())
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_ROOT, capture_output=True, text=True
+    ).stdout.strip()
+    return {
+        "set": set_name,
+        "test_set": FROZEN if set_name == "test" else None,
+        "model": settings.llm_model,
+        "revision": lock[settings.llm_model]["revision"],
+        "temperature": settings.temperature,
+        "max_tokens": settings.max_tokens,
+        "prompts": {name: prompt for name, (prompt, _) in CONDITIONS.items()},
+        "commit": commit,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--set", choices=["valid", "test"], required=True)
+    parser.add_argument(
+        "--conditions", nargs="+", choices=list(CONDITIONS), default=["A", "B", "D"]
+    )
+    parser.add_argument("--out", type=Path, default=RESULTS)
+    args = parser.parse_args()
+
+    enforce_offline()
+    examples = examples_of(args.set)
+    # Temperature 0: always the most likely word. No prompt cache: the answer to one example must
+    # not depend on the one before.
+    settings = Settings(temperature=0.0, max_tokens=256, prompt_cache=False)
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    from voiceagent.core.workers import run_mlx
+    from voiceagent.llm.engine import LLMEngine
+
+    async def work() -> None:
+        print(f"Loading {settings.llm_model} ...", flush=True)
+        llm = await run_mlx(LLMEngine, settings)
+        info = args.out / f"{args.set}_{settings.llm_model}_info.json"
+        info.write_text(json.dumps(run_info(args.set, settings), indent=2) + "\n")
+        for condition in args.conditions:
+            prompt, agent_loop = CONDITIONS[condition]
+            path = result_file(args.out, args.set, settings.llm_model, condition)
+            lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+            finished = {json.loads(line)["id"] for line in lines}
+            left = [example for example in examples if example.id not in finished]
+            started = time.perf_counter()
+            with path.open("a", encoding="utf-8") as file:
+                for number, example in enumerate(left, start=1):
+                    begin = time.perf_counter()
+                    if agent_loop:
+                        prediction = await whole_turn(llm, example, prompt)
+                    else:
+                        prediction = await run_mlx(next_step, llm, example, prompt)
+                    prediction.condition = condition
+                    prediction.seconds = round(time.perf_counter() - begin, 3)
+                    file.write(prediction.model_dump_json() + "\n")
+                    file.flush()
+                    minutes = (time.perf_counter() - started) / number * (len(left) - number) / 60
+                    print(
+                        f"\r{condition}: {len(finished) + number}/{len(examples)}, "
+                        f"about {minutes:.1f} min left   ",
+                        end="",
+                        flush=True,
+                    )
+            print(f"\r{condition}: {len(examples)}/{len(examples)} done{' ' * 24}")
+
+    try:
+        asyncio.run(work())
+    except KeyboardInterrupt:
+        raise SystemExit("\nStopped. Run the same command again to continue.") from None
+
+
+if __name__ == "__main__":
+    main()
