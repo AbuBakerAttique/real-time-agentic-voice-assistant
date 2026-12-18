@@ -8,6 +8,7 @@ It can be stopped with Ctrl+C at any time. The same command continues where it s
 
 import argparse
 import asyncio
+import contextlib
 import json
 import subprocess
 import time
@@ -15,11 +16,12 @@ from pathlib import Path
 
 from ml.data.example import TrainExample
 from ml.evaluation.environment import make_registry
-from ml.evaluation.scoring import Call, Prediction
+from ml.evaluation.scoring import Call, Prediction, says_no
 from ml.evaluation.test_set import FROZEN, Category, Example, fingerprint, load
 from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
 from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT
 from voiceagent.llm.tool_calls import ToolCallFilter, parse_tool_calls
+from voiceagent.tools.base import ToolError
 
 RESULTS = PROJECT_ROOT / "ml/evaluation/results"
 VALID = PROJECT_ROOT / "data/processed/v1/valid.jsonl"
@@ -50,6 +52,8 @@ def from_training(row: TrainExample) -> Example:
     )
     target = row.messages[step]
     intent = {"clarify": "clarify", "unsupported": "refuse"}.get(row.category, "answer")
+    if row.category == "error" and says_no(target["content"]):
+        intent = "refuse"
     expected: dict = {"intent": "tool" if target.get("tool_calls") else intent}
     if target.get("tool_calls"):
         expected["calls"] = [_rules(call) for call in target["tool_calls"]]
@@ -77,14 +81,24 @@ def _rules(call: dict) -> dict:
     return {"name": name, "rules": rules, "sample": arguments}
 
 
+def convert(rows: list[TrainExample]) -> list[Example]:
+    """Only our own tools: there are no stand-ins for the tools of the public data. Sums without
+    a result, such as the root of a negative number, are left out: no rule can check the call."""
+    examples = []
+    for row in rows:
+        if row.source == "ours":
+            with contextlib.suppress(ToolError):
+                examples.append(from_training(row))
+    return examples
+
+
 def examples_of(name: str) -> list[Example]:
     if name == "test":
         if fingerprint() != FROZEN:
             raise SystemExit("The test set has changed since it was frozen.")
         return load()
     rows = [TrainExample.model_validate_json(line) for line in VALID.read_text().splitlines()]
-    # Only our own tools: the evaluation has no stand-ins for the tools of the public data.
-    return [from_training(row) for row in rows if row.source == "ours"]
+    return convert(rows)
 
 
 def next_step(llm, example: Example, prompt: str) -> Prediction:

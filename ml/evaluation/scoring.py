@@ -63,6 +63,10 @@ class Score(BaseModel):
     did: str  # tool, clarify, refuse, answer or nothing
 
 
+def says_no(reply: str) -> bool:
+    return bool(_REFUSES.search(reply.replace("\u2019", "'")))
+
+
 def what_it_did(prediction: Prediction) -> str:
     if prediction.calls or prediction.broken_call:
         return "tool"
@@ -100,7 +104,7 @@ def _knows_the_result(example: Example, reply: str) -> bool:
         for call in example.expected.calls
         if call.rules.get("expression")
     ]
-    numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", reply.replace(",", ""))]
+    numbers = [float(n) for n in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", reply.replace(",", ""))]
     return bool(wanted) and any(abs(n - float(wanted[0])) < 0.01 for n in numbers)
 
 

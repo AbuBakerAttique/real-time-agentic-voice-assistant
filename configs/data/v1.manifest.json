@@ -121,9 +121,9 @@
     }
   },
   "tokens": {
-    "median": 787,
-    "p95": 887,
-    "max": 1009,
+    "median": 776,
+    "p95": 876,
+    "max": 998,
     "removed_as_too_long": 0
   }
 }

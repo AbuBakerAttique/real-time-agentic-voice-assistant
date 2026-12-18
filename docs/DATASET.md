@@ -44,7 +44,7 @@ A program fills templates. The template fixes what the user wants, so the correc
 - In ToolACE, calls with a number that the user did not say are removed, because many rows invent a year or a page. This removed 416 rows.
 - Replies must be fit for speech: no markdown, links or lists, and at most 70 words.
 - The validation file uses other templates than the training file.
-- Length: median 787 tokens, 95% below 887, longest 1,009. Nothing is cut off at the limit of 2,048.
+- Length: median 776 tokens, 95% below 876, longest 998. Nothing is cut off at the limit of 2,048.
 
 ## Known limits
 

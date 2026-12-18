@@ -1,0 +1,74 @@
+{"id":"ours-answer-008","condition":"B","calls":[],"broken_call":false,"reply":"Thanks for the feedback! Let me know if you need help with anything else.","seconds":1.306}
+{"id":"ours-noisy-037","condition":"B","calls":[{"name":"search_files","arguments":{"query":"start script"},"ok":null}],"broken_call":false,"reply":"","seconds":1.299}
+{"id":"ours-note-005","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Remember to check the smoke detector.\"}","seconds":1.213}
+{"id":"ours-noisy-002","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.223}
+{"id":"ours-dialogue-065","condition":"B","calls":[{"name":"search_files","arguments":{"query":"test fixtures"},"ok":null}],"broken_call":false,"reply":"","seconds":1.437}
+{"id":"ours-git-016","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.229}
+{"id":"ours-time-039","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.214}
+{"id":"ours-clarify-008","condition":"B","calls":[],"broken_call":false,"reply":"What should I search for in your project files?","seconds":1.174}
+{"id":"ours-answer-037","condition":"B","calls":[],"broken_call":false,"reply":"That's amazing! Congratulations! 🎉","seconds":1.186}
+{"id":"ours-calculate-054","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"8 * 30"},"ok":null}],"broken_call":false,"reply":"","seconds":1.317}
+{"id":"ours-unsupported-014","condition":"B","calls":[],"broken_call":false,"reply":"I can't switch branches directly. Would you like me to check the current git branch and uncommitted changes instead?","seconds":1.317}
+{"id":"ours-error-047","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.23}
+{"id":"ours-dialogue-056","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"248 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.4}
+{"id":"ours-calculate-074","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"150 / 17"},"ok":null}],"broken_call":false,"reply":"","seconds":1.351}
+{"id":"ours-dialogue-114","condition":"B","calls":[{"name":"search_files","arguments":{"query":"shopping cart"},"ok":null}],"broken_call":false,"reply":"","seconds":1.323}
+{"id":"ours-dialogue-039","condition":"B","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":null}],"broken_call":false,"reply":"","seconds":1.421}
+{"id":"ours-noisy-072","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.243}
+{"id":"ours-note-016","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The blue folder is for taxes."},"ok":null}],"broken_call":false,"reply":"","seconds":1.34}
+{"id":"ours-error-058","condition":"B","calls":[],"broken_call":false,"reply":"I don't know what time it is right now. Can you please tell me the current time?","seconds":1.281}
+{"id":"ours-dialogue-139","condition":"B","calls":[{"name":"search_files","arguments":{"query":"password rule"},"ok":null}],"broken_call":false,"reply":"","seconds":1.429}
+{"id":"ours-dialogue-128","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"386 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.381}
+{"id":"ours-search-021","condition":"B","calls":[{"name":"search_files","arguments":{"query":"rate limit"},"ok":null}],"broken_call":false,"reply":"","seconds":1.272}
+{"id":"ours-note-024","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":null}],"broken_call":false,"reply":"","seconds":1.341}
+{"id":"ours-dialogue-120","condition":"B","calls":[{"name":"search_files","arguments":{"query":"backup"},"ok":null}],"broken_call":false,"reply":"","seconds":1.418}
+{"id":"ours-answer-046","condition":"B","calls":[],"broken_call":false,"reply":"Leap years occur because Earth takes approximately 365.25 days to orbit the Sun. To keep our calendar in alignment with Earth's revolutions, an extra day is added every four years—February 29—to account for the extra quarter day. This helps prevent the calendar from drifting out of sync with the seasons.","seconds":1.808}
+{"id":"ours-noisy-045","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Book the train to Hamburg."},"ok":null}],"broken_call":false,"reply":"","seconds":1.325}
+{"id":"ours-error-013","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.222}
+{"id":"ours-answer-056","condition":"B","calls":[],"broken_call":false,"reply":"The division of a day into 24 hours originated from ancient civilizations, like the Egyptians and Babylonians, who observed celestial patterns and used a base-12 or base-60 system. They divided the day into parts based on sunlight and night cycles, and later, the 24-hour system was adopted for consistency in timekeeping. It's a practical system that fits well with Earth's rotation period.","seconds":2.052}
+{"id":"ours-search-014","condition":"B","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":null}],"broken_call":false,"reply":"","seconds":1.321}
+{"id":"ours-git-012","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.264}
+{"id":"ours-time-004","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.288}
+{"id":"ours-git-019","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.249}
+{"id":"ours-noisy-065","condition":"B","calls":[],"broken_call":false,"reply":"What specific unit conversion would you like help with? For example, converting between meters and feet, kilograms and pounds, or any other units in your project?","seconds":1.394}
+{"id":"ours-calculate-041","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"88 * 35"},"ok":null}],"broken_call":false,"reply":"","seconds":1.315}
+{"id":"ours-calculate-092","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"320 * 1.21"},"ok":null}],"broken_call":false,"reply":"","seconds":1.362}
+{"id":"ours-note-014","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Prepare the slides for Monday.\"}","seconds":1.206}
+{"id":"ours-search-041","condition":"B","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":null}],"broken_call":false,"reply":"","seconds":1.264}
+{"id":"ours-noisy-063","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The bike lock code is in the drawer."},"ok":null}],"broken_call":false,"reply":"","seconds":1.363}
+{"id":"ours-git-009","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.252}
+{"id":"ours-noisy-034","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Thank Aunt Rosa for the gift."},"ok":null}],"broken_call":false,"reply":"","seconds":1.346}
+{"id":"ours-unsupported-015","condition":"B","calls":[],"broken_call":false,"reply":"I can't delete folders or files without knowing the exact location or having access to file system operations. Could you please confirm which folder you'd like me to delete and provide more details?","seconds":1.481}
+{"id":"ours-noisy-040","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"The bakery opens at six.\"}","seconds":1.211}
+{"id":"ours-clarify-011","condition":"B","calls":[],"broken_call":false,"reply":"Who do you want me to write down the name for?","seconds":1.206}
+{"id":"ours-git-011","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.221}
+{"id":"ours-calculate-022","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"33 * 7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.311}
+{"id":"ours-note-065","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":null}],"broken_call":false,"reply":"","seconds":1.375}
+{"id":"ours-unsupported-020","condition":"B","calls":[],"broken_call":false,"reply":"I can't assist with purchasing cinema tickets. Let me know if you'd like help with something else.","seconds":1.319}
+{"id":"ours-dialogue-100","condition":"B","calls":[{"name":"search_files","arguments":{"query":"error handling"},"ok":null}],"broken_call":false,"reply":"","seconds":1.29}
+{"id":"ours-error-025","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.23}
+{"id":"ours-dialogue-145","condition":"B","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":null}],"broken_call":false,"reply":"","seconds":1.342}
+{"id":"ours-calculate-012","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"43 + 42 + 63 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.413}
+{"id":"ours-answer-039","condition":"B","calls":[],"broken_call":false,"reply":"The capital of Portugal is Lisbon.","seconds":1.134}
+{"id":"ours-note-028","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Clean the coffee machine."},"ok":null}],"broken_call":false,"reply":"","seconds":1.307}
+{"id":"ours-calculate-066","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"8 * 7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.305}
+{"id":"ours-noisy-038","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.498}
+{"id":"ours-noisy-032","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Cancel the trial subscription."},"ok":null}],"broken_call":false,"reply":"","seconds":1.421}
+{"id":"ours-answer-011","condition":"B","calls":[],"broken_call":false,"reply":"A search engine is a tool that helps you find information on the internet by searching for relevant results based on your query.","seconds":1.326}
+{"id":"ours-answer-030","condition":"B","calls":[],"broken_call":false,"reply":"No, I don't have feelings. I'm here to help with tasks and information.","seconds":1.343}
+{"id":"ours-time-003","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.297}
+{"id":"ours-noisy-069","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.241}
+{"id":"ours-calculate-030","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"88 * 29"},"ok":null}],"broken_call":false,"reply":"","seconds":1.332}
+{"id":"ours-error-001","condition":"B","calls":[],"broken_call":false,"reply":"I need more information to answer your question. What does \"stop at five\" mean in this context? For example, is it related to a workday, a project, or a specific schedule?","seconds":1.541}
+{"id":"ours-note-060","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Call the plumber.\"}","seconds":1.218}
+{"id":"ours-dialogue-070","condition":"B","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":null}],"broken_call":false,"reply":"","seconds":1.341}
+{"id":"ours-dialogue-033","condition":"B","calls":[{"name":"search_files","arguments":{"query":"banana"},"ok":null}],"broken_call":false,"reply":"","seconds":1.33}
+{"id":"ours-dialogue-028","condition":"B","calls":[{"name":"search_files","arguments":{"query":"deadline"},"ok":null}],"broken_call":false,"reply":"","seconds":1.485}
+{"id":"ours-error-063","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.25}
+{"id":"ours-error-038","condition":"B","calls":[],"broken_call":false,"reply":"2024","seconds":1.102}
+{"id":"ours-answer-021","condition":"B","calls":[],"broken_call":false,"reply":"The idea of twelve months likely comes from ancient calendars, like the Roman one, which divided the year into seasons and used twelve parts to track time. This system spread and was adopted by many cultures, eventually becoming the standard.","seconds":1.571}
+{"id":"ours-note-063","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Our team presents second."},"ok":null}],"broken_call":false,"reply":"","seconds":1.37}
+{"id":"ours-search-056","condition":"B","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":null}],"broken_call":false,"reply":"","seconds":1.288}
+{"id":"ours-time-019","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.215}
+{"id":"ours-git-013","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.232}
+{"id":"ours-calculate-040","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"325 * 1.2"},"ok":null}],"broken_call":false,"reply":"","seconds":1.37}

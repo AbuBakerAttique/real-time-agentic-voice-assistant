@@ -3,12 +3,15 @@
 import json
 
 import pytest
+from ml.data.synthetic import generate
 from ml.evaluation.environment import make_registry
-from ml.evaluation.run import next_step, whole_turn
+from ml.evaluation.prompt_versions import VERSIONS
+from ml.evaluation.run import convert, next_step, whole_turn
 from ml.evaluation.scoring import Call, Prediction, score, what_it_did
 from ml.evaluation.stats import confidence_interval, mcnemar
 from ml.evaluation.test_set import UNSEEN_TOOLS, Example, load
 
+from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT
 from voiceagent.tools import default_registry
 
 SET = {example.id: example for example in load()}
@@ -139,6 +142,16 @@ def test_what_it_did():
     assert what_it_did(said("")) == "nothing"
 
 
+def test_a_negative_result_is_recognised():
+    ex = example(calls=[{"name": "calculate", "rules": {"expression": {"result": "-6"}}}])
+    assert reason(ex, said("24 minus 30 is -6.")) == "right result, but without the calculator"
+    assert reason(ex, said("It is 6.")) == "no tool call"
+
+
+def test_the_assistant_uses_the_winning_prompt():
+    assert VERSIONS["tools_first"] == AGENT_SYSTEM_PROMPT
+
+
 def test_the_stand_in_tools_look_like_the_real_ones():
     names = ["set_timer", "get_battery", "set_volume"]
     schemas = {s["function"]["name"]: s for s in make_registry(names).schemas()}
@@ -180,6 +193,16 @@ async def test_whole_turn_runs_the_tools():
     assert prediction.calls[0].ok is True
     assert prediction.reply == "It is 84."
     assert '"84"' in llm.prompts[1][-1]["content"]
+
+
+def test_our_training_examples_become_fair_questions():
+    rows = generate(seed=7)
+    examples = convert(rows)
+    assert len(rows) - 20 < len(examples) < len(rows)  # only sums without a result are left out
+    for ex in examples:
+        calls = [Call(name=c.name, arguments=c.sample) for c in ex.expected.calls]
+        if calls:
+            assert reason(ex, said("", *calls)) == ""
 
 
 def test_statistics():
