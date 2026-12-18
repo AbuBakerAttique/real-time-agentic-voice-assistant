@@ -65,6 +65,97 @@
         "wrong arguments": 1
       },
       "seconds_per_example": 1.33
+    },
+    "C": {
+      "examples": 74,
+      "correct": 0.972972972972973,
+      "interval": [
+        0.9324324324324325,
+        1.0
+      ],
+      "correct_or_right_without_tool": 0.972972972972973,
+      "categories": {
+        "clarify": 0.5,
+        "error_recovery": 1.0,
+        "multi_turn": 1.0,
+        "no_tool": 1.0,
+        "noisy_transcript": 1.0,
+        "single_tool": 1.0,
+        "unsupported": 0.6666666666666666
+      },
+      "details": {
+        "tool used when needed": 1.0,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.15384615384615385,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "needless tool call": 2
+      },
+      "seconds_per_example": 1.08
+    },
+    "D": {
+      "examples": 74,
+      "correct": 0.8783783783783784,
+      "interval": [
+        0.7972972972972973,
+        0.9459459459459459
+      ],
+      "correct_or_right_without_tool": 0.8783783783783784,
+      "categories": {
+        "clarify": 1.0,
+        "error_recovery": 0.5714285714285714,
+        "multi_turn": 1.0,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.8181818181818182,
+        "single_tool": 0.8709677419354839,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.8688524590163934,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.0,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "no tool call": 8,
+        "wrong arguments": 1
+      },
+      "seconds_per_example": 2.35
+    },
+    "E": {
+      "examples": 74,
+      "correct": 0.9864864864864865,
+      "interval": [
+        0.9594594594594594,
+        1.0
+      ],
+      "correct_or_right_without_tool": 0.9864864864864865,
+      "categories": {
+        "clarify": 0.5,
+        "error_recovery": 1.0,
+        "multi_turn": 1.0,
+        "no_tool": 1.0,
+        "noisy_transcript": 1.0,
+        "single_tool": 1.0,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 1.0,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.07692307692307693,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "did not ask back": 1
+      },
+      "seconds_per_example": 2.71
     }
   },
   "comparisons": {
@@ -72,6 +163,51 @@
       "only A right": 3,
       "only B right": 7,
       "p": 0.34375
+    },
+    "A vs C": {
+      "only A right": 2,
+      "only C right": 13,
+      "p": 0.00738525390625
+    },
+    "A vs D": {
+      "only A right": 3,
+      "only D right": 7,
+      "p": 0.34375
+    },
+    "A vs E": {
+      "only A right": 1,
+      "only E right": 13,
+      "p": 0.0018310546875
+    },
+    "B vs C": {
+      "only B right": 2,
+      "only C right": 9,
+      "p": 0.0654296875
+    },
+    "B vs D": {
+      "only B right": 0,
+      "only D right": 0,
+      "p": 1.0
+    },
+    "B vs E": {
+      "only B right": 1,
+      "only E right": 9,
+      "p": 0.021484375
+    },
+    "C vs D": {
+      "only C right": 9,
+      "only D right": 2,
+      "p": 0.0654296875
+    },
+    "C vs E": {
+      "only C right": 0,
+      "only E right": 1,
+      "p": 1.0
+    },
+    "D vs E": {
+      "only D right": 1,
+      "only E right": 9,
+      "p": 0.021484375
     }
   }
 }
