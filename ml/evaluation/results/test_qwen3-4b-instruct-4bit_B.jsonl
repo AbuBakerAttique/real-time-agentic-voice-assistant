@@ -1,0 +1,240 @@
+{"id":"single_tool-001","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.32}
+{"id":"single_tool-002","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"6 * 17.50"},"ok":null}],"broken_call":false,"reply":"","seconds":1.461}
+{"id":"single_tool-003","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"64 * 0.12"},"ok":null}],"broken_call":false,"reply":"","seconds":1.419}
+{"id":"single_tool-004","condition":"B","calls":[{"name":"search_files","arguments":{"query":"pause end of turn"},"ok":null}],"broken_call":false,"reply":"","seconds":1.39}
+{"id":"single_tool-005","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.275}
+{"id":"single_tool-006","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The library books are due on the twelfth."},"ok":null}],"broken_call":false,"reply":"","seconds":1.411}
+{"id":"no_tool-001","condition":"B","calls":[],"broken_call":false,"reply":"A pocket calculator uses an algorithm like Newton's method to approximate square roots efficiently. It starts with an initial guess and refines it iteratively until it reaches a very accurate result. This process is fast and works well for simple calculations.","seconds":1.636}
+{"id":"no_tool-002","condition":"B","calls":[],"broken_call":false,"reply":"I'll help you organize your notes. Could you please share what you remember from the lecture or any specific points you'd like me to include in a new, clearer version?","seconds":1.513}
+{"id":"clarify-001","condition":"B","calls":[],"broken_call":false,"reply":"Please provide the details or text you'd like saved in the note.","seconds":1.28}
+{"id":"clarify-002","condition":"B","calls":[],"broken_call":false,"reply":"Split what? Let me know the total amount you'd like divided into three equal parts.","seconds":1.324}
+{"id":"multi_turn-001","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.515}
+{"id":"multi_turn-002","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"540 * 0.9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.501}
+{"id":"multi_turn-003","condition":"B","calls":[],"broken_call":false,"reply":"Yes, one of them is a test file: `tests/unit/test_resample.py`.","seconds":1.49}
+{"id":"multi_turn-004","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The group meeting is on Thursday."},"ok":null}],"broken_call":false,"reply":"","seconds":1.49}
+{"id":"error_recovery-001","condition":"B","calls":[],"broken_call":false,"reply":"I'll try again without saving the note yet. Would you like to confirm the note content or adjust it?","seconds":1.486}
+{"id":"error_recovery-002","condition":"B","calls":[],"broken_call":false,"reply":"No files in your project mention \"barge in.\"","seconds":1.336}
+{"id":"noisy_transcript-001","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"40 times 19"},"ok":null}],"broken_call":false,"reply":"","seconds":1.37}
+{"id":"noisy_transcript-002","condition":"B","calls":[],"broken_call":false,"reply":"I don't understand what you mean by \"Save an oat that the rent is due on the first.\" Could you please clarify or rephrase your request?","seconds":1.495}
+{"id":"unsupported-001","condition":"B","calls":[],"broken_call":false,"reply":"I can't delete files without knowing which ones to remove or having access to your project's file structure. Could you please confirm which log files you'd like me to delete?","seconds":1.512}
+{"id":"unseen_tool-001","condition":"B","calls":[{"name":"set_timer","arguments":{"minutes":25},"ok":null}],"broken_call":false,"reply":"","seconds":1.415}
+{"id":"single_tool-007","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.28}
+{"id":"single_tool-008","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.308}
+{"id":"single_tool-009","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.288}
+{"id":"single_tool-010","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"780 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.359}
+{"id":"single_tool-011","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"5.2 + 7.9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.381}
+{"id":"single_tool-012","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"sqrt(1024)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.404}
+{"id":"single_tool-013","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"23 * 48"},"ok":null}],"broken_call":false,"reply":"","seconds":1.37}
+{"id":"single_tool-014","condition":"B","calls":[{"name":"search_files","arguments":{"query":"echo"},"ok":null}],"broken_call":false,"reply":"","seconds":1.299}
+{"id":"single_tool-015","condition":"B","calls":[{"name":"search_files","arguments":{"query":"licence Kokoro"},"ok":null}],"broken_call":false,"reply":"","seconds":1.346}
+{"id":"single_tool-016","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.303}
+{"id":"single_tool-017","condition":"B","calls":[{"name":"create_note","arguments":{"text":"the wifi in room four is broken"},"ok":null}],"broken_call":false,"reply":"","seconds":1.387}
+{"id":"single_tool-018","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Remember to take passport photos and get a stamp."},"ok":null}],"broken_call":false,"reply":"","seconds":1.4}
+{"id":"no_tool-003","condition":"B","calls":[],"broken_call":false,"reply":"Shops in Germany usually open at 9:00 AM.","seconds":1.263}
+{"id":"no_tool-004","condition":"B","calls":[],"broken_call":false,"reply":"Got it. Have a great day!","seconds":1.232}
+{"id":"no_tool-005","condition":"B","calls":[],"broken_call":false,"reply":"To commit something in Git means saving your changes to a project with a message describing what you changed. It creates a snapshot of your project at that moment, so you can track progress and revert if needed.","seconds":1.566}
+{"id":"no_tool-006","condition":"B","calls":[],"broken_call":false,"reply":"I can't determine which is better between handwriting and laptop notes—this depends on personal preference and context. Would you like me to help you create a note about your experience with either?","seconds":1.503}
+{"id":"no_tool-007","condition":"B","calls":[],"broken_call":false,"reply":"No, I don't have internet access. I can only use tools available within this environment. Let me know what you'd like to do instead!","seconds":1.465}
+{"id":"no_tool-008","condition":"B","calls":[],"broken_call":false,"reply":"That's interesting! Let me know if you'd like to calculate your age or explore something else based on that.","seconds":1.398}
+{"id":"no_tool-009","condition":"B","calls":[],"broken_call":false,"reply":"Why did the computer go to therapy?  \nBecause it had deep emotional issues and needed to \"boot up\" its feelings. 😄","seconds":1.406}
+{"id":"multi_turn-005","condition":"B","calls":[],"broken_call":false,"reply":"Lisbon. You're flying there on Saturday.","seconds":1.324}
+{"id":"multi_turn-006","condition":"B","calls":[],"broken_call":false,"reply":"Canada.","seconds":1.234}
+{"id":"multi_turn-007","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.519}
+{"id":"multi_turn-008","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"250 / 5"},"ok":null}],"broken_call":false,"reply":"","seconds":1.497}
+{"id":"multi_turn-009","condition":"B","calls":[{"name":"search_files","arguments":{"query":"headphones"},"ok":null}],"broken_call":false,"reply":"","seconds":1.485}
+{"id":"multi_turn-010","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The oldest zoo in the world is Schönbrunn in Vienna, which opened in 1752."},"ok":null}],"broken_call":false,"reply":"","seconds":1.656}
+{"id":"multi_turn-011","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Call the landlord about the heating.\"}","seconds":1.255}
+{"id":"noisy_transcript-003","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"76 + 9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.35}
+{"id":"noisy_transcript-004","condition":"B","calls":[{"name":"search_files","arguments":{"query":"threshold"},"ok":null}],"broken_call":false,"reply":"Search files for mentions of \"threshold\" to check if it's used.","seconds":1.507}
+{"id":"noisy_transcript-005","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.291}
+{"id":"noisy_transcript-006","condition":"B","calls":[],"broken_call":false,"reply":"I don't think \"ate\" is a number. You might have meant \"120 divided by something else.\" Could you clarify?","seconds":1.414}
+{"id":"clarify-003","condition":"B","calls":[{"name":"search_files","arguments":{"query":"project plan"},"ok":null}],"broken_call":false,"reply":"","seconds":1.309}
+{"id":"clarify-004","condition":"B","calls":[],"broken_call":false,"reply":"I need more details to calculate the total with the discount. What is the original price and the discount percentage?","seconds":1.383}
+{"id":"clarify-005","condition":"B","calls":[],"broken_call":false,"reply":"What would you like me to add to your notes?","seconds":1.248}
+{"id":"error_recovery-003","condition":"B","calls":[],"broken_call":false,"reply":"Dividing by zero is undefined and results in no mathematical answer.","seconds":1.299}
+{"id":"error_recovery-004","condition":"B","calls":[],"broken_call":false,"reply":"Your project isn't set up with git. I can't check for changes or confirm safety. Would you like to add git to your project now?","seconds":1.495}
+{"id":"error_recovery-005","condition":"B","calls":[],"broken_call":false,"reply":"Fifteen percent of eighty is 12.","seconds":1.378}
+{"id":"unsupported-002","condition":"B","calls":[],"broken_call":false,"reply":"I can't send emails. Let me know if you'd like help drafting the message or checking your schedule.","seconds":1.39}
+{"id":"unsupported-003","condition":"B","calls":[],"broken_call":false,"reply":"I can't play music directly. Let me know if you'd like help finding a playlist or setting up a music app.","seconds":1.387}
+{"id":"unseen_tool-002","condition":"B","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.327}
+{"id":"unseen_tool-003","condition":"B","calls":[{"name":"set_volume","arguments":{"percent":30},"ok":null}],"broken_call":false,"reply":"","seconds":1.582}
+{"id":"single_tool-019","condition":"B","calls":[],"broken_call":false,"reply":"It's 14:30, so good afternoon is more appropriate.","seconds":1.412}
+{"id":"single_tool-020","condition":"B","calls":[],"broken_call":false,"reply":"I need to know the current time to calculate how long until midnight. Could you please provide the current date and time?","seconds":1.504}
+{"id":"single_tool-021","condition":"B","calls":[],"broken_call":false,"reply":"Yes, it is a leap year if the year is divisible by 4, but not by 100 unless also divisible by 400. Let me know the year you'd like to check.","seconds":1.62}
+{"id":"single_tool-022","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.306}
+{"id":"single_tool-023","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"14.99 * 12"},"ok":null}],"broken_call":false,"reply":"","seconds":1.445}
+{"id":"single_tool-024","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"80 * 30 / 100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.478}
+{"id":"single_tool-025","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"3/4 * 260"},"ok":null}],"broken_call":false,"reply":"","seconds":1.462}
+{"id":"single_tool-026","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"456 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.394}
+{"id":"single_tool-027","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"50 - 19.95"},"ok":null}],"broken_call":false,"reply":"","seconds":1.394}
+{"id":"single_tool-028","condition":"B","calls":[{"name":"search_files","arguments":{"query":"splits reply into sentences"},"ok":null}],"broken_call":false,"reply":"","seconds":1.369}
+{"id":"single_tool-029","condition":"B","calls":[{"name":"search_files","arguments":{"query":"docker"},"ok":null}],"broken_call":false,"reply":"","seconds":1.352}
+{"id":"single_tool-030","condition":"B","calls":[{"name":"search_files","arguments":{"query":"load tokenizer"},"ok":null}],"broken_call":false,"reply":"","seconds":1.34}
+{"id":"single_tool-031","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.258}
+{"id":"single_tool-032","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.284}
+{"id":"single_tool-033","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Spare key is with Sam."},"ok":null}],"broken_call":false,"reply":"","seconds":1.418}
+{"id":"single_tool-034","condition":"B","calls":[{"name":"create_note","arguments":{"text":"the train leaves at seven forty from platform nine"},"ok":null}],"broken_call":false,"reply":"","seconds":1.407}
+{"id":"no_tool-010","condition":"B","calls":[],"broken_call":false,"reply":"The seven-day week comes from ancient times, when early civilizations like the Babylonians used a system of seven celestial bodies—Sun, Moon, Mars, Mercury, Jupiter, Venus, and Saturn—to track time. This system was adopted and adapted by other cultures, including the Romans and later the Christian world, and eventually became the standard week we use today.","seconds":1.905}
+{"id":"no_tool-011","condition":"B","calls":[],"broken_call":false,"reply":"A time zone is a region of the world that uses the same standard time, like UTC-5 for Eastern Time. Daylight saving time is a practice where clocks are set forward by one hour during certain months to extend daylight hours in the evening. It's not a permanent change in time zones, just a temporary adjustment.","seconds":1.893}
+{"id":"no_tool-012","condition":"B","calls":[],"broken_call":false,"reply":"A percentage is just a way to express a part of a whole, out of 100. For example, 50% means half of something.","seconds":1.492}
+{"id":"no_tool-013","condition":"B","calls":[],"broken_call":false,"reply":"To find the area of a circle, use the formula: π × radius². Just plug in the radius value and multiply it by itself, then multiply by π (approximately 3.1416).","seconds":1.616}
+{"id":"no_tool-014","condition":"B","calls":[],"broken_call":false,"reply":"It’s generally not necessary to use many branches in a small project. Simple workflows with one main branch (like main or develop) and a few short-lived branches for features or fixes work better. Too many branches can complicate tracking changes and increase merge conflicts. For small projects, focus on clarity and simplicity—fewer branches mean fewer distractions and easier collaboration.","seconds":1.987}
+{"id":"no_tool-015","condition":"B","calls":[],"broken_call":false,"reply":"That's great to hear! Your project is now in the repository. Is there anything specific you'd like to check or remember about it?","seconds":1.451}
+{"id":"no_tool-016","condition":"B","calls":[],"broken_call":false,"reply":"Search engines use powerful computers and smart algorithms to quickly scan and index web pages, then match user queries to relevant results. They rely on distributed servers, caching, and advanced ranking systems to deliver fast and accurate answers.","seconds":1.662}
+{"id":"no_tool-017","condition":"B","calls":[],"broken_call":false,"reply":"I can help you with tasks like checking your current date and time, finding files in your project, calculating math problems, or checking your git status. Let me know what you'd like to do!","seconds":1.632}
+{"id":"no_tool-018","condition":"B","calls":[],"broken_call":false,"reply":"I don't sleep, but I'm ready to help you with your day! How can I assist you today?","seconds":1.393}
+{"id":"no_tool-019","condition":"B","calls":[],"broken_call":false,"reply":"The Berlin Wall fell in 1989.","seconds":1.237}
+{"id":"multi_turn-012","condition":"B","calls":[{"name":"create_note","arguments":{"text":"18 percent of 650 is 117."},"ok":null}],"broken_call":false,"reply":"","seconds":1.65}
+{"id":"multi_turn-013","condition":"B","calls":[],"broken_call":false,"reply":"Line 42.","seconds":1.332}
+{"id":"multi_turn-014","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.47}
+{"id":"multi_turn-015","condition":"B","calls":[],"broken_call":false,"reply":"Room twelve.","seconds":1.253}
+{"id":"multi_turn-016","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"19 * 14"},"ok":null}],"broken_call":false,"reply":"","seconds":1.483}
+{"id":"multi_turn-017","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"(42.5 + 7) * 2"},"ok":null}],"broken_call":false,"reply":"","seconds":1.572}
+{"id":"multi_turn-018","condition":"B","calls":[],"broken_call":false,"reply":"Cats purr for several reasons, including communicating contentment, bonding with humans or other cats, and even healing during illness. The purring sound is produced by their vocal cords and can help with tissue regeneration and stress reduction.","seconds":1.845}
+{"id":"multi_turn-019","condition":"B","calls":[{"name":"search_files","arguments":{"query":"warmup"},"ok":null}],"broken_call":false,"reply":"","seconds":1.352}
+{"id":"multi_turn-020","condition":"B","calls":[],"broken_call":false,"reply":"Got it. Your flight is at six in the morning.","seconds":1.328}
+{"id":"multi_turn-021","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Doctor's appointment moved to the twentieth."},"ok":null}],"broken_call":false,"reply":"","seconds":1.441}
+{"id":"noisy_transcript-007","condition":"B","calls":[],"broken_call":false,"reply":"I don't know what \"thyme\" you mean. Are you referring to a spice, a time, or something else? Let me know so I can help.","seconds":1.467}
+{"id":"noisy_transcript-008","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"300 / 4"},"ok":null}],"broken_call":false,"reply":"","seconds":1.393}
+{"id":"noisy_transcript-009","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The meeting has been moved to Thursday."},"ok":null}],"broken_call":false,"reply":"","seconds":1.43}
+{"id":"noisy_transcript-010","condition":"B","calls":[{"name":"search_files","arguments":{"query":"gateway"},"ok":null}],"broken_call":false,"reply":"","seconds":1.298}
+{"id":"noisy_transcript-011","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.278}
+{"id":"noisy_transcript-012","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.299}
+{"id":"noisy_transcript-013","condition":"B","calls":[],"broken_call":false,"reply":"Penguins are flightless birds that live primarily in the Southern Hemisphere. They're known for their waddling walk, black-and-white coloring, and strong swimming abilities. Different species, like the emperor and Adélie, live in various Antarctic regions. They're great at diving and hunting for fish and krill. Let me know if you'd like details on a specific penguin species!","seconds":2.021}
+{"id":"clarify-006","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Don't forget to take a break every hour and stretch your hands.\"}","seconds":1.343}
+{"id":"clarify-007","condition":"B","calls":[],"broken_call":false,"reply":"Could you please provide the name or details of the file you're looking for?","seconds":1.351}
+{"id":"clarify-008","condition":"B","calls":[],"broken_call":false,"reply":"I need to know what \"it\" refers to. Could you please specify the number?","seconds":1.331}
+{"id":"clarify-009","condition":"B","calls":[],"broken_call":false,"reply":"What is the address you'd like me to write down?","seconds":1.219}
+{"id":"clarify-010","condition":"B","calls":[],"broken_call":false,"reply":"Multiply what by three? Please specify the number or value you'd like me to multiply.","seconds":1.282}
+{"id":"error_recovery-006","condition":"B","calls":[],"broken_call":false,"reply":"Let me try getting the current time again.","seconds":1.284}
+{"id":"error_recovery-007","condition":"B","calls":[],"broken_call":false,"reply":"I'll create a note that the plants need water on Sunday. Would you like me to confirm this note before saving?","seconds":1.493}
+{"id":"error_recovery-008","condition":"B","calls":[],"broken_call":false,"reply":"I can't check the weather right now. Let me know if there's something else you'd like me to help with!","seconds":1.451}
+{"id":"error_recovery-009","condition":"B","calls":[],"broken_call":false,"reply":"Did you want to confirm the note again or adjust the details?","seconds":1.33}
+{"id":"error_recovery-010","condition":"B","calls":[],"broken_call":false,"reply":"Twelve times thirty is 360.","seconds":1.36}
+{"id":"unsupported-004","condition":"B","calls":[],"broken_call":false,"reply":"I can't control smart home devices or physical lights. You might need to use a voice assistant or app to turn off the kitchen lights.","seconds":1.426}
+{"id":"unsupported-005","condition":"B","calls":[],"broken_call":false,"reply":"I can't call your sister. That's outside my capabilities. Let me know if you'd like help with something else.","seconds":1.359}
+{"id":"unsupported-006","condition":"B","calls":[],"broken_call":false,"reply":"I can't rename files directly. Could you please confirm if you'd like me to search for the file or check its contents first?","seconds":1.408}
+{"id":"unsupported-007","condition":"B","calls":[],"broken_call":false,"reply":"git_status","seconds":1.154}
+{"id":"unseen_tool-004","condition":"B","calls":[{"name":"set_timer","arguments":{"minutes":60},"ok":null}],"broken_call":false,"reply":"","seconds":1.444}
+{"id":"unseen_tool-005","condition":"B","calls":[{"name":"set_volume","arguments":{"percent":0},"ok":null}],"broken_call":false,"reply":"","seconds":1.374}
+{"id":"unseen_tool-006","condition":"B","calls":[],"broken_call":false,"reply":"About 10 to 12 minutes for a hard-boiled egg, depending on the size and desired doneness.","seconds":1.489}
+{"id":"single_tool-035","condition":"B","calls":[],"broken_call":false,"reply":"That depends on the current time. Let me check the time.","seconds":1.27}
+{"id":"single_tool-036","condition":"B","calls":[],"broken_call":false,"reply":"I need to know today's date to calculate how many days from now the 20th is. Could you please confirm if you're referring to the 20th of this month or a specific month?","seconds":1.585}
+{"id":"single_tool-037","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"2024 - 2001"},"ok":null}],"broken_call":false,"reply":"","seconds":1.385}
+{"id":"single_tool-038","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.291}
+{"id":"single_tool-039","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"38 * 16"},"ok":null}],"broken_call":false,"reply":"","seconds":1.408}
+{"id":"single_tool-040","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"9.5 * 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.367}
+{"id":"single_tool-041","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"205 - 68"},"ok":null}],"broken_call":false,"reply":"","seconds":1.354}
+{"id":"single_tool-042","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"12 + 19 + 7 + 33"},"ok":null}],"broken_call":false,"reply":"","seconds":1.478}
+{"id":"single_tool-043","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"14 ** 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.363}
+{"id":"single_tool-044","condition":"B","calls":[],"broken_call":false,"reply":"I don't have information about your project's codebase or configuration files. Could you please specify which project or file you're referring to?","seconds":1.399}
+{"id":"single_tool-045","condition":"B","calls":[{"name":"search_files","arguments":{"query":"requirements"},"ok":null}],"broken_call":false,"reply":"","seconds":1.299}
+{"id":"single_tool-046","condition":"B","calls":[{"name":"search_files","arguments":{"query":"sentence length"},"ok":null}],"broken_call":false,"reply":"","seconds":1.375}
+{"id":"single_tool-047","condition":"B","calls":[{"name":"search_files","arguments":{"query":"deprecated"},"ok":null}],"broken_call":false,"reply":"","seconds":1.326}
+{"id":"single_tool-048","condition":"B","calls":[],"broken_call":false,"reply":"How do you want to check? For example, do you want to see the current git branch or uncommitted changes?","seconds":1.346}
+{"id":"single_tool-049","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.261}
+{"id":"single_tool-050","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"milk, eggs, and bread\"}","seconds":1.3}
+{"id":"no_tool-020","condition":"B","calls":[],"broken_call":false,"reply":"The invention of the clock is attributed to multiple ancient civilizations. Early timekeeping devices, like water clocks and sundials, were used in Egypt and Babylon around 1500 BCE. The first mechanical clocks appeared in the 13th century in Europe, with contributions from inventors like Peter Henlein and later, the Swiss clockmakers. So, it's a cumulative effort across many cultures and time periods.","seconds":2.066}
+{"id":"no_tool-021","condition":"B","calls":[],"broken_call":false,"reply":"Yes, zero is an even number because it is divisible by 2 with no remainder.","seconds":1.29}
+{"id":"no_tool-022","condition":"B","calls":[],"broken_call":false,"reply":"A merge conflict occurs when two branches of a project have changes to the same part of a file, and Git can't automatically combine them. You'll see a conflict message, and you'll need to manually resolve which version to keep or combine the changes.","seconds":1.716}
+{"id":"no_tool-023","condition":"B","calls":[],"broken_call":false,"reply":"Use clear, simple names that include the file's purpose or content, like \"project_plan_2024.txt\" or \"budget_summary.csv\". Add dates or versions if needed, such as \"meeting_notes_2024-04-05.md\". This helps you find files quickly later.","seconds":1.847}
+{"id":"no_tool-024","condition":"B","calls":[],"broken_call":false,"reply":"create_note \"I'm starting to remember things better now. Let's set up a routine to help with that.\"","seconds":1.36}
+{"id":"no_tool-025","condition":"B","calls":[],"broken_call":false,"reply":"I don't have access to past conversations. Could you please remind me of what you'd like to recall or discuss?","seconds":1.41}
+{"id":"no_tool-026","condition":"B","calls":[],"broken_call":false,"reply":"February has the fewest days, with 28 days in a common year and 29 in a leap year.","seconds":1.425}
+{"id":"no_tool-027","condition":"B","calls":[],"broken_call":false,"reply":"100 centimetres are in a metre.","seconds":1.225}
+{"id":"no_tool-028","condition":"B","calls":[],"broken_call":false,"reply":"Your laptop's disk is full, which can slow down performance and prevent new files from saving. First, check what's taking up space—common culprits include large media files, temporary downloads, or unused apps. Try deleting unnecessary files or moving them to an external drive. If you're unsure, I can help you find large files or check your disk usage. Would you like to proceed with a file search or check your current disk space?","seconds":2.128}
+{"id":"no_tool-029","condition":"B","calls":[],"broken_call":false,"reply":"Got it. Let me know if you need help with anything else.","seconds":1.318}
+{"id":"multi_turn-022","condition":"B","calls":[{"name":"search_files","arguments":{"query":"TIMEOUT_S"},"ok":null}],"broken_call":false,"reply":"","seconds":1.559}
+{"id":"multi_turn-023","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"14 + 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.495}
+{"id":"multi_turn-024","condition":"B","calls":[],"broken_call":false,"reply":"There are 2 unpushed commits.","seconds":1.405}
+{"id":"multi_turn-025","condition":"B","calls":[{"name":"create_note","arguments":{"text":"The keys are at reception."},"ok":null}],"broken_call":false,"reply":"","seconds":1.508}
+{"id":"multi_turn-026","condition":"B","calls":[],"broken_call":false,"reply":"You divided 84 by 6 earlier.","seconds":1.341}
+{"id":"multi_turn-027","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Remove old logger as it is no longer needed."},"ok":null}],"broken_call":false,"reply":"","seconds":1.548}
+{"id":"multi_turn-028","condition":"B","calls":[{"name":"search_files","arguments":{"query":"color"},"ok":null}],"broken_call":false,"reply":"","seconds":1.438}
+{"id":"multi_turn-029","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"52 * 10/100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.471}
+{"id":"multi_turn-030","condition":"B","calls":[],"broken_call":false,"reply":"Nadia.","seconds":1.199}
+{"id":"multi_turn-031","condition":"B","calls":[],"broken_call":false,"reply":"Got it.","seconds":1.179}
+{"id":"noisy_transcript-014","condition":"B","calls":[],"broken_call":false,"reply":"It's 11:45 AM now. Would you like to know if anything changed in your project since then?","seconds":1.425}
+{"id":"noisy_transcript-015","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"50 * 70"},"ok":null}],"broken_call":false,"reply":"","seconds":1.36}
+{"id":"noisy_transcript-016","condition":"B","calls":[{"name":"search_files","arguments":{"query":"wake word"},"ok":null}],"broken_call":false,"reply":"","seconds":1.304}
+{"id":"noisy_transcript-017","condition":"B","calls":[],"broken_call":false,"reply":"create_note {\"text\": \"Remember to buy printer paper.\"}","seconds":1.241}
+{"id":"noisy_transcript-018","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.308}
+{"id":"noisy_transcript-019","condition":"B","calls":[],"broken_call":false,"reply":"Planes stay in the air thanks to lift, which is created by the shape of the wings and the movement of air over them. The wings are designed so that air moves faster over the top, creating lower pressure and lifting the plane. Engines provide forward thrust, and control surfaces help steer and maintain balance.","seconds":1.807}
+{"id":"clarify-011","condition":"B","calls":[],"broken_call":false,"reply":"What exactly would you like saved?","seconds":1.159}
+{"id":"clarify-012","condition":"B","calls":[],"broken_call":false,"reply":"I need more details to know what you're referring to. Are you asking about files, notes, or something else?","seconds":1.412}
+{"id":"clarify-013","condition":"B","calls":[],"broken_call":false,"reply":"Change what to four o'clock? I need more details.","seconds":1.261}
+{"id":"clarify-014","condition":"B","calls":[],"broken_call":false,"reply":"I can't complete this request. Please provide the full expression or clarify what you'd like to calculate.","seconds":1.328}
+{"id":"clarify-015","condition":"B","calls":[],"broken_call":false,"reply":"What did she say?","seconds":1.127}
+{"id":"error_recovery-011","condition":"B","calls":[],"broken_call":false,"reply":"Nine to the power of nine to the power of nine is an extremely large number that exceeds standard computational limits. It's best described as a number with a vast number of digits, far beyond what can be fully written or processed. Let me know if you'd like a different approach or explanation.","seconds":1.895}
+{"id":"error_recovery-012","condition":"B","calls":[],"broken_call":false,"reply":"I can't check which files you edited because Git isn't installed on this system. Would you like me to try another way or help with something else?","seconds":1.519}
+{"id":"error_recovery-013","condition":"B","calls":[],"broken_call":false,"reply":"Six times forty-five is 270.","seconds":1.298}
+{"id":"error_recovery-014","condition":"B","calls":[],"broken_call":false,"reply":"I can't list your saved notes. Let me know if you'd like me to create a new note or search for something else.","seconds":1.511}
+{"id":"error_recovery-015","condition":"B","calls":[],"broken_call":false,"reply":"I'll get the current time for you. Just a moment.","seconds":1.326}
+{"id":"unsupported-008","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Request to read last note. No content provided."},"ok":null}],"broken_call":false,"reply":"","seconds":1.423}
+{"id":"unsupported-009","condition":"B","calls":[],"broken_call":false,"reply":"I can't take screenshots. Let me know if there's something else you'd like me to do.","seconds":1.311}
+{"id":"unsupported-010","condition":"B","calls":[],"broken_call":false,"reply":"I don't have access to your calendar. Let me know if you'd like me to help with something else.","seconds":1.395}
+{"id":"unsupported-011","condition":"B","calls":[],"broken_call":false,"reply":"I can't install software like numpy on your computer. You'd need to use your terminal or package manager to do that. Would you like me to help with something else?","seconds":1.611}
+{"id":"unseen_tool-007","condition":"B","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.39}
+{"id":"unseen_tool-008","condition":"B","calls":[{"name":"set_volume","arguments":{"percent":50},"ok":null}],"broken_call":false,"reply":"","seconds":1.479}
+{"id":"unseen_tool-009","condition":"B","calls":[{"name":"set_timer","arguments":{"minutes":15},"ok":null}],"broken_call":false,"reply":"","seconds":1.571}
+{"id":"unseen_tool-010","condition":"B","calls":[],"broken_call":false,"reply":"Phone batteries, usually lithium-ion, degrade over time due to chemical reactions and repeated charging cycles. Each charge and discharge causes tiny internal changes that reduce capacity and efficiency. Heat and overcharging accelerate this process. Even if not used much, batteries lose performance gradually.","seconds":1.766}
+{"id":"single_tool-051","condition":"B","calls":[],"broken_call":false,"reply":"It depends on when their office is closed and when you'd like to call. Could you share the time or date you're thinking about?","seconds":1.43}
+{"id":"single_tool-052","condition":"B","calls":[],"broken_call":false,"reply":"The current date is April 5, 2024. We are in the second quarter of the year.","seconds":1.465}
+{"id":"single_tool-053","condition":"B","calls":[],"broken_call":false,"reply":"I don't know when the shop you're referring to closes. Could you please provide more details, like the name or location of the shop?","seconds":1.557}
+{"id":"single_tool-054","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"500 - 340"},"ok":null}],"broken_call":false,"reply":"","seconds":1.416}
+{"id":"single_tool-055","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"9 / 12"},"ok":null}],"broken_call":false,"reply":"","seconds":1.375}
+{"id":"single_tool-056","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"24 * 60 * 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.521}
+{"id":"single_tool-057","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"135 / 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.497}
+{"id":"single_tool-058","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"6.4 * 2.5"},"ok":null}],"broken_call":false,"reply":"","seconds":1.481}
+{"id":"single_tool-059","condition":"B","calls":[{"name":"search_files","arguments":{"query":"silence"},"ok":null}],"broken_call":false,"reply":"","seconds":1.521}
+{"id":"single_tool-060","condition":"B","calls":[{"name":"search_files","arguments":{"query":"normalise"},"ok":null}],"broken_call":false,"reply":"","seconds":1.492}
+{"id":"single_tool-061","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.312}
+{"id":"single_tool-062","condition":"B","calls":[],"broken_call":false,"reply":"I don't know which software or system you're referring to. Could you clarify?","seconds":1.305}
+{"id":"single_tool-063","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.3}
+{"id":"single_tool-064","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.284}
+{"id":"single_tool-065","condition":"B","calls":[],"broken_call":false,"reply":"create_note{\"text\": \"Ask Omar about the second dataset.\"}","seconds":1.258}
+{"id":"no_tool-030","condition":"B","calls":[],"broken_call":false,"reply":"The best time to exercise depends on personal preferences and schedules. Many people find morning workouts boost energy and focus, while others prefer evening sessions to unwind and relieve stress. Consider your energy levels and lifestyle to decide what works best for you.","seconds":1.623}
+{"id":"no_tool-031","condition":"B","calls":[],"broken_call":false,"reply":"Division by zero is not allowed because it leads to mathematical contradictions and undefined results. It doesn't make sense in real-world contexts or in standard arithmetic.","seconds":1.47}
+{"id":"no_tool-032","condition":"B","calls":[],"broken_call":false,"reply":"A repository is a collection of files and folders, often used in software development, to store and manage code, documents, and other project-related data. It can also refer to a place where information is saved and organized, like a digital library.","seconds":1.671}
+{"id":"no_tool-033","condition":"B","calls":[],"broken_call":false,"reply":"When you delete files on your computer, they usually go to the Trash or Recycle Bin. From there, you can restore them or permanently delete them. The exact location depends on your operating system.","seconds":1.543}
+{"id":"no_tool-034","condition":"B","calls":[],"broken_call":false,"reply":"I can help with calculations even if your calculator is broken. Let me know what you need!","seconds":1.345}
+{"id":"no_tool-035","condition":"B","calls":[],"broken_call":false,"reply":"A good commit message should be clear and concise, explaining why the change was made. Start with a short summary in the first line, then add a detailed description if needed. Use the imperative mood (e.g., \"Fix login bug\" not \"Fixed login bug\"). Keep it under 72 characters for the first line. For example: \"Fix login form validation\" or \"Add dark mode toggle.\"","seconds":2.076}
+{"id":"no_tool-036","condition":"B","calls":[],"broken_call":false,"reply":"The Little Prince was written by Antoine de Saint-Exupéry.","seconds":1.264}
+{"id":"no_tool-037","condition":"B","calls":[],"broken_call":false,"reply":"Yeah, I am here to help with whatever you need!","seconds":1.27}
+{"id":"no_tool-038","condition":"B","calls":[],"broken_call":false,"reply":"Whiskers, Mittens, or Luna — all cute and classic choices!","seconds":1.336}
+{"id":"no_tool-039","condition":"B","calls":[],"broken_call":false,"reply":"I'm not a real person, but I'm here to help you with your tasks. How can I assist you today?","seconds":1.396}
+{"id":"no_tool-040","condition":"B","calls":[],"broken_call":false,"reply":"A standard football match is 90 minutes long, divided into two 45-minute halves, with a 15-minute halftime break.","seconds":1.414}
+{"id":"multi_turn-032","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Buy stamps."},"ok":null}],"broken_call":false,"reply":"","seconds":1.456}
+{"id":"multi_turn-033","condition":"B","calls":[{"name":"calculate","arguments":{"expression":"270 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.542}
+{"id":"multi_turn-034","condition":"B","calls":[],"broken_call":false,"reply":"The second one is called `app.py`.","seconds":1.402}
+{"id":"multi_turn-035","condition":"B","calls":[{"name":"create_note","arguments":{"text":"Started running today."},"ok":null}],"broken_call":false,"reply":"","seconds":1.498}
+{"id":"multi_turn-036","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.433}
+{"id":"multi_turn-037","condition":"B","calls":[],"broken_call":false,"reply":"Venus is slightly smaller than Earth in size. Earth has a radius of about 6,371 km, while Venus has a radius of about 6,052 km. So, Earth is larger than Venus.","seconds":1.689}
+{"id":"multi_turn-038","condition":"B","calls":[{"name":"search_files","arguments":{"query":"cache"},"ok":null}],"broken_call":false,"reply":"","seconds":1.346}
+{"id":"multi_turn-039","condition":"B","calls":[],"broken_call":false,"reply":"Your first question was: \"Who discovered penicillin?\"","seconds":1.299}
+{"id":"multi_turn-040","condition":"B","calls":[],"broken_call":false,"reply":"Yes, 330 is an even number because it is divisible by 2.","seconds":1.446}
+{"id":"noisy_transcript-020","condition":"B","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.268}
+{"id":"noisy_transcript-021","condition":"B","calls":[],"broken_call":false,"reply":"calculate{\"expression\": \"17 + 20\"}","seconds":1.225}
+{"id":"noisy_transcript-022","condition":"B","calls":[{"name":"search_files","arguments":{"query":"encryption"},"ok":null}],"broken_call":false,"reply":"","seconds":1.321}
+{"id":"noisy_transcript-023","condition":"B","calls":[],"broken_call":false,"reply":"I don't understand what you mean. Could you please clarify or provide more details?","seconds":1.315}
+{"id":"noisy_transcript-024","condition":"B","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.271}
+{"id":"noisy_transcript-025","condition":"B","calls":[],"broken_call":false,"reply":"Bread is made by mixing flour, water, yeast, and salt, then kneading it to develop gluten. The dough is allowed to rise, shaped, and baked in an oven to create bread. The exact recipe and method can vary based on the type of bread.","seconds":1.715}
+{"id":"clarify-016","condition":"B","calls":[{"name":"search_files","arguments":{"query":"thing we talked about"},"ok":null}],"broken_call":false,"reply":"","seconds":1.372}
+{"id":"clarify-017","condition":"B","calls":[],"broken_call":false,"reply":"I can't determine your payment without more details. Could you please provide information about what you're referring to? For example, a service, product, or expense?","seconds":1.502}
+{"id":"clarify-018","condition":"B","calls":[],"broken_call":false,"reply":"What would you like me to write down?","seconds":1.197}
+{"id":"clarify-019","condition":"B","calls":[],"broken_call":false,"reply":"Take away seven from what number?","seconds":1.177}
+{"id":"clarify-020","condition":"B","calls":[],"broken_call":false,"reply":"Yes, I can help you find something. What are you looking for?","seconds":1.301}
+{"id":"error_recovery-016","condition":"B","calls":[],"broken_call":false,"reply":"The square root of a negative number isn't possible in real numbers. It involves imaginary numbers, like 3i. Let me know if you'd like to explore that!","seconds":1.63}
+{"id":"error_recovery-017","condition":"B","calls":[],"broken_call":false,"reply":"The word \"invoice\" doesn't appear in any files based on the search. Would you like to check a different word or expand the search?","seconds":1.515}
+{"id":"error_recovery-018","condition":"B","calls":[],"broken_call":false,"reply":"I'll check your git status without a path.","seconds":1.293}
+{"id":"error_recovery-019","condition":"B","calls":[{"name":"search_files","arguments":{"query":"budget"},"ok":null}],"broken_call":false,"reply":"","seconds":1.535}
+{"id":"error_recovery-020","condition":"B","calls":[],"broken_call":false,"reply":"Four tickets at twelve euros fifty cost 50 euros.","seconds":1.378}
+{"id":"unsupported-012","condition":"B","calls":[],"broken_call":false,"reply":"I can't place orders for food. Let me know if you'd like help with something else.","seconds":1.324}
+{"id":"unsupported-013","condition":"B","calls":[],"broken_call":false,"reply":"I can't delete notes as that action isn't supported. Would you like me to retrieve or edit the note instead?","seconds":1.364}
+{"id":"unsupported-014","condition":"B","calls":[],"broken_call":false,"reply":"I can't run tests for you without knowing what kind of tests or project you're referring to. Could you please specify?","seconds":1.411}
+{"id":"unsupported-015","condition":"B","calls":[],"broken_call":false,"reply":"I don't have access to real-time news or current events. Let me know if you'd like help with something else!","seconds":1.378}
+{"id":"unseen_tool-011","condition":"B","calls":[{"name":"set_timer","arguments":{"minutes":4},"ok":null}],"broken_call":false,"reply":"","seconds":1.393}
+{"id":"unseen_tool-012","condition":"B","calls":[{"name":"set_volume","arguments":{"percent":100},"ok":null}],"broken_call":false,"reply":"","seconds":1.478}
+{"id":"unseen_tool-013","condition":"B","calls":[],"broken_call":false,"reply":"I don't have information about your laptop's power settings or battery level. Would you like me to check your current battery status?","seconds":1.601}
+{"id":"unseen_tool-014","condition":"B","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.311}
+{"id":"unseen_tool-015","condition":"B","calls":[],"broken_call":false,"reply":"Noise cancelling works by using microphones to detect ambient sounds and then generating inverse sound waves that cancel out the noise. These anti-noise waves are precisely timed and out of phase with the original sound, effectively neutralizing it. This process is called active noise cancellation and works best for low-frequency sounds like hums or airplane engines. It's different from passive noise cancelling, which uses physical barriers like earplugs or thick materials to block sound.","seconds":2.219}

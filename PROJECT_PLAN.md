@@ -32,7 +32,7 @@ Effort assumes part-time work and is a rough estimate.
 | 5 | Speech and LLM benchmarks | done |
 | 6 | First five tools | done |
 | 7 | Dataset pipeline | done |
-| 8 | Baseline evaluation | 1 week |
+| 8 | Baseline evaluation | done, MLflow logging moved to Phase 9 |
 | 9 | QLoRA fine-tuning | 1-2 weeks |
 | 10 | Fine-tuned evaluation | 4-5 days |
 | 11 | Advanced agent and MCP | 1.5 weeks |
