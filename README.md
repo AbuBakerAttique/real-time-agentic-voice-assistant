@@ -223,3 +223,5 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 ## Privacy
 
 All speech processing and inference are designed to run locally. The network is needed only to install dependencies and download models.
+
+_Last reviewed: 2026-12-18._
