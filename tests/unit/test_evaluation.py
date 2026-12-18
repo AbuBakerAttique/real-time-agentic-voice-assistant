@@ -6,7 +6,7 @@ import pytest
 from ml.data.synthetic import generate
 from ml.evaluation.environment import make_registry
 from ml.evaluation.prompt_versions import VERSIONS
-from ml.evaluation.run import convert, next_step, whole_turn
+from ml.evaluation.run import convert, next_step, whole_turn, write_info
 from ml.evaluation.scoring import Call, Prediction, score, what_it_did
 from ml.evaluation.stats import confidence_interval, mcnemar
 from ml.evaluation.test_set import UNSEEN_TOOLS, Example, load
@@ -213,3 +213,12 @@ def test_statistics():
     only_first, only_second, p = mcnemar([False] * 10, [True] * 10)
     assert (only_first, only_second) == (0, 10)
     assert p == pytest.approx(2 / 1024)
+
+
+def test_answers_of_two_trained_models_are_never_mixed(tmp_path):
+    path = tmp_path / "info.json"
+    write_info(path, {"model": "m", "adapter": {"sha256": "1"}}, ["C"])
+    write_info(path, {"model": "m", "adapter": {"sha256": "1"}}, ["E"])
+    assert set(json.loads(path.read_text())["commits"]) == {"C", "E"}
+    with pytest.raises(SystemExit, match="another adapter"):
+        write_info(path, {"model": "m", "adapter": {"sha256": "2"}}, ["E"])

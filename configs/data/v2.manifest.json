@@ -1,0 +1,149 @@
+{
+  "public": {
+    "toolace": {
+      "usable": 1721,
+      "rejected": {
+        "question is not like speech": 5043,
+        "too many or too long tools": 1419,
+        "no tool call": 926,
+        "too many calls": 532,
+        "no tools in the prompt": 528,
+        "a number the user did not say": 416,
+        "not plain English text": 359,
+        "broken row": 220,
+        "unknown argument type": 68,
+        "unreadable call": 35,
+        "mentions a held-out tool": 33
+      }
+    },
+    "when2call": {
+      "usable": 2902,
+      "rejected": {
+        "unknown argument type": 8346,
+        "question is not like speech": 2324,
+        "too many or too long tools": 1343,
+        "not plain English text": 45,
+        "mentions a held-out tool": 30,
+        "reply is not fit for speech": 9,
+        "neither a question nor a refusal": 1
+      }
+    }
+  },
+  "leaks_removed": {
+    "ours: same sentence": 1,
+    "ours: too similar": 76
+  },
+  "recipe": {
+    "test_sets": [
+      "test",
+      "test2"
+    ],
+    "name": "v2",
+    "seed": 7,
+    "ask_back": true,
+    "public": {
+      "toolace": {
+        "tool_call": 260
+      },
+      "when2call": {
+        "clarify": 90,
+        "unsupported": 60
+      }
+    },
+    "rejected_in_review": [
+      "when2call-04013",
+      "toolace-01865",
+      "toolace-00132",
+      "toolace-01605"
+    ],
+    "valid_share": 0.1,
+    "smoke": 50,
+    "max_similarity_to_test": 0.88,
+    "max_similarity_public": 0.9,
+    "max_tokens": 2048
+  },
+  "test_sets": {
+    "test": "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a",
+    "test2": "497b36504967bd72f82bb35b1d5f86b55b84cca22a1528ba455831f6ab083647"
+  },
+  "files": {
+    "train": {
+      "examples": 1227,
+      "sha256": "cb72435e1a416868d25aecc93542feb52bd696e1199a3b8ae3f5435bb865fc8e"
+    },
+    "valid": {
+      "examples": 146,
+      "sha256": "4b9513ea771974c403bf34c2ef740bc877a53c5a1c373e8108ecc70531df0417"
+    },
+    "smoke": {
+      "examples": 50,
+      "sha256": "55065afd2abd449c431c4304cb1af3f9c22478f85cf957dd3ca6d4aa21effa60"
+    }
+  },
+  "categories": {
+    "train": {
+      "ours/answer": 67,
+      "ours/ask_back": 144,
+      "ours/ask_then_do": 33,
+      "ours/calculate": 81,
+      "ours/clarify": 19,
+      "ours/complete": 59,
+      "ours/dialogue": 108,
+      "ours/error": 62,
+      "ours/git": 18,
+      "ours/noisy": 60,
+      "ours/note": 61,
+      "ours/remark": 23,
+      "ours/search": 66,
+      "ours/time": 34,
+      "ours/unsupported": 27,
+      "toolace/tool_call": 231,
+      "when2call/clarify": 80,
+      "when2call/unsupported": 54
+    },
+    "valid": {
+      "ours/answer": 7,
+      "ours/ask_back": 16,
+      "ours/ask_then_do": 4,
+      "ours/calculate": 12,
+      "ours/clarify": 2,
+      "ours/complete": 5,
+      "ours/dialogue": 12,
+      "ours/error": 7,
+      "ours/git": 9,
+      "ours/noisy": 13,
+      "ours/note": 4,
+      "ours/remark": 3,
+      "ours/search": 4,
+      "ours/time": 4,
+      "ours/unsupported": 3,
+      "toolace/tool_call": 26,
+      "when2call/clarify": 9,
+      "when2call/unsupported": 6
+    },
+    "smoke": {
+      "ours/answer": 2,
+      "ours/ask_back": 3,
+      "ours/ask_then_do": 2,
+      "ours/calculate": 7,
+      "ours/complete": 1,
+      "ours/dialogue": 7,
+      "ours/error": 1,
+      "ours/noisy": 3,
+      "ours/note": 2,
+      "ours/remark": 1,
+      "ours/search": 4,
+      "ours/time": 3,
+      "ours/unsupported": 1,
+      "toolace/tool_call": 6,
+      "when2call/clarify": 4,
+      "when2call/unsupported": 3
+    }
+  },
+  "tokens": {
+    "median": 758,
+    "p95": 867,
+    "max": 998,
+    "removed_as_too_long": 0
+  }
+}

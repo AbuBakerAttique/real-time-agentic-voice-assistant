@@ -2,8 +2,9 @@
 
     uv run python -m ml.evaluation.test_set           # check the file and print a summary
     uv run python -m ml.evaluation.test_set --show    # print every example for review
+    uv run python -m ml.evaluation.test_set --set test2 --new
 
-The set is frozen: its fingerprint is in `FROZEN`, and a test fails if the content changes.
+Both sets are frozen: their fingerprints are in `SETS`, and a test fails if the content changes.
 
 An example is the conversation so far plus what a correct next step looks like. Expected arguments
 are rules, not one exact text: "12*7" and "7 * 12" are both right.
@@ -17,7 +18,7 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -31,10 +32,13 @@ from voiceagent.tools.registry import Status
 
 EVAL_SETS = PROJECT_ROOT / "eval_sets"
 TEST_SET = EVAL_SETS / "tool_use.jsonl"
+SECOND_SET = EVAL_SETS / "tool_use_2.jsonl"
 UNSEEN_TOOLS = EVAL_SETS / "unseen_tools.json"
 # Set on 2026-12-17, before any training data was made. A change needs a new version of the set, and
 # every model has to be measured again on it.
 FROZEN = "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a"
+# Set on 2026-12-19, before the training data v2 was made.
+FROZEN_2 = "497b36504967bd72f82bb35b1d5f86b55b84cca22a1528ba455831f6ab083647"
 # Sentences we have already tried on the model. They must not be used again.
 USED = [
     PROJECT_ROOT / "benchmarks" / name
@@ -72,6 +76,30 @@ TARGET = {
     Category.ERROR: 20,
     Category.UNSUPPORTED: 15,
     Category.UNSEEN: 15,
+}
+# The second set was written after the results of the first trained model were known, and before the
+# data for the next one was made. It has more examples where something is missing.
+TARGET_2 = {
+    Category.SINGLE: 35,
+    Category.NO_TOOL: 20,
+    Category.MULTI_TURN: 22,
+    Category.NOISY: 13,
+    Category.CLARIFY: 40,
+    Category.ERROR: 10,
+    Category.UNSUPPORTED: 10,
+    Category.UNSEEN: 10,
+}
+
+
+class FrozenSet(NamedTuple):
+    path: Path
+    fingerprint: str
+    target: dict[Category, int]
+
+
+SETS = {
+    "test": FrozenSet(TEST_SET, FROZEN, TARGET),
+    "test2": FrozenSet(SECOND_SET, FROZEN_2, TARGET_2),
 }
 
 
@@ -163,6 +191,12 @@ def _same_result(expression: str, expected: str) -> bool:
 def load(path: Path = TEST_SET) -> list[Example]:
     lines = path.read_text(encoding="utf-8").splitlines()
     return [Example.model_validate_json(line) for line in lines if line.strip()]
+
+
+def load_frozen(name: str) -> list[Example]:
+    if fingerprint(SETS[name].path) != SETS[name].fingerprint:
+        raise SystemExit(f"The set {name} has changed since it was frozen.")
+    return load(SETS[name].path)
 
 
 def fingerprint(test_set: Path = TEST_SET, unseen_tools: Path = UNSEEN_TOOLS) -> str:
@@ -292,19 +326,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--show", action="store_true", help="print every example")
     parser.add_argument("--new", action="store_true", help="print the ones not yet reviewed")
+    parser.add_argument("--set", choices=list(SETS), default="test")
     args = parser.parse_args()
-    examples = load()
+    path, frozen, target_numbers = SETS[args.set]
+    examples = load(path)
     for example in examples:
         if args.show or (args.new and not example.reviewed):
             show(example)
     counts = Counter(example.category for example in examples)
     print(f"\n{'category':<18} have  target")
-    for category, target in TARGET.items():
+    for category, target in target_numbers.items():
         print(f"{category:<18} {counts[category]:>4}  {target:>6}")
-    print(f"{'total':<18} {len(examples):>4}  {sum(TARGET.values()):>6}")
+    print(f"{'total':<18} {len(examples):>4}  {sum(target_numbers.values()):>6}")
     print(f"{'reviewed':<18} {sum(example.reviewed for example in examples):>4}")
-    print(f"{'fingerprint':<18} {fingerprint()[:12]}")
-    if fingerprint() != FROZEN:
+    print(f"{'fingerprint':<18} {fingerprint(path)[:12]}")
+    if fingerprint(path) != frozen:
         raise SystemExit("\nThe test set has changed since it was frozen.")
     if found := problems(examples):
         raise SystemExit("\n" + "\n".join(found))

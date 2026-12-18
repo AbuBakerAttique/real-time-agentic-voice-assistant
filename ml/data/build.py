@@ -2,6 +2,7 @@
 
 uv run python -m ml.data.build              # build data/processed/v1
 uv run python -m ml.data.build --check      # build and compare with the recorded hashes
+uv run python -m ml.data.build --recipe v2  # the same for another recipe in configs/data
 uv run python -m ml.data.build --sample 100 # print random training examples for review
 """
 
@@ -12,22 +13,24 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from ml.data import public, synthetic
+from ml.data import ask_back, public, synthetic
 from ml.data.example import PROMPTS, TrainExample, problems
 from ml.data.similarity import closest, embed, without_repeats
-from ml.evaluation.test_set import FROZEN, fingerprint, load, normalise, used_sentences
+from ml.evaluation.test_set import SETS, load_frozen, normalise, used_sentences
 from voiceagent.core.settings import PROJECT_ROOT, Settings
 from voiceagent.llm.chat_template import use_project_template
 
-RECIPE = PROJECT_ROOT / "configs/data/v1.json"
-MANIFEST = PROJECT_ROOT / "configs/data/v1.manifest.json"
+RECIPES = PROJECT_ROOT / "configs/data"
 RAW = PROJECT_ROOT / "data/raw"
 PROCESSED = PROJECT_ROOT / "data/processed"
 
 
-def no_leaks(examples: list[TrainExample], limit: float) -> tuple[list[TrainExample], Counter]:
-    """Remove every example with a sentence that is equal or too similar to one in the test set."""
-    test = sorted({m["content"] for e in load() for m in e.messages if m["role"] == "user"})
+def no_leaks(
+    examples: list[TrainExample], limit: float, sets: list[str]
+) -> tuple[list[TrainExample], Counter]:
+    """Remove every example with a sentence that is equal or too similar to one in a test set."""
+    rows = [example for name in sets for example in load_frozen(name)]
+    test = sorted({m["content"] for e in rows for m in e.messages if m["role"] == "user"})
     known = {normalise(text) for text in test} | used_sentences()
     texts = sorted({text for example in examples for text in example.user_texts})
     scores, _ = closest(texts, test)
@@ -57,7 +60,9 @@ def choose_public(recipe: dict, report: dict) -> list[TrainExample]:
                 embed([example.user_texts[0] for example in pool]),
                 recipe["max_similarity_public"],
             )
-            pool, dropped = no_leaks([pool[i] for i in keep], recipe["max_similarity_to_test"])
+            pool, dropped = no_leaks(
+                [pool[i] for i in keep], recipe["max_similarity_to_test"], recipe["test_sets"]
+            )
             report["leaks_removed"].update(dropped)
             # Examples that a person found to be wrong or unsuitable while reading a sample.
             rejected = recipe["rejected_in_review"]
@@ -121,13 +126,14 @@ def write(path: Path, examples: list[TrainExample]) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def build() -> dict:
-    if fingerprint() != FROZEN:
-        raise SystemExit("The test set has changed since it was frozen.")
-    recipe = json.loads(RECIPE.read_text())
+def build(name: str = "v1") -> dict:
+    recipe = {"test_sets": ["test"]} | json.loads((RECIPES / f"{name}.json").read_text())
     report: dict = {"public": {}, "leaks_removed": Counter()}
 
-    ours, dropped = no_leaks(synthetic.generate(recipe["seed"]), recipe["max_similarity_to_test"])
+    ours = synthetic.generate(recipe["seed"])
+    if recipe.get("ask_back"):
+        ours += synthetic.generate(recipe["seed"], plan=ask_back.PLAN)
+    ours, dropped = no_leaks(ours, recipe["max_similarity_to_test"], recipe["test_sets"])
     report["leaks_removed"].update(dropped)
     examples = ours + choose_public(recipe, report)
 
@@ -152,7 +158,7 @@ def build() -> dict:
     lengths.sort()
     report |= {
         "recipe": recipe,
-        "test_set": FROZEN,
+        "test_sets": {name: SETS[name].fingerprint for name in recipe["test_sets"]},
         "files": {
             name: {"examples": len(part), "sha256": write(folder / f"{name}.jsonl", part)}
             for name, part in files.items()
@@ -172,8 +178,8 @@ def build() -> dict:
     return report
 
 
-def show(number: int, seed: int) -> None:
-    path = PROCESSED / "v1" / "train.jsonl"
+def show(name: str, number: int, seed: int) -> None:
+    path = PROCESSED / name / "train.jsonl"
     rows = [TrainExample.model_validate_json(line) for line in path.read_text().splitlines()]
     for count, example in enumerate(random.Random(seed).sample(rows, number), start=1):
         print(f"\n[{count}] {example.id}  ({example.category})")
@@ -191,18 +197,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="compare with the recorded hashes")
     parser.add_argument("--sample", type=int, metavar="N", help="print N random examples")
+    parser.add_argument("--recipe", default="v1", help="a file in configs/data")
     args = parser.parse_args()
     if args.sample:
-        show(args.sample, seed=100)
+        show(args.recipe, args.sample, seed=100)
         return
-    report = build()
+    report = build(args.recipe)
+    manifest = RECIPES / f"{args.recipe}.manifest.json"
     print(json.dumps({key: report[key] for key in report if key != "recipe"}, indent=2))
     if args.check:
-        if json.loads(MANIFEST.read_text())["files"] != report["files"]:
+        if json.loads(manifest.read_text())["files"] != report["files"]:
             raise SystemExit("The files differ from the recorded ones.")
         print("The files are identical to the recorded ones.")
     else:
-        MANIFEST.write_text(json.dumps(report, indent=2) + "\n")
+        manifest.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

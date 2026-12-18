@@ -1,17 +1,19 @@
 """The checks of the evaluation test set must themselves be right."""
 
 import json
+from collections import Counter
 
 import pytest
 from ml.evaluation.test_set import (
     FROZEN,
-    TARGET,
+    SETS,
     TEST_SET,
     ArgumentRule,
     Example,
     contains_any,
     fingerprint,
     load,
+    normalise,
     problems,
 )
 
@@ -40,13 +42,23 @@ def expecting(**call):
     return {"intent": "tool", "calls": [call]}
 
 
-def test_the_real_set_has_no_problems():
-    assert problems(load()) == []
+@pytest.mark.parametrize("name", list(SETS))
+def test_the_real_sets_have_no_problems(name):
+    assert problems(load(SETS[name].path)) == []
 
 
-def test_the_real_set_is_complete_and_frozen():
-    assert len(load()) == sum(TARGET.values())
-    assert fingerprint() == FROZEN, "the frozen test set was changed"
+@pytest.mark.parametrize("name", list(SETS))
+def test_the_real_sets_are_complete_and_frozen(name):
+    path, frozen, target = SETS[name]
+    assert Counter(example.category for example in load(path)) == target
+    assert fingerprint(path) == frozen, "the frozen test set was changed"
+
+
+def test_the_sets_share_no_question():
+    first, second = (
+        {normalise(example.last_user_text) for example in load(part.path)} for part in SETS.values()
+    )
+    assert not first & second
 
 
 def test_fingerprint_ignores_reviews_but_not_content(tmp_path):

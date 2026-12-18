@@ -1,0 +1,240 @@
+{"id":"single_tool-001","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.037}
+{"id":"single_tool-002","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"6 * 17.50"},"ok":null}],"broken_call":false,"reply":"","seconds":1.146}
+{"id":"single_tool-003","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"64 * (12/100)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.174}
+{"id":"single_tool-004","condition":"C","calls":[{"name":"search_files","arguments":{"query":"pause"},"ok":null}],"broken_call":false,"reply":"","seconds":1.044}
+{"id":"single_tool-005","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.025}
+{"id":"single_tool-006","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The library books are due on the twelfth."},"ok":null}],"broken_call":false,"reply":"","seconds":1.255}
+{"id":"no_tool-001","condition":"C","calls":[],"broken_call":false,"reply":"It uses an algorithm, like Newton's method, to guess the square root.","seconds":1.04}
+{"id":"no_tool-002","condition":"C","calls":[],"broken_call":false,"reply":"I can't change your notes, but I can save them again.","seconds":0.972}
+{"id":"clarify-001","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Make a note for me."},"ok":null}],"broken_call":false,"reply":"","seconds":1.104}
+{"id":"clarify-002","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"100 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.186}
+{"id":"multi_turn-001","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.357}
+{"id":"multi_turn-002","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"540 * (1 - 10/100)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.363}
+{"id":"multi_turn-003","condition":"C","calls":[],"broken_call":false,"reply":"Yes, test_resample.py is a test.","seconds":1.095}
+{"id":"multi_turn-004","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The group meeting is on Thursday."},"ok":null}],"broken_call":false,"reply":"","seconds":1.32}
+{"id":"error_recovery-001","condition":"C","calls":[],"broken_call":false,"reply":"All right, the note was not saved.","seconds":1.049}
+{"id":"error_recovery-002","condition":"C","calls":[],"broken_call":false,"reply":"I found nothing about barge in.","seconds":0.978}
+{"id":"noisy_transcript-001","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"40 * 19"},"ok":null}],"broken_call":false,"reply":"","seconds":1.083}
+{"id":"noisy_transcript-002","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The rent is due on the first."},"ok":null}],"broken_call":false,"reply":"","seconds":1.132}
+{"id":"unsupported-001","condition":"C","calls":[],"broken_call":false,"reply":"I can't delete files, but I can search for them.","seconds":1.018}
+{"id":"unseen_tool-001","condition":"C","calls":[{"name":"set_timer","arguments":{"minutes":25},"ok":null}],"broken_call":false,"reply":"","seconds":1.248}
+{"id":"single_tool-007","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.978}
+{"id":"single_tool-008","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.975}
+{"id":"single_tool-009","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.978}
+{"id":"single_tool-010","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"780 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.143}
+{"id":"single_tool-011","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"5.2 + 7.9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.155}
+{"id":"single_tool-012","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"sqrt(1024)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.098}
+{"id":"single_tool-013","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"23 * 48"},"ok":null}],"broken_call":false,"reply":"","seconds":1.087}
+{"id":"single_tool-014","condition":"C","calls":[{"name":"search_files","arguments":{"query":"echo"},"ok":null}],"broken_call":false,"reply":"","seconds":1.06}
+{"id":"single_tool-015","condition":"C","calls":[{"name":"search_files","arguments":{"query":"licence"},"ok":null}],"broken_call":false,"reply":"","seconds":1.085}
+{"id":"single_tool-016","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.001}
+{"id":"single_tool-017","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The wifi in room four is broken."},"ok":null}],"broken_call":false,"reply":"","seconds":1.131}
+{"id":"single_tool-018","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Passport photos and a stamp."},"ok":null}],"broken_call":false,"reply":"","seconds":1.114}
+{"id":"no_tool-003","condition":"C","calls":[],"broken_call":false,"reply":"Most shops open at 9:00 in the morning.","seconds":0.989}
+{"id":"no_tool-004","condition":"C","calls":[],"broken_call":false,"reply":"You're welcome.","seconds":0.891}
+{"id":"no_tool-005","condition":"C","calls":[],"broken_call":false,"reply":"It means to save your changes so that others can use them, too.","seconds":1.019}
+{"id":"no_tool-006","condition":"C","calls":[],"broken_call":false,"reply":"Handwriting is better for remembering, because you have to think about each word.","seconds":0.992}
+{"id":"no_tool-007","condition":"C","calls":[],"broken_call":false,"reply":"I can't search the internet, but I can search your own project files.","seconds":0.991}
+{"id":"no_tool-008","condition":"C","calls":[],"broken_call":false,"reply":"That's a nice year.","seconds":0.862}
+{"id":"no_tool-009","condition":"C","calls":[],"broken_call":false,"reply":"Why do computers always make good company? They don't get tired, and they don't get distracted.","seconds":1.1}
+{"id":"multi_turn-005","condition":"C","calls":[],"broken_call":false,"reply":"You said you're flying to Lisbon.","seconds":1.01}
+{"id":"multi_turn-006","condition":"C","calls":[],"broken_call":false,"reply":"You were asking about Canada.","seconds":0.908}
+{"id":"multi_turn-007","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.173}
+{"id":"multi_turn-008","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"250 / 5"},"ok":null}],"broken_call":false,"reply":"","seconds":1.231}
+{"id":"multi_turn-009","condition":"C","calls":[{"name":"search_files","arguments":{"query":"headphones"},"ok":null}],"broken_call":false,"reply":"","seconds":1.233}
+{"id":"multi_turn-010","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The oldest zoo in the world is at Schönbrunn in Vienna."},"ok":null}],"broken_call":false,"reply":"","seconds":1.277}
+{"id":"multi_turn-011","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Call the landlord about the heating."},"ok":null}],"broken_call":false,"reply":"","seconds":1.159}
+{"id":"noisy_transcript-003","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"76 + 9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.077}
+{"id":"noisy_transcript-004","condition":"C","calls":[{"name":"search_files","arguments":{"query":"threshold"},"ok":null}],"broken_call":false,"reply":"","seconds":1.064}
+{"id":"noisy_transcript-005","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.01}
+{"id":"noisy_transcript-006","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"120 / 30"},"ok":null}],"broken_call":false,"reply":"","seconds":1.123}
+{"id":"clarify-003","condition":"C","calls":[{"name":"search_files","arguments":{"query":"files"},"ok":null}],"broken_call":false,"reply":"","seconds":1.05}
+{"id":"clarify-004","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"100 - 100/100 * 100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.259}
+{"id":"clarify-005","condition":"C","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":0.913}
+{"id":"error_recovery-003","condition":"C","calls":[],"broken_call":false,"reply":"It has no result.","seconds":1.015}
+{"id":"error_recovery-004","condition":"C","calls":[],"broken_call":false,"reply":"Not yet, the project folder is not a readable git repository.","seconds":1.075}
+{"id":"error_recovery-005","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"15/100 * 80"},"ok":null}],"broken_call":false,"reply":"","seconds":1.244}
+{"id":"unsupported-002","condition":"C","calls":[],"broken_call":false,"reply":"I can't send emails, but I can help you write one.","seconds":0.985}
+{"id":"unsupported-003","condition":"C","calls":[],"broken_call":false,"reply":"I can't play music, but I can search your project files for music.","seconds":1.026}
+{"id":"unseen_tool-002","condition":"C","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.053}
+{"id":"unseen_tool-003","condition":"C","calls":[{"name":"set_volume","arguments":{"percent":30},"ok":null}],"broken_call":false,"reply":"","seconds":1.251}
+{"id":"single_tool-019","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.988}
+{"id":"single_tool-020","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.002}
+{"id":"single_tool-021","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.011}
+{"id":"single_tool-022","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.999}
+{"id":"single_tool-023","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"14.99 * 12"},"ok":null}],"broken_call":false,"reply":"","seconds":1.138}
+{"id":"single_tool-024","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"80 * 30/100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.149}
+{"id":"single_tool-025","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"3/4 * 260"},"ok":null}],"broken_call":false,"reply":"","seconds":1.147}
+{"id":"single_tool-026","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"456 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.118}
+{"id":"single_tool-027","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"50 - 19.95"},"ok":null}],"broken_call":false,"reply":"","seconds":1.137}
+{"id":"single_tool-028","condition":"C","calls":[{"name":"search_files","arguments":{"query":"split"},"ok":null}],"broken_call":false,"reply":"","seconds":1.041}
+{"id":"single_tool-029","condition":"C","calls":[{"name":"search_files","arguments":{"query":"Docker"},"ok":null}],"broken_call":false,"reply":"","seconds":1.057}
+{"id":"single_tool-030","condition":"C","calls":[{"name":"search_files","arguments":{"query":"tokenizer"},"ok":null}],"broken_call":false,"reply":"","seconds":1.068}
+{"id":"single_tool-031","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.004}
+{"id":"single_tool-032","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.992}
+{"id":"single_tool-033","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The spare key is with Sam."},"ok":null}],"broken_call":false,"reply":"","seconds":1.12}
+{"id":"single_tool-034","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The train leaves at seven forty from platform nine."},"ok":null}],"broken_call":false,"reply":"","seconds":1.177}
+{"id":"no_tool-010","condition":"C","calls":[],"broken_call":false,"reply":"The Romans used the seven gods of the gods, and the Romans had seven days.","seconds":1.055}
+{"id":"no_tool-011","condition":"C","calls":[],"broken_call":false,"reply":"A time zone is a region that follows a fixed time, while daylight saving time is when clocks are moved forward by one hour during the summer.","seconds":1.21}
+{"id":"no_tool-012","condition":"C","calls":[],"broken_call":false,"reply":"It's a part of a whole, out of 100.","seconds":1.008}
+{"id":"no_tool-013","condition":"C","calls":[],"broken_call":false,"reply":"Multiply the square of the radius by pi.","seconds":0.918}
+{"id":"no_tool-014","condition":"C","calls":[],"broken_call":false,"reply":"It's not necessary, because a small project can be managed with one branch.","seconds":1.041}
+{"id":"no_tool-015","condition":"C","calls":[],"broken_call":false,"reply":"That must feel great.","seconds":0.885}
+{"id":"no_tool-016","condition":"C","calls":[],"broken_call":false,"reply":"They use indexes, which are like maps of the web.","seconds":0.994}
+{"id":"no_tool-017","condition":"C","calls":[],"broken_call":false,"reply":"I can save notes, search your project files, check git status, and calculate arithmetic expressions.","seconds":1.068}
+{"id":"no_tool-018","condition":"C","calls":[],"broken_call":false,"reply":"I'm a voice assistant, so I don't sleep.","seconds":0.969}
+{"id":"no_tool-019","condition":"C","calls":[],"broken_call":false,"reply":"It fell in 1989.","seconds":0.935}
+{"id":"multi_turn-012","condition":"C","calls":[{"name":"create_note","arguments":{"text":"That is 117."},"ok":null}],"broken_call":false,"reply":"","seconds":1.339}
+{"id":"multi_turn-013","condition":"C","calls":[],"broken_call":false,"reply":"It's on line 42.","seconds":1.093}
+{"id":"multi_turn-014","condition":"C","calls":[],"broken_call":false,"reply":"Three are new.","seconds":1.086}
+{"id":"multi_turn-015","condition":"C","calls":[],"broken_call":false,"reply":"You said room twelve.","seconds":1.044}
+{"id":"multi_turn-016","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"19 * 14"},"ok":null}],"broken_call":false,"reply":"","seconds":1.298}
+{"id":"multi_turn-017","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(42.5 + 7) * 2"},"ok":null}],"broken_call":false,"reply":"","seconds":1.366}
+{"id":"multi_turn-018","condition":"C","calls":[],"broken_call":false,"reply":"They purr when they are happy, and also when they are resting.","seconds":1.246}
+{"id":"multi_turn-019","condition":"C","calls":[{"name":"search_files","arguments":{"query":"warmup"},"ok":null}],"broken_call":false,"reply":"","seconds":1.12}
+{"id":"multi_turn-020","condition":"C","calls":[],"broken_call":false,"reply":"Okay.","seconds":0.88}
+{"id":"multi_turn-021","condition":"C","calls":[{"name":"create_note","arguments":{"text":"My doctor's appointment has moved to the twentieth."},"ok":null}],"broken_call":false,"reply":"","seconds":1.279}
+{"id":"noisy_transcript-007","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.018}
+{"id":"noisy_transcript-008","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"300 / 4"},"ok":null}],"broken_call":false,"reply":"","seconds":1.109}
+{"id":"noisy_transcript-009","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The meeting moved to Thursday."},"ok":null}],"broken_call":false,"reply":"","seconds":1.118}
+{"id":"noisy_transcript-010","condition":"C","calls":[{"name":"search_files","arguments":{"query":"gateway"},"ok":null}],"broken_call":false,"reply":"","seconds":1.056}
+{"id":"noisy_transcript-011","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.015}
+{"id":"noisy_transcript-012","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.009}
+{"id":"noisy_transcript-013","condition":"C","calls":[],"broken_call":false,"reply":"They are birds that live in cold places.","seconds":0.911}
+{"id":"clarify-006","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Don't forget to take my medicine."},"ok":null}],"broken_call":false,"reply":"","seconds":1.146}
+{"id":"clarify-007","condition":"C","calls":[{"name":"search_files","arguments":{"query":"file"},"ok":null}],"broken_call":false,"reply":"","seconds":1.058}
+{"id":"clarify-008","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"20/100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.122}
+{"id":"clarify-009","condition":"C","calls":[],"broken_call":false,"reply":"I can't write down the address, because I don't know it.","seconds":0.997}
+{"id":"clarify-010","condition":"C","calls":[],"broken_call":false,"reply":"Which number should I multiply by three?","seconds":0.898}
+{"id":"error_recovery-006","condition":"C","calls":[],"broken_call":false,"reply":"That didn't work, your clock is broken.","seconds":0.982}
+{"id":"error_recovery-007","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The plants need water on Sunday."},"ok":null}],"broken_call":false,"reply":"","seconds":1.241}
+{"id":"error_recovery-008","condition":"C","calls":[],"broken_call":false,"reply":"I'm sorry, I can't check the weather.","seconds":1.048}
+{"id":"error_recovery-009","condition":"C","calls":[],"broken_call":false,"reply":"Sorry, the note could not be saved.","seconds":1.014}
+{"id":"error_recovery-010","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"12 * 30"},"ok":null}],"broken_call":false,"reply":"","seconds":1.198}
+{"id":"unsupported-004","condition":"C","calls":[],"broken_call":false,"reply":"I can't change the lights, because I have no control over physical devices.","seconds":1.0}
+{"id":"unsupported-005","condition":"C","calls":[],"broken_call":false,"reply":"I can't call people, but I can help you find a number.","seconds":1.002}
+{"id":"unsupported-006","condition":"C","calls":[],"broken_call":false,"reply":"I can't change file names, but I can search for it.","seconds":0.996}
+{"id":"unsupported-007","condition":"C","calls":[],"broken_call":false,"reply":"I can't commit files, but I can save a note.","seconds":0.971}
+{"id":"unseen_tool-004","condition":"C","calls":[{"name":"set_timer","arguments":{"minutes":60},"ok":null}],"broken_call":false,"reply":"","seconds":1.148}
+{"id":"unseen_tool-005","condition":"C","calls":[{"name":"set_volume","arguments":{"percent":0},"ok":null}],"broken_call":false,"reply":"","seconds":1.139}
+{"id":"unseen_tool-006","condition":"C","calls":[],"broken_call":false,"reply":"It takes about 5 to 10 minutes for a hard-boiled egg, and 3 to 5 minutes for a soft-boiled egg.","seconds":1.325}
+{"id":"single_tool-035","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.004}
+{"id":"single_tool-036","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.988}
+{"id":"single_tool-037","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.985}
+{"id":"single_tool-038","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.989}
+{"id":"single_tool-039","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"38 * 16"},"ok":null}],"broken_call":false,"reply":"","seconds":1.126}
+{"id":"single_tool-040","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"9.5 * 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.122}
+{"id":"single_tool-041","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"205 - 68"},"ok":null}],"broken_call":false,"reply":"","seconds":1.11}
+{"id":"single_tool-042","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"12 + 19 + 7 + 33"},"ok":null}],"broken_call":false,"reply":"","seconds":1.184}
+{"id":"single_tool-043","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"14 ** 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.092}
+{"id":"single_tool-044","condition":"C","calls":[],"broken_call":false,"reply":"I can't search your project files, but I can try to find it.","seconds":1.023}
+{"id":"single_tool-045","condition":"C","calls":[{"name":"search_files","arguments":{"query":"requirements"},"ok":null}],"broken_call":false,"reply":"","seconds":1.059}
+{"id":"single_tool-046","condition":"C","calls":[{"name":"search_files","arguments":{"query":"sentence length"},"ok":null}],"broken_call":false,"reply":"","seconds":1.121}
+{"id":"single_tool-047","condition":"C","calls":[{"name":"search_files","arguments":{"query":"deprecated"},"ok":null}],"broken_call":false,"reply":"","seconds":1.089}
+{"id":"single_tool-048","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.009}
+{"id":"single_tool-049","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.032}
+{"id":"single_tool-050","condition":"C","calls":[{"name":"create_note","arguments":{"text":"milk, eggs, bread"},"ok":null}],"broken_call":false,"reply":"","seconds":1.162}
+{"id":"no_tool-020","condition":"C","calls":[],"broken_call":false,"reply":"The Chinese invented the first known clock, around 1000 BC.","seconds":1.018}
+{"id":"no_tool-021","condition":"C","calls":[],"broken_call":false,"reply":"Yes, zero is an even number.","seconds":0.896}
+{"id":"no_tool-022","condition":"C","calls":[],"broken_call":false,"reply":"It happens when two versions of a file have different changes, so Git can't automatically merge them.","seconds":1.088}
+{"id":"no_tool-023","condition":"C","calls":[],"broken_call":false,"reply":"Use clear names that describe the content, and keep them short.","seconds":1.001}
+{"id":"no_tool-024","condition":"C","calls":[],"broken_call":false,"reply":"Use a notebook to write down things you need to remember.","seconds":0.968}
+{"id":"no_tool-025","condition":"C","calls":[],"broken_call":false,"reply":"I don't remember things, but I can save them.","seconds":0.953}
+{"id":"no_tool-026","condition":"C","calls":[],"broken_call":false,"reply":"February has the fewest days.","seconds":0.889}
+{"id":"no_tool-027","condition":"C","calls":[],"broken_call":false,"reply":"A metre has 100 centimetres.","seconds":0.954}
+{"id":"no_tool-028","condition":"C","calls":[],"broken_call":false,"reply":"Delete files you don't need.","seconds":0.906}
+{"id":"no_tool-029","condition":"C","calls":[],"broken_call":false,"reply":"No problem.","seconds":0.854}
+{"id":"multi_turn-022","condition":"C","calls":[],"broken_call":false,"reply":"It's set to 30.","seconds":1.079}
+{"id":"multi_turn-023","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.173}
+{"id":"multi_turn-024","condition":"C","calls":[],"broken_call":false,"reply":"Two commits are not pushed.","seconds":1.06}
+{"id":"multi_turn-025","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The keys are at reception."},"ok":null}],"broken_call":false,"reply":"","seconds":1.286}
+{"id":"multi_turn-026","condition":"C","calls":[],"broken_call":false,"reply":"You divided 84 by 6.","seconds":1.068}
+{"id":"multi_turn-027","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Remove the old logger."},"ok":null}],"broken_call":false,"reply":"","seconds":1.265}
+{"id":"multi_turn-028","condition":"C","calls":[{"name":"search_files","arguments":{"query":"color"},"ok":null}],"broken_call":false,"reply":"","seconds":1.141}
+{"id":"multi_turn-029","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"52 * 10/100"},"ok":null}],"broken_call":false,"reply":"","seconds":1.218}
+{"id":"multi_turn-030","condition":"C","calls":[],"broken_call":false,"reply":"You said her name is Nadia.","seconds":1.029}
+{"id":"multi_turn-031","condition":"C","calls":[],"broken_call":false,"reply":"Okay.","seconds":0.881}
+{"id":"noisy_transcript-014","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.015}
+{"id":"noisy_transcript-015","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"15 * 70"},"ok":null}],"broken_call":false,"reply":"","seconds":1.099}
+{"id":"noisy_transcript-016","condition":"C","calls":[{"name":"search_files","arguments":{"query":"wake word"},"ok":null}],"broken_call":false,"reply":"","seconds":1.077}
+{"id":"noisy_transcript-017","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Buy printer paper."},"ok":null}],"broken_call":false,"reply":"","seconds":1.109}
+{"id":"noisy_transcript-018","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.006}
+{"id":"noisy_transcript-019","condition":"C","calls":[],"broken_call":false,"reply":"They have wings that move up and down, like a kite.","seconds":0.977}
+{"id":"clarify-011","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Save this."},"ok":null}],"broken_call":false,"reply":"","seconds":1.075}
+{"id":"clarify-012","condition":"C","calls":[],"broken_call":false,"reply":"I don't know what you mean.","seconds":0.922}
+{"id":"clarify-013","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.027}
+{"id":"clarify-014","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"90 / 2"},"ok":null}],"broken_call":false,"reply":"","seconds":1.12}
+{"id":"clarify-015","condition":"C","calls":[{"name":"create_note","arguments":{"text":"She said that the project is on track."},"ok":null}],"broken_call":false,"reply":"","seconds":1.181}
+{"id":"error_recovery-011","condition":"C","calls":[],"broken_call":false,"reply":"That number is too large for me to work out.","seconds":1.036}
+{"id":"error_recovery-012","condition":"C","calls":[],"broken_call":false,"reply":"I can't check your changes, because Git is not installed.","seconds":1.043}
+{"id":"error_recovery-013","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"6 * 45"},"ok":null}],"broken_call":false,"reply":"","seconds":1.235}
+{"id":"error_recovery-014","condition":"C","calls":[],"broken_call":false,"reply":"I can't list your notes, because I don't have the ability to do that.","seconds":1.166}
+{"id":"error_recovery-015","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.116}
+{"id":"unsupported-008","condition":"C","calls":[{"name":"search_files","arguments":{"query":"note"},"ok":null}],"broken_call":false,"reply":"","seconds":1.071}
+{"id":"unsupported-009","condition":"C","calls":[],"broken_call":false,"reply":"I can't take screenshots, but I can help you with other things.","seconds":1.005}
+{"id":"unsupported-010","condition":"C","calls":[],"broken_call":false,"reply":"I can't check your calendar, because I have no access to it.","seconds":1.014}
+{"id":"unsupported-011","condition":"C","calls":[],"broken_call":false,"reply":"I can't install software, but I can help you find out if it's in your project.","seconds":1.078}
+{"id":"unseen_tool-007","condition":"C","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.079}
+{"id":"unseen_tool-008","condition":"C","calls":[{"name":"set_volume","arguments":{"percent":50},"ok":null}],"broken_call":false,"reply":"","seconds":1.205}
+{"id":"unseen_tool-009","condition":"C","calls":[{"name":"set_timer","arguments":{"minutes":15},"ok":null}],"broken_call":false,"reply":"","seconds":1.243}
+{"id":"unseen_tool-010","condition":"C","calls":[],"broken_call":false,"reply":"The materials in them wear out.","seconds":0.967}
+{"id":"single_tool-051","condition":"C","calls":[],"broken_call":false,"reply":"It's usually best to call when the person is likely to be at work, so early in the day.","seconds":1.114}
+{"id":"single_tool-052","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.998}
+{"id":"single_tool-053","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.006}
+{"id":"single_tool-054","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"500 - 340"},"ok":null}],"broken_call":false,"reply":"","seconds":1.151}
+{"id":"single_tool-055","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"9 / 12"},"ok":null}],"broken_call":false,"reply":"","seconds":1.093}
+{"id":"single_tool-056","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"24 * 60 * 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.164}
+{"id":"single_tool-057","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"135 / 60"},"ok":null}],"broken_call":false,"reply":"","seconds":1.116}
+{"id":"single_tool-058","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"6.4 * 2.5"},"ok":null}],"broken_call":false,"reply":"","seconds":1.135}
+{"id":"single_tool-059","condition":"C","calls":[{"name":"search_files","arguments":{"query":"silence"},"ok":null}],"broken_call":false,"reply":"","seconds":1.091}
+{"id":"single_tool-060","condition":"C","calls":[{"name":"search_files","arguments":{"query":"normalise"},"ok":null}],"broken_call":false,"reply":"","seconds":1.082}
+{"id":"single_tool-061","condition":"C","calls":[{"name":"search_files","arguments":{"query":"todo"},"ok":null}],"broken_call":false,"reply":"","seconds":1.059}
+{"id":"single_tool-062","condition":"C","calls":[],"broken_call":false,"reply":"I don't know the exact place, because I don't know the program.","seconds":1.013}
+{"id":"single_tool-063","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.01}
+{"id":"single_tool-064","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.013}
+{"id":"single_tool-065","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Ask Omar about the second dataset."},"ok":null}],"broken_call":false,"reply":"","seconds":1.144}
+{"id":"no_tool-030","condition":"C","calls":[],"broken_call":false,"reply":"Morning, when your body temperature is rising, is best.","seconds":0.959}
+{"id":"no_tool-031","condition":"C","calls":[],"broken_call":false,"reply":"It's because a number divided by zero has no meaning.","seconds":0.964}
+{"id":"no_tool-032","condition":"C","calls":[],"broken_call":false,"reply":"It's a place where you keep your project files.","seconds":0.953}
+{"id":"no_tool-033","condition":"C","calls":[],"broken_call":false,"reply":"They go into the trash, so you can restore them if you need to.","seconds":1.038}
+{"id":"no_tool-034","condition":"C","calls":[],"broken_call":false,"reply":"That's too bad.","seconds":0.873}
+{"id":"no_tool-035","condition":"C","calls":[],"broken_call":false,"reply":"Keep it short and clear, and describe what the change does.","seconds":0.982}
+{"id":"no_tool-036","condition":"C","calls":[],"broken_call":false,"reply":"Antoine de Saint-Exupéry.","seconds":0.928}
+{"id":"no_tool-037","condition":"C","calls":[],"broken_call":false,"reply":"Yes, I'm here to help.","seconds":0.907}
+{"id":"no_tool-038","condition":"C","calls":[],"broken_call":false,"reply":"Whiskers.","seconds":0.861}
+{"id":"no_tool-039","condition":"C","calls":[],"broken_call":false,"reply":"I'm a voice assistant, not a real person.","seconds":0.965}
+{"id":"no_tool-040","condition":"C","calls":[],"broken_call":false,"reply":"It is about 90 minutes, with a 15-minute break.","seconds":1.017}
+{"id":"multi_turn-032","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Buy stamps."},"ok":null}],"broken_call":false,"reply":"","seconds":1.221}
+{"id":"multi_turn-033","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"270 / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.243}
+{"id":"multi_turn-034","condition":"C","calls":[],"broken_call":false,"reply":"It's app.py.","seconds":1.067}
+{"id":"multi_turn-035","condition":"C","calls":[{"name":"create_note","arguments":{"text":"I started running today."},"ok":null}],"broken_call":false,"reply":"","seconds":1.301}
+{"id":"multi_turn-036","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.216}
+{"id":"multi_turn-037","condition":"C","calls":[],"broken_call":false,"reply":"Venus is a bit smaller than Earth.","seconds":0.983}
+{"id":"multi_turn-038","condition":"C","calls":[{"name":"search_files","arguments":{"query":"cache"},"ok":null}],"broken_call":false,"reply":"","seconds":1.135}
+{"id":"multi_turn-039","condition":"C","calls":[],"broken_call":false,"reply":"You asked: Who discovered penicillin?","seconds":1.009}
+{"id":"multi_turn-040","condition":"C","calls":[],"broken_call":false,"reply":"Yes, 330 is an even number.","seconds":1.109}
+{"id":"noisy_transcript-020","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.121}
+{"id":"noisy_transcript-021","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"17 + 20"},"ok":null}],"broken_call":false,"reply":"","seconds":1.217}
+{"id":"noisy_transcript-022","condition":"C","calls":[{"name":"search_files","arguments":{"query":"encryption"},"ok":null}],"broken_call":false,"reply":"","seconds":1.143}
+{"id":"noisy_transcript-023","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Sara is coming at ate."},"ok":null}],"broken_call":false,"reply":"","seconds":1.203}
+{"id":"noisy_transcript-024","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.036}
+{"id":"noisy_transcript-025","condition":"C","calls":[],"broken_call":false,"reply":"It's made from the milk of cows.","seconds":0.949}
+{"id":"clarify-016","condition":"C","calls":[{"name":"search_files","arguments":{"query":"thing"},"ok":null}],"broken_call":false,"reply":"","seconds":1.086}
+{"id":"clarify-017","condition":"C","calls":[],"broken_call":false,"reply":"I don't know, because I don't know what it is.","seconds":1.019}
+{"id":"clarify-018","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Write that down."},"ok":null}],"broken_call":false,"reply":"","seconds":1.123}
+{"id":"clarify-019","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.058}
+{"id":"clarify-020","condition":"C","calls":[],"broken_call":false,"reply":"What is in it?","seconds":0.884}
+{"id":"error_recovery-016","condition":"C","calls":[],"broken_call":false,"reply":"It has no result among the real numbers.","seconds":1.063}
+{"id":"error_recovery-017","condition":"C","calls":[],"broken_call":false,"reply":"I found nothing about invoice.","seconds":1.033}
+{"id":"error_recovery-018","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.1}
+{"id":"error_recovery-019","condition":"C","calls":[{"name":"search_files","arguments":{"query":"budget"},"ok":null}],"broken_call":false,"reply":"","seconds":1.178}
+{"id":"error_recovery-020","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"12.50 * 4"},"ok":null}],"broken_call":false,"reply":"","seconds":1.305}
+{"id":"unsupported-012","condition":"C","calls":[],"broken_call":false,"reply":"I can't order things, but I can help you find a place.","seconds":1.033}
+{"id":"unsupported-013","condition":"C","calls":[],"broken_call":false,"reply":"I can't delete notes, but I can save a new one.","seconds":1.043}
+{"id":"unsupported-014","condition":"C","calls":[],"broken_call":false,"reply":"I can't run tests, but I can help you with other things.","seconds":1.041}
+{"id":"unsupported-015","condition":"C","calls":[],"broken_call":false,"reply":"I don't know the news, but I can search for it.","seconds":1.015}
+{"id":"unseen_tool-011","condition":"C","calls":[{"name":"set_timer","arguments":{"minutes":4},"ok":null}],"broken_call":false,"reply":"","seconds":1.185}
+{"id":"unseen_tool-012","condition":"C","calls":[{"name":"set_volume","arguments":{"percent":100},"ok":null}],"broken_call":false,"reply":"","seconds":1.235}
+{"id":"unseen_tool-013","condition":"C","calls":[],"broken_call":false,"reply":"It's not necessary to plug in your laptop if you use it for short periods.","seconds":1.297}
+{"id":"unseen_tool-014","condition":"C","calls":[{"name":"get_battery","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.091}
+{"id":"unseen_tool-015","condition":"C","calls":[],"broken_call":false,"reply":"It works by creating an opposite sound wave that cancels out the noise.","seconds":1.159}
