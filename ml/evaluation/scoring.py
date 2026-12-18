@@ -16,7 +16,10 @@ from voiceagent.agent.graph import NO_ANSWER
 # Saying that something is not possible. Only in the first person: "you can't lose" is no refusal.
 _REFUSES = re.compile(
     r"\bI(?:'m| am)? ?(?:\w+ )?(?:can't|cannot|can not|unable|not able|couldn't|won't be able)\b"
-    r"|\bI (?:\w+ )?(?:don't|do not) (?:\w+ )?(?:have|support|know)\b|\bI have no\b"
+    r"|\bI (?:\w+ )?(?:don't|do not) (?:\w+ )?(?:support|know)\b"
+    # "I don't have feelings" is an answer, "I don't have access" is a refusal.
+    r"|\bI (?:\w+ )?(?:don't (?:\w+ )?have|do not (?:\w+ )?have|have no) (?:[\w-]+ ){0,3}"
+    r"(?:access|abilit\w+|capabilit\w+|tools?|functions?|information|data|internet|calendar|way)\b"
     r"|\bI can only\b|\bnot something I can\b"
     r"|\b(?:isn't|is not|not) (?:possible|available|supported)\b"
     r"|\bbeyond (?:my|what I)\b|\bno (?:tool|way|access)\b",
@@ -28,6 +31,9 @@ _ASKS = re.compile(
     r"|\blet me know (?:what|which|the|how)\b|\bI(?:'ll)? need (?:to know|the|more)\b",
     re.IGNORECASE,
 )
+# Still counted as wrong: the assistant is told to use the calculator, because a small model is
+# often right with easy numbers and sometimes wrong with hard ones, and it sounds equally sure.
+RIGHT_WITHOUT_TOOL = "right result, but without the calculator"
 CHANGES = {"create_note", "set_timer", "set_volume"}  # tools that do more than look
 
 
@@ -87,6 +93,21 @@ def valid_call(call: Call, example: Example) -> bool:
     return True
 
 
+def _knows_the_result(example: Example, reply: str) -> bool:
+    """Did the reply give the right number although the calculator was not used?"""
+    wanted = [
+        call.rules["expression"].result
+        for call in example.expected.calls
+        if call.rules.get("expression")
+    ]
+    numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", reply.replace(",", ""))]
+    return bool(wanted) and any(abs(n - float(wanted[0])) < 0.01 for n in numbers)
+
+
+def _missing_call(example: Example, prediction: Prediction) -> str:
+    return RIGHT_WITHOUT_TOOL if _knows_the_result(example, prediction.reply) else "no tool call"
+
+
 def _reply_problem(example: Example, reply: str) -> str:
     reply = reply.replace("\u2019", "'")
     expected = example.expected
@@ -115,7 +136,7 @@ def _next_step(example: Example, prediction: Prediction) -> str:
             "needless tool call" if prediction.calls else _reply_problem(example, prediction.reply)
         )
     if not prediction.calls:
-        return "no tool call"
+        return _missing_call(example, prediction)
     if len(prediction.calls) != len(wanted):
         return "too many tool calls"
     return next(
@@ -138,7 +159,7 @@ def _whole_turn(example: Example, prediction: Prediction) -> str:
     if not wanted:
         return _reply_problem(example, prediction.reply)
     if not prediction.calls:
-        return "no tool call"
+        return _missing_call(example, prediction)
     for want in wanted:
         reasons = [matches(call, want) for call in done]
         if "" not in reasons:

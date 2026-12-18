@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from ml.evaluation.run import CONDITIONS, RESULTS, examples_of, result_file
-from ml.evaluation.scoring import Prediction, Score, score, valid_call
+from ml.evaluation.scoring import RIGHT_WITHOUT_TOOL, Prediction, Score, score, valid_call
 from ml.evaluation.stats import confidence_interval, mcnemar
 from ml.evaluation.test_set import Example
 from voiceagent.core.settings import Settings
@@ -78,6 +78,9 @@ def build(set_name: str, model: str, folder: Path) -> dict:
             "examples": len(scores),
             "correct": share(correct),
             "interval": confidence_interval(correct),
+            "correct_or_right_without_tool": share(
+                [s.correct or s.reason == RIGHT_WITHOUT_TOOL for s in scores]
+            ),
             "categories": {
                 c: share([s.correct for s in scores if s.category == c]) for c in categories
             },
@@ -108,6 +111,10 @@ def show(report: dict) -> None:
     row("correct", [percent(r["correct"]) for r in results.values()])
     row("  95% interval, from", [percent(r["interval"][0]) for r in results.values()])
     row("  95% interval, to", [percent(r["interval"][1]) for r in results.values()])
+    row(
+        "also counting sums without the tool",
+        [percent(r["correct_or_right_without_tool"]) for r in results.values()],
+    )
     for part in ("categories", "details"):
         print()
         for name in next(iter(results.values()))[part]:
