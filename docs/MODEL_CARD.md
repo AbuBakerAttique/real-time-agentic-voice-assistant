@@ -12,7 +12,7 @@ A small adapter (LoRA) for Qwen3-4B that teaches it to use the tools of a spoken
 | Language | English |
 | Hardware | Apple Silicon with MLX |
 | Trained | December 2026, on one MacBook Pro M4 Pro with 24 GB |
-| Availability | The weights are not published. The code of this project is under Apache-2.0 |
+| Availability | The weights are not published |
 
 ## Intended use
 

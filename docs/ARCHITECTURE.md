@@ -246,7 +246,6 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 .
 ├── PROJECT_PLAN.md              Phased roadmap and acceptance criteria
 ├── README.md
-├── LICENSE
 ├── pyproject.toml / uv.lock     Pinned Python dependencies
 ├── .github/workflows/ci.yml
 ├── docker/
