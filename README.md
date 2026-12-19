@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Memory, interruption and the web interface are not built yet. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Interruption works with headphones only, and the web interface is not built yet. This README describes only what exists and what is planned.
 
 ## Research question
 

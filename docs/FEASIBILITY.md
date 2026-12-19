@@ -64,7 +64,7 @@ Limits of this check:
 
 | Component | Selected | License | Size | Benchmark alternative |
 |---|---|---|---|---|
-| Speech-to-text | `mlx-community/whisper-small-mlx` | Apache-2.0 upstream (`openai/whisper-small`); the MLX repo has no license tag | 0.48 GB | Parakeet TDT 0.6B v3 (CC-BY-4.0, 2.5 GB, supports streaming); Whisper large-v3-turbo (1.6 GB) |
+| Speech-to-text | `mlx-community/parakeet-tdt-0.6b-v2` (since 2026-12-15) | CC-BY-4.0 | 2.5 GB | Whisper Small (`mlx-community/whisper-small-mlx`, 0.48 GB, Apache-2.0 upstream, the MLX repo has no license tag): the first choice, replaced after the benchmark showed more errors and slower transcription |
 | Text-to-speech | `mlx-community/Kokoro-82M-bf16` | Apache-2.0 | 0.39 GB | None needed initially |
 | Voice activity detection | Silero VAD (ONNX) | MIT | < 0.01 GB | |
 | End-of-turn (Phase 13, optional) | `pipecat-ai/smart-turn-v3` | BSD-2-Clause | 0.09 GB | Silence timeout |
