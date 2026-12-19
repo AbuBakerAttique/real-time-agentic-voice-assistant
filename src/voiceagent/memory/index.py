@@ -1,7 +1,9 @@
-"""Search by meaning: vectors in Qdrant, in embedded mode (a local folder, no server).
+"""Search by meaning and by words. Vectors are in Qdrant, embedded mode (a local folder, no server).
 
 A text becomes a vector of 384 numbers, and texts with a similar meaning get similar vectors. A
-search turns the question into a vector too and returns the nearest ones.
+search turns the question into a vector too and returns the nearest ones. That finds "costs" for
+"price", but it is weak on names and numbers such as "ffmpeg" or "turn 14". So documents are also
+searched by words (BM25, in SQLite), and the two result lists are merged.
 
 Two collections: pieces of project documents, and facts about the user. The facts' texts are only
 in SQLite (facts.py); Qdrant gets their number and vector. So a fact has one place to be wrong or
@@ -9,6 +11,8 @@ to be deleted.
 """
 
 import hashlib
+import re
+import sqlite3
 import threading
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -23,6 +27,18 @@ from voiceagent.memory.split import split_document
 
 DOCUMENTS = "documents"
 FACTS = "facts"
+CANDIDATES = 20  # taken from each of the two lists before they are merged
+RANK_CONSTANT = 60  # the usual value for reciprocal rank fusion
+# Left out of the word search: they are in nearly every text and would decide between texts that
+# say nothing about the question.
+_STOP_WORDS = """
+a an the and or but if of to in on at by for from with about into as is are was were be been
+being am do does did done have has had having can could may might must shall should will would i
+me my we us our you your he she it its they them their this that these those there here what
+which who whom whose when where why how not no so than then too very just also any some all each
+more most much many
+"""
+STOP_WORDS = frozenset(_STOP_WORDS.split())
 
 
 @dataclass(frozen=True)
@@ -31,7 +47,7 @@ class Found:
     headings: tuple[str, ...]
     first_line: int
     text: str
-    score: float  # cosine similarity
+    score: float  # only for comparing results of the same search
 
 
 class Index:
@@ -46,9 +62,12 @@ class Index:
         else:
             folder.mkdir(parents=True, exist_ok=True)
             self._client = QdrantClient(path=str(folder), force_disable_check_same_thread=True)
+        self._words = sqlite3.connect(":memory:", check_same_thread=False)  # guarded by the lock
+        self._read_words()
 
     def close(self) -> None:
         self._client.close()
+        self._words.close()
 
     # --- Documents ---
 
@@ -75,6 +94,7 @@ class Index:
             changed = [path for path in documents if known.get(path) != wanted[path]]
             for path in changed:
                 self._add_document(path, documents[path], wanted[path])
+            self._read_words()
             return len(changed)
 
     def _add_document(self, path: str, text: str, digest: str) -> None:
@@ -99,17 +119,49 @@ class Index:
         ]
         self._client.upsert(DOCUMENTS, points)
 
-    def search_documents(self, question: str, limit: int = 5) -> list[Found]:
-        return [
-            Found(
-                path=hit.payload["path"],
-                headings=tuple(hit.payload["headings"]),
-                first_line=hit.payload["first_line"],
-                text=hit.payload["text"],
-                score=hit.score,
-            )
-            for hit in self._nearest(DOCUMENTS, question, limit)
+    def _read_words(self) -> None:
+        """Build the word index again from the stored pieces. Fast, so it needs no file."""
+        rows = [
+            (point.id, " ".join([*point.payload["headings"], point.payload["text"]]))
+            for point in self._all(DOCUMENTS, ["headings", "text"])
         ]
+        with self._words as db:
+            db.execute("DROP TABLE IF EXISTS pieces")
+            # "porter" cuts endings, so "costs" also finds "cost".
+            db.execute(
+                "CREATE VIRTUAL TABLE pieces "
+                "USING fts5(id UNINDEXED, text, tokenize = 'porter unicode61')"
+            )
+            db.executemany("INSERT INTO pieces VALUES (?, ?)", rows)
+
+    def _ids_by_words(self, question: str) -> list[str]:
+        words = [w for w in re.findall(r"\w+", question) if w.lower() not in STOP_WORDS]
+        if not words:
+            return []
+        # Quoted, so no word is read as a search command.
+        query = " OR ".join(f'"{word}"' for word in words)
+        with self._lock:
+            rows = self._words.execute(
+                "SELECT id FROM pieces WHERE pieces MATCH ? ORDER BY rank LIMIT ?",
+                (query, CANDIDATES),
+            )
+            return [row[0] for row in rows]
+
+    def search_documents(self, question: str, limit: int = 5, by_words: bool = True) -> list[Found]:
+        if not by_words:
+            return _as_found(self._nearest(DOCUMENTS, question, limit))
+        nearest = [point.id for point in self._nearest(DOCUMENTS, question, CANDIDATES)]
+        # Reciprocal rank fusion: only the places count, because the two scores cannot be compared.
+        scores: dict[str, float] = {}
+        for ids in (nearest, self._ids_by_words(question)):
+            for place, point_id in enumerate(ids, start=1):
+                scores[point_id] = scores.get(point_id, 0) + 1 / (RANK_CONSTANT + place)
+        best = sorted(scores, key=scores.get, reverse=True)[:limit]
+        if not best:
+            return []
+        with self._lock:
+            points = {point.id: point for point in self._client.retrieve(DOCUMENTS, best)}
+        return _as_found([points[i] for i in best if i in points], scores)
 
     def _document_hashes(self) -> dict[str, str]:
         return {
@@ -211,3 +263,16 @@ class Memory:
 
 def _hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _as_found(points: list, scores: dict[str, float] | None = None) -> list[Found]:
+    return [
+        Found(
+            path=point.payload["path"],
+            headings=tuple(point.payload["headings"]),
+            first_line=point.payload["first_line"],
+            text=point.payload["text"],
+            score=scores[point.id] if scores else point.score,
+        )
+        for point in points
+    ]

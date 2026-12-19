@@ -15,7 +15,8 @@ from voiceagent.core.settings import PROJECT_ROOT, enforce_offline
 from voiceagent.memory.index import Found, Index
 from voiceagent.memory.split import split_document
 
-QUESTIONS = PROJECT_ROOT / "eval_sets" / "document_search.json"
+# The settings were chosen on the first two sets. The third was searched only afterwards.
+SETS = ("document_search", "document_search_2", "document_search_3")
 TARGET = 0.85
 
 
@@ -62,22 +63,33 @@ def main() -> None:
     enforce_offline()
     from voiceagent.memory.embeddings import Embedder
 
-    data = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    embedder = Embedder()
+    for name in SETS:
+        measure(name, embedder)
+
+
+def measure(name: str, embedder) -> None:
+    data = json.loads((PROJECT_ROOT / "eval_sets" / f"{name}.json").read_text(encoding="utf-8"))
     documents = documents_at(data["documents_at_commit"])
     questions = data["questions"]
     check(questions, documents)
-    index = Index(None, Embedder())
+    index = Index(None, embedder)
     index.update_documents(documents)
+    for by_words in (False, True):
+        print(f"\n{name}, {'meaning and words' if by_words else 'meaning only'}")
+        show(index, questions, by_words)
+    index.close()
+
+
+def show(index: Index, questions: list[dict], by_words: bool) -> None:
     ranks, seconds = [], []
     for question in questions:
         start = time.perf_counter()
-        found = index.search_documents(question["question"], limit=5)
+        found = index.search_documents(question["question"], limit=5, by_words=by_words)
         seconds.append(time.perf_counter() - start)
         ranks.append(rank(found, question["answers"]))
         if ranks[-1] is None:
-            print(f"not found: {question['question']}")
-            for hit in found[:3]:
-                print(f"    {hit.score:.2f} {hit.path} [{section(hit.headings)}]")
+            print(f"  not found: {question['question']}")
     for limit in (1, 3, 5):
         hits = [int(place is not None and place <= limit) for place in ranks]
         low, high = confidence_interval(hits)

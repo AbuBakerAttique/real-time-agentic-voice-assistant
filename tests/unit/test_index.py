@@ -51,6 +51,28 @@ def test_search_finds_the_section(index):
     assert best.text == "It costs twenty euros."
 
 
+def test_exact_words_are_found_when_the_meaning_is_not(index, monkeypatch):
+    index.update_documents(DOCUMENTS | {"tools.md": "# Tools\nInstall ffmpeg first."})
+    same = np.ones(256) / 16  # an embedding model that does not know the word
+    monkeypatch.setattr(index._embedder, "embed_question", lambda question: same)
+    assert index.search_documents("Is FFMPEG installed?", limit=1)[0].path == "tools.md"
+
+
+@pytest.mark.parametrize("question", ['"', "a OR NOT *", "text:x", "?!", "NEAR(a b)"])
+def test_search_commands_in_a_question_are_only_text(index, question):
+    index.update_documents(DOCUMENTS)
+    index.search_documents(question)  # must not raise
+
+
+def test_word_search_also_works_after_a_restart(tmp_path):
+    first = Index(tmp_path / "q", WordEmbedder())
+    first.update_documents(DOCUMENTS)
+    first.close()
+    second = Index(tmp_path / "q", WordEmbedder())
+    assert second._ids_by_words("euros")
+    second.close()
+
+
 def test_empty_index(index):
     assert index.search_documents("anything") == []
     assert index.search_facts("anything", 5) == []

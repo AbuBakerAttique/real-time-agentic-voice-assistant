@@ -158,7 +158,14 @@ Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is 
 
 Built so far: the storage for facts, the document splitter and the index. They are not connected to the assistant yet.
 
-First measurement of the document search (2026-12-19), on 50 questions about this project's own documents (114 pieces), written before the first search: the right section was among the first five results for 41 of 50, **recall@5 = 0.82** (95% interval 0.70 to 0.92). The target of 0.85 is not reached yet. Recall@1 is 0.48. Because the mistakes have been looked at, improvements must be confirmed on new questions. Run it with `uv run --no-sync python -m ml.evaluation.document_search`.
+**Document search, measured 2026-12-19** on three sets of 50 questions about this project's own documents (114 pieces). Each set was written before any search was run on it. Recall@5 is the share of questions with a right section among the first five results; the target is 0.85.
+
+| | Set 1 | Set 2 | Set 3 (final check) |
+|---|---:|---:|---:|
+| Meaning only (vectors) | 0.82 | 0.84 | 0.74 |
+| Meaning and words | 0.86 | 0.94 | **0.92** (95% interval 0.84 to 0.98) |
+
+Adding word search (BM25) first brought nothing: 83 of 100 questions with and without it. Leaving out filler words such as "how" and "the" raised it to 90. That choice was made on sets 1 and 2, so only set 3 counts as a result. On set 3 the right section comes first in 30 of 50 cases, so the assistant gets five results, not one. Limits: the questions were written by the AI coding assistant, not by real users, and only about these documents. Run it with `uv run --no-sync python -m ml.evaluation.document_search`.
 
 ## 7. Security model
 
