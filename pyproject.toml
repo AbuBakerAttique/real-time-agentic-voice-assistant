@@ -3,6 +3,8 @@ name = "voiceagent"
 version = "0.1.0"
 description = "Fully local, real-time agentic voice assistant with a fine-tuned LLM"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy",

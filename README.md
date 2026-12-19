@@ -230,3 +230,7 @@ Python 3.12, uv, asyncio, LangGraph, MCP, Starlette, SQLite, Qdrant, MLX (mlx-lm
 ## Privacy
 
 All speech processing and inference run on your Mac. The network is needed only to install dependencies and download models. The assistant does not save audio. Notes, and with `VOICEAGENT_ALL_TOOLS=true` also facts and conversations, are stored in `storage/` on your Mac.
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE). The models and public datasets are not part of it and keep their own licences, listed [above](#models) and in the [dataset card](docs/DATASET.md).

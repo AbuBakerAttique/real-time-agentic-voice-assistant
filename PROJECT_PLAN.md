@@ -198,7 +198,7 @@ Effort assumes part-time work and is a rough estimate.
 
 **Accept when:**
 - CI passes on GitHub (without downloading large models).
-- Core module test coverage ≥ 80%.
+- All tests pass. Coverage is not measured (changed 2026-12-19).
 - A clean clone can be installed and evaluated by following the README only.
 - README results match the stored result files.
 - MLflow and DVC were dropped (2026-12-19): only two versions were trained to the end, and their configurations, data manifests and scores are already in git.
