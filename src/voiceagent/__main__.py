@@ -1,6 +1,7 @@
 """Run the voice assistant in the terminal.
 
 uv run voiceagent                    # talk; Ctrl+C to stop (use headphones)
+VOICEAGENT_BARGE_IN=true uv run voiceagent    # interrupt it by speaking; headphones only
 uv run voiceagent --fail-once llm    # make one stage fail on the first turn, to check
                                      # that the assistant logs it and keeps listening
 """
@@ -165,6 +166,8 @@ async def converse(args, settings: Settings, external: list) -> None:
         if turn.ignored:
             heard = f", heard {turn.user_text!r}" if turn.user_text else ""
             print(f"  (ignored: {turn.ignored}{heard})")
+        elif turn.interrupted:
+            print(f"  (interrupted; you had heard: {turn.reply!r})")
         elif turn.error:
             print(f"  ({turn.error} failed, turn dropped)")
         else:
@@ -186,6 +189,7 @@ async def converse(args, settings: Settings, external: list) -> None:
             speaker,
             Conversation(system_prompt, max_turns=settings.history_turns),
             loudness=LoudnessGate(settings.background_margin_db),
+            barge_in_ms=settings.barge_in_ms if settings.barge_in else None,
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=show_text,
             on_turn=show_turn,

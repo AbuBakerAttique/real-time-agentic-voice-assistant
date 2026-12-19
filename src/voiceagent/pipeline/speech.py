@@ -15,6 +15,9 @@ back to listening.
 
 If a tool needs approval, `write` speaks the question through the same queue, waits until it
 has been played, and only then lets `confirm` collect the answer.
+
+If the turn is cancelled because the user interrupts, `stats.heard` tells how much of the reply
+really came out of the speaker.
 """
 
 import asyncio
@@ -41,6 +44,7 @@ class SpokenReplyStats:
     first_audio_s: float = 0.0  # first sentence synthesised and queued for playback
     tts_s: list[float] = field(default_factory=list)  # synthesis time per sentence
     sentences: int = 0
+    heard: str = ""  # set when the reply was cut off
 
 
 async def respond_aloud(
@@ -53,15 +57,19 @@ async def respond_aloud(
     on_sentence: Callable[[str], None] | None = None,
     on_audio: Callable[[], None] | None = None,  # called for every sentence that is played
     confirm: Ask | None = None,
+    on_question: Callable[[], None] | None = None,  # before a question for `confirm` is spoken
 ) -> SpokenReplyStats:
     stats = stats if stats is not None else SpokenReplyStats()
-    sentences: asyncio.Queue[str | None] = asyncio.Queue()
+    # (sentence, is it part of the reply?) Questions for approval are not.
+    sentences: asyncio.Queue[tuple[str, bool] | None] = asyncio.Queue()
     start = time.perf_counter()
+    played_before = speaker.played_samples
+    queued: list[tuple[str, int]] = []  # text of the reply (or "") and its length in samples
 
-    def emit(sentence: str) -> None:
+    def emit(sentence: str, part_of_reply: bool = True) -> None:
         if not stats.first_sentence_s:
             stats.first_sentence_s = time.perf_counter() - start
-        sentences.put_nowait(sentence)
+        sentences.put_nowait((sentence, part_of_reply))
 
     async def write() -> None:
         chunker = SentenceChunker()
@@ -70,9 +78,11 @@ async def respond_aloud(
             # Say what the LLM wrote before the tool call, then the question.
             for sentence in chunker.flush():
                 emit(sentence)
+            if on_question is not None:
+                on_question()
             spoken = SentenceChunker()  # a long note is spoken in parts, like a reply
             for sentence in [*spoken.push(question), *spoken.flush()]:
-                emit(sentence)
+                emit(sentence, part_of_reply=False)
             await sentences.join()
             await speaker.drained()
             return await confirm(question)
@@ -102,7 +112,8 @@ async def respond_aloud(
             sentences.put_nowait(None)
 
     async def speak() -> None:
-        while (sentence := await sentences.get()) is not None:
+        while (item := await sentences.get()) is not None:
+            sentence, part_of_reply = item
             if on_sentence is not None:
                 on_sentence(sentence)
             t = time.perf_counter()
@@ -113,6 +124,7 @@ async def respond_aloud(
             stats.tts_s.append(time.perf_counter() - t)
             stats.sentences += 1
             speaker.play(audio)
+            queued.append((sentence if part_of_reply else "", len(audio)))
             if not stats.first_audio_s:
                 stats.first_audio_s = time.perf_counter() - start
             if on_audio is not None:
@@ -132,9 +144,26 @@ async def respond_aloud(
             raise stage_errors[0] from stage_errors[0].__cause__
         raise
     except BaseException:
-        speaker.stop()  # cancelled, e.g. Ctrl+C
+        speaker.stop()  # cancelled: the user interrupted, or Ctrl+C
+        stats.heard = heard_text(queued, speaker.played_samples - played_before)
         raise
     # Only now, with the whole reply written and played, does the turn enter the
     # history: the model must not believe the user heard something they did not.
     conversation.commit(user_text, stats.llm.text, stats.llm.messages)
     return stats
+
+
+def heard_text(queued: list[tuple[str, int]], played: int) -> str:
+    """The text that was played. A sentence that was cut off is cut at about the right word,
+    assuming that all its words take the same time."""
+    heard = []
+    for text, samples in queued:
+        if played < samples:
+            words = text.split()
+            if part := words[: int(len(words) * played / samples)]:
+                heard.append(" ".join(part) + "...")
+            break
+        if text:
+            heard.append(text)
+        played -= samples
+    return " ".join(heard)

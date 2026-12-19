@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     # 12 dB ignored 0 of 800 read and 4 of 533 conversational clips of the same speaker.
     background_margin_db: float = 12.0
 
+    # Let the user interrupt by speaking. Only with headphones: through loudspeakers the assistant
+    # would hear itself. This much speech is needed, so that a cough does not interrupt.
+    barge_in: bool = False
+    barge_in_ms: int = 200
+
     def model_path(self, name: str) -> Path:
         path = self.models_dir / name
         if not path.exists():

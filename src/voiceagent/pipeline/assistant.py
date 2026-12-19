@@ -5,10 +5,15 @@
     SPEAKING   the reply plays; the LLM may still be writing later sentences
     CONFIRMING a tool needs approval: the question was spoken, waiting for yes or no
 
-Half-duplex: while THINKING or SPEAKING the microphone is still read (so its buffer
-never overflows), but turn events are ignored and the endpointer is reset when the
+Normally half-duplex: while THINKING or SPEAKING the microphone is still read (so its
+buffer never overflows), but turn events are ignored and the endpointer is reset when the
 turn ends. Without this, the assistant could hear and answer its own voice.
-Interrupting it while it speaks (barge-in) is Phase 13.
+
+With `barge_in_ms` the user can interrupt by speaking, which needs headphones. Playback stops
+at once, the turn is cancelled, and what the user is saying becomes the next turn. The history
+keeps only the part of the reply that was played. While a tool waits for a yes or no, and until
+its result is spoken, interrupting is off: an interruption must never look like an answer, and
+an approved action must not be lost from the history.
 
 Every stage can fail: the model runs out of memory, the audio device disappears, a
 bug. A failure is logged with its stage name, the turn is dropped (the conversation
@@ -30,12 +35,13 @@ from voiceagent.core.workers import run_mlx, run_tts
 from voiceagent.llm.conversation import Conversation
 from voiceagent.pipeline.consent import parse_consent
 from voiceagent.pipeline.listener import detect_turns
-from voiceagent.pipeline.speech import respond_aloud
+from voiceagent.pipeline.speech import SpokenReplyStats, respond_aloud
 from voiceagent.stt.filters import rejection_reason
 from voiceagent.vad.endpointer import Endpointer, Utterance
 from voiceagent.vad.loudness import LoudnessGate, speech_level
 
 CONFIRM_TIMEOUT_S = 10.0  # silence means no
+CONTINUED_S = 15.0  # speech this soon after an unanswered turn continues it
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +63,7 @@ class TurnRecord:
     ignored: str | None = None  # why the transcript was not answered
     error: str | None = None  # the stage that failed
     cancelled: bool = False  # stopped part-way, e.g. by Ctrl+C
+    interrupted: bool = False  # the user spoke; `reply` is what they had heard
     stt_s: float = 0.0
     first_token_s: float = 0.0
     first_audio_s: float = 0.0
@@ -64,7 +71,8 @@ class TurnRecord:
 
     @property
     def answered(self) -> bool:
-        return not self.ignored and not self.error and not self.cancelled
+        stopped = self.cancelled or self.interrupted
+        return not self.ignored and not self.error and not stopped
 
 
 class VoiceAssistant:
@@ -76,6 +84,7 @@ class VoiceAssistant:
         speaker: Speaker,
         conversation: Conversation,
         loudness: LoudnessGate | None = None,
+        barge_in_ms: int | None = None,  # None: the user cannot interrupt
         on_state: Callable[[State], None] | None = None,
         on_text: Callable[[str, str], None] | None = None,  # (who, text)
         on_turn: Callable[[TurnRecord], None] | None = None,
@@ -86,6 +95,7 @@ class VoiceAssistant:
         self.speaker = speaker
         self.conversation = conversation
         self.loudness = loudness
+        self.barge_in_ms = barge_in_ms
         self._on_state = on_state
         self._on_text = on_text or (lambda who, text: None)
         self._on_turn = on_turn or (lambda record: None)
@@ -93,6 +103,12 @@ class VoiceAssistant:
         self.turns: list[TurnRecord] = []
         self._answer_audio: asyncio.Future[Utterance] | None = None  # set while CONFIRMING
         self._clear_hearing: Callable[[], None] = lambda: None  # set by run()
+        self._turn: asyncio.Task | None = None
+        self._interrupted = False
+        self._asking = False  # a question for approval is being spoken or answered
+        self._protected = False  # from that question until the assistant speaks again
+        self._stats = SpokenReplyStats()
+        self._unanswered: tuple[str, float] | None = None  # (text, when it was interrupted)
 
     def _set_state(self, state: State) -> None:
         if state != self.state:
@@ -103,6 +119,8 @@ class VoiceAssistant:
     async def handle_utterance(self, utterance: Utterance) -> TurnRecord:
         """Transcribe, answer and speak one utterance. Never raises a stage failure."""
         record = TurnRecord()
+        self._interrupted = self._asking = self._protected = False
+        self._stats = SpokenReplyStats()
         start = time.perf_counter()
         self._set_state(State.THINKING)
         try:
@@ -114,14 +132,18 @@ class VoiceAssistant:
             record.error = "pipeline"
             log.exception("Unexpected failure (%s); back to listening", error)
         except asyncio.CancelledError:
-            record.cancelled = True
-            raise
+            if not self._interrupted:
+                record.cancelled = True
+                raise
+            record.interrupted = True
+            self._keep_what_was_heard(record)
         finally:
             record.total_s = time.perf_counter() - start
             self.turns.append(record)
             if not record.cancelled:
                 self._on_turn(record)
-                self._set_state(State.LISTENING)
+                if not record.interrupted:  # then the next turn may already have begun
+                    self._set_state(State.LISTENING)
         return record
 
     async def _answer(self, utterance: Utterance, record: TurnRecord, start: float) -> None:
@@ -144,22 +166,75 @@ class VoiceAssistant:
             self.loudness.learn(level)
         self._on_text("you", transcript.text)
 
-        stats = await respond_aloud(
+        text = transcript.text
+        if self._unanswered is not None:
+            # They paused, we started to think, and they went on: that is one question.
+            earlier, when = self._unanswered
+            self._unanswered = None
+            if start - when < CONTINUED_S:
+                text = record.user_text = f"{earlier} {text}"
+
+        stats = self._stats
+        await respond_aloud(
             self.llm,
             self.tts,
             self.speaker,
             self.conversation,
-            transcript.text,
+            text,
+            stats,
             on_sentence=lambda sentence: self._on_text("assistant", sentence),
-            on_audio=lambda: self._set_state(State.SPEAKING),
+            on_audio=self._started_to_speak,
             confirm=self._confirm,
+            on_question=self._protect_question,
         )
         record.first_token_s = record.stt_s + stats.llm.first_token_s
         record.first_audio_s = record.stt_s + stats.first_audio_s
         record.reply = stats.llm.text
 
+    def _started_to_speak(self) -> None:
+        if self._interrupted:
+            return
+        if not self._asking:
+            self._protected = False
+        self._set_state(State.SPEAKING)
+
+    def _protect_question(self) -> None:
+        self._asking = self._protected = True
+
+    def _hear_interruption(self, endpointer: Endpointer) -> None:
+        """Called for every microphone frame. Stops the turn if the user is talking."""
+        if self.barge_in_ms is None or self._protected or self._interrupted:
+            return
+        if self._turn is None or self._turn.done() or endpointer.voiced_ms < self.barge_in_ms:
+            return
+        if self.loudness is not None and self.loudness.too_quiet(
+            speech_level(endpointer.audio_so_far)
+        ):
+            return
+        self._interrupted = True
+        self.speaker.stop()  # first of all, so the user hears it stop
+        self._turn.cancel()
+        self._set_state(State.LISTENING)
+
+    def _keep_what_was_heard(self, record: TurnRecord) -> None:
+        record.reply = self._stats.heard
+        tools = list(getattr(self.llm, "tool_messages", []))
+        if not record.user_text:
+            return
+        if record.reply or tools:
+            answer = {"role": "assistant", "content": record.reply or "..."}
+            self.conversation.commit(record.user_text, record.reply, [*tools, answer])
+        else:
+            self._unanswered = (record.user_text, time.perf_counter())
+
     async def _confirm(self, question: str) -> bool:
         """Listen for yes or no. The question has just been spoken. Silence means no."""
+        try:
+            return await self._hear_consent()
+        finally:
+            self._asking = False
+
+    async def _hear_consent(self) -> bool:
         for last_try in (False, True):
             answer = await self._hear_answer()
             if answer is None:
@@ -223,17 +298,23 @@ class VoiceAssistant:
         async def answer_turns() -> None:
             while True:
                 utterance = await pending.get()
-                await self.handle_utterance(utterance)
+                # A task of its own, so that an interruption ends the turn but not this loop.
+                self._turn = asyncio.create_task(self.handle_utterance(utterance))
+                await self._turn
                 # Throw away what the mic picked up while we were busy, including our
-                # own voice, so the next turn starts clean.
-                clear_hearing()
+                # own voice, so the next turn starts clean. If the user may interrupt, it can
+                # only be the user, perhaps just starting to speak.
+                if self.barge_in_ms is None:
+                    clear_hearing()
 
         worker = asyncio.create_task(answer_turns())
         self.state = State.LISTENING
         if self._on_state is not None:
             self._on_state(self.state)
         try:
-            async for event in detect_turns(mic, vad, endpointer):
+            async for event in detect_turns(
+                mic, vad, endpointer, lambda *_: self._hear_interruption(endpointer)
+            ):
                 if worker.done():  # only a bug can end the worker; surface it
                     worker.result()
                 if self._answer_audio is not None:
@@ -248,6 +329,7 @@ class VoiceAssistant:
         finally:
             # Wait for the turn in progress to wind down (stop playback, free the GPU)
             # so nothing runs or prints after the caller has moved on.
+            self._interrupted = False  # from here on, cancelling means the end
             worker.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await worker

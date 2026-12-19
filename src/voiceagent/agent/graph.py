@@ -67,6 +67,8 @@ class Agent:
         self.registry = registry
         self.tools = registry.schemas()
         self.turn_messages: list[dict] = []  # what the last finished turn added
+        self.tool_messages: list[dict] = []  # finished tool calls, also of an unfinished turn
+        self._turn_start = 0
         self._on_tool = on_tool or (lambda call, result: None)
         self._on_details = on_details
         self._memory = InMemorySaver()  # holds a paused turn; emptied after each turn
@@ -87,7 +89,8 @@ class Agent:
 
         Afterwards `turn_messages` holds everything the turn added, for the history.
         """
-        self.turn_messages = []
+        self.turn_messages, self.tool_messages = [], []
+        self._turn_start = len(messages)
         thread = uuid4().hex
         # Our own step limit ends the loop. This one only guards against a bug in the graph.
         config = {"configurable": {"thread_id": thread}, "recursion_limit": 50}
@@ -229,8 +232,11 @@ class Agent:
 
             result = await self.registry.execute(call, approve)
         self._on_tool(call, result)
+        messages = [*state["messages"], {"role": "tool", "content": result.for_llm()}]
+        if not state["calls"][1:]:  # every call has its result, so this is a valid history
+            self.tool_messages = messages[self._turn_start :]
         return {
-            "messages": [*state["messages"], {"role": "tool", "content": result.for_llm()}],
+            "messages": messages,
             "calls": state["calls"][1:],
             "steps": state["steps"] + 1,
             "approved": False,  # a yes is for one call only

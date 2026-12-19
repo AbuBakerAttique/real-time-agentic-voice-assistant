@@ -73,6 +73,8 @@ stateDiagram-v2
 
 On barge-in, history stores only the part of the reply that was actually played, so the model does not believe the user heard everything.
 
+Barge-in is off by default (`VOICEAGENT_BARGE_IN=true`) and needs headphones until echo cancellation exists. About 200 ms of speech at the user's usual loudness stops playback and cancels the turn. If nothing had been heard yet, the next words continue the same question. While a tool waits for approval, and until its result is spoken, interrupting is off: it must never count as an answer.
+
 ### Latency budget (target, end of speech to first audio)
 
 | Stage | Target |

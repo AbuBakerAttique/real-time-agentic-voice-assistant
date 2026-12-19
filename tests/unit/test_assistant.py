@@ -48,6 +48,8 @@ class FakeTTS:
 
 
 class FakeSpeaker:
+    played_samples = 0
+
     def __init__(self):
         self.played = 0
 

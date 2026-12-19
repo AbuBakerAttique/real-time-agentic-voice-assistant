@@ -97,6 +97,18 @@ class Endpointer:
         self._pre_roll_len = 0
         self._last_voiced = 0  # index in _frames_buf of the last non-silent frame
         self._silence = 0
+        self._voiced = 0
+
+    @property
+    def voiced_ms(self) -> float:
+        """How much speech the current, unfinished utterance has so far."""
+        return self._voiced * self.frame_ms
+
+    @property
+    def audio_so_far(self) -> np.ndarray:
+        """The unfinished utterance without its pre-roll."""
+        frames = self._frames_buf[self._pre_roll_len :]
+        return np.concatenate(frames) if frames else np.zeros(0, dtype=np.float32)
 
     def push(self, frame: np.ndarray, probability: float) -> Event | None:
         if not self.speaking:
@@ -106,6 +118,7 @@ class Endpointer:
                 self._pre_roll_len = len(self._pre_roll)
                 self._last_voiced = len(self._frames_buf) - 1
                 self._pre_roll.clear()
+                self._voiced = 1
                 return SpeechStarted()
             self._pre_roll.append(frame)
             return None
@@ -113,6 +126,7 @@ class Endpointer:
         self._frames_buf.append(frame)
         if probability >= self.neg_threshold:
             self._silence = 0
+            self._voiced += 1
             self._last_voiced = len(self._frames_buf) - 1
         else:
             self._silence += 1
