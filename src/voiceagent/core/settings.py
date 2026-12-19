@@ -43,7 +43,8 @@ class Settings(BaseSettings):
     # Let the user interrupt by speaking. Only with headphones: through loudspeakers the assistant
     # would hear itself. This much speech is needed, so that a cough does not interrupt.
     barge_in: bool = False
-    barge_in_ms: int = 200
+    # With 200 ms, the slow case (p95) took 320 ms to stop; see benchmarks/stop_time.py.
+    barge_in_ms: int = 160
 
     def model_path(self, name: str) -> Path:
         path = self.models_dir / name

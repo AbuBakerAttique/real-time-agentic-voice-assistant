@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Interruption works with headphones only, and the web interface is not built yet. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Interruption works with headphones only and is off by default, and the web interface is not built yet. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -86,7 +86,7 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 **Current limitations**
 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
-- You can interrupt it only with headphones. Through loudspeakers it would hear itself, so it does not listen while it speaks.
+- You can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. Through loudspeakers it would hear itself, so it does not listen while it speaks.
 - Occasional slow turn, only without `VOICEAGENT_ALL_TOOLS=true`: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
 - The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
@@ -202,8 +202,8 @@ Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
 ## Talk to it
 
-Use headphones: you can then interrupt the assistant by speaking. Through loudspeakers it does
-not listen while it speaks. macOS asks for microphone permission on the first run.
+Use headphones. With `VOICEAGENT_BARGE_IN=true` you can then interrupt the assistant by speaking.
+Through loudspeakers it does not listen while it speaks. macOS asks for microphone permission on the first run.
 
 ```bash
 uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop

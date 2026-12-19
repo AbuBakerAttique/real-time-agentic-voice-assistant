@@ -122,14 +122,31 @@ Kitchen noise caused no replies at any level. The 12 dB limit was chosen from sp
 
 In a live two-minute test with Parakeet, with nobody speaking and someone typing normally, the assistant gave no replies.
 
-## 5. What is still open
+## 5. Interrupting the assistant
+
+How long does it keep speaking after the user starts to talk? The whole assistant told a story in real time and was interrupted 40 times, each time by another LibriSpeech speaker. Target: p95 below 300 ms.
+
+| Speech needed to interrupt | Stop time p50 | p95 | Slowest | Within 300 ms |
+|---|---:|---:|---:|---:|
+| 200 ms (first version) | 246 ms | 320 ms | 375 ms | 34 of 40 |
+| **160 ms (in use)** | **180 ms** | **277 ms** | 313 ms | 39 of 40 |
+
+The first version missed the target, so the setting was lowered and measured again with other sentences. All 80 interruptions worked. The LLM stopped using the GPU at most 67 ms after the stop; Kokoro first finishes its sentence, which took up to 288 ms.
+
+Limits:
+
+- The delay of the microphone and headphones is not included. It is larger with Bluetooth.
+- The clock starts at the first 10 ms that are at most 20 dB quieter than the loudest part. The first rule, any sound above 2% of the peak, counted breaths and room noise before the first word in 12 of 40 clips. By that rule the p95 is 680 ms instead of 199 ms in the test of the detector alone (160 ms setting).
+- Noise 15 dB quieter than the user stopped it 0 times in 5 minutes of kitchen sound and 2 times in 5 minutes of cafeteria sound, with every setting from 100 to 250 ms. Coughs and short words such as "mhm" were not tested.
+
+## 6. What is still open
 
 - The slow turn after old exchanges are dropped could be avoided by reading the shortened history while the user is listening.
 - The end-of-turn wait will be looked at together with interruption, in Phase 13.
 - Tool use needs its own accuracy test, on a frozen test set.
 - Section 2 was measured without tools.
 
-## 6. Repeat the measurements
+## 7. Repeat the measurements
 
 Run these from the project folder, with the laptop plugged in and other heavy apps closed. Results are written to [results](results).
 
@@ -154,6 +171,8 @@ uv run hf download edinburghcstr/edacc --repo-type dataset --revision d9ae7bd3 -
 for step in whisper parakeet compare; do uv run python benchmarks/stt_accuracy.py $step; done
 for step in whisper parakeet compare; do uv run python benchmarks/stt_accents.py $step; done
 uv run python benchmarks/stt_false_turns.py
+uv run python benchmarks/stop_time.py settings
+uv run python benchmarks/stop_time.py live
 ```
 
 **Test audio:** [LibriSpeech](https://www.openslr.org/12) (Panayotov et al. 2015, CC BY 4.0), [DEMAND](https://zenodo.org/records/1227121) (Thiemann et al. 2013, CC BY 4.0) and [EdAcc](https://groups.inf.ed.ac.uk/edacc/) (Sanabria et al. 2023, CC BY-SA). The raw EdAcc results contain its transcripts and are therefore not published here, only the summary.
