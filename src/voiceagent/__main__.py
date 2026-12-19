@@ -182,6 +182,11 @@ async def converse(args, settings: Settings, external: list) -> None:
         Speaker(tts.sample_rate) as speaker,
         Microphone(vad.sample_rate, vad.frame_size, settings.input_device) as mic,
     ):
+        barge_in = settings.barge_in
+        if barge_in and speaker.is_loudspeaker:
+            barge_in = False
+            print("Interrupting is off: the sound comes from the loudspeakers, so the assistant")
+            print("would hear itself. Connect headphones and start again to use it.")
         assistant = VoiceAssistant(
             stt,
             agent,
@@ -189,7 +194,7 @@ async def converse(args, settings: Settings, external: list) -> None:
             speaker,
             Conversation(system_prompt, max_turns=settings.history_turns),
             loudness=LoudnessGate(settings.background_margin_db),
-            barge_in_ms=settings.barge_in_ms if settings.barge_in else None,
+            barge_in_ms=settings.barge_in_ms if barge_in else None,
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=show_text,
             on_turn=show_turn,

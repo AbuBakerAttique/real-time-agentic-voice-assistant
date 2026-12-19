@@ -9,7 +9,9 @@ Normally half-duplex: while THINKING or SPEAKING the microphone is still read (s
 buffer never overflows), but turn events are ignored and the endpointer is reset when the
 turn ends. Without this, the assistant could hear and answer its own voice.
 
-With `barge_in_ms` the user can interrupt by speaking, which needs headphones. Playback stops
+With `barge_in_ms` the user can interrupt by speaking, which needs headphones. If an
+"interruption" turns out to be the assistant's own words, it is ignored and interrupting is
+switched off, because otherwise the assistant would go on answering itself. Playback stops
 at once, the turn is cancelled, and what the user is saying becomes the next turn. The history
 keeps only the part of the reply that was played. While a tool waits for a yes or no, and until
 its result is spoken, interrupting is off: an interruption must never look like an answer, and
@@ -27,6 +29,7 @@ import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from enum import StrEnum
 
 from voiceagent.audio.speaker import Speaker
@@ -36,7 +39,7 @@ from voiceagent.llm.conversation import Conversation
 from voiceagent.pipeline.consent import parse_consent
 from voiceagent.pipeline.listener import detect_turns
 from voiceagent.pipeline.speech import SpokenReplyStats, respond_aloud
-from voiceagent.stt.filters import rejection_reason
+from voiceagent.stt.filters import normalise, rejection_reason
 from voiceagent.vad.endpointer import Endpointer, Utterance
 from voiceagent.vad.loudness import LoudnessGate, speech_level
 
@@ -109,6 +112,7 @@ class VoiceAssistant:
         self._protected = False  # from that question until the assistant speaks again
         self._stats = SpokenReplyStats()
         self._unanswered: tuple[str, float] | None = None  # (text, when it was interrupted)
+        self._cut_off = ""  # what the assistant was saying when it was last interrupted
 
     def _set_state(self, state: State) -> None:
         if state != self.state:
@@ -161,6 +165,15 @@ class VoiceAssistant:
         if reason := rejection_reason(transcript):
             record.ignored = reason
             log.info("Ignored transcript (%s): %r", reason, transcript.text)
+            return
+        cut_off, self._cut_off = self._cut_off, ""
+        if is_echo(transcript.text, cut_off):
+            record.ignored = "the assistant's own voice"
+            self.barge_in_ms = None
+            log.warning(
+                "The microphone hears the assistant, so interrupting is now off. "
+                "Use headphones to interrupt."
+            )
             return
         if self.loudness is not None:
             self.loudness.learn(level)
@@ -218,12 +231,14 @@ class VoiceAssistant:
 
     def _keep_what_was_heard(self, record: TurnRecord) -> None:
         record.reply = self._stats.heard
+        self._cut_off = self._stats.spoken
         tools = list(getattr(self.llm, "tool_messages", []))
         if not record.user_text:
             return
         if record.reply or tools:
-            answer = {"role": "assistant", "content": record.reply or "..."}
-            self.conversation.commit(record.user_text, record.reply, [*tools, answer])
+            if record.reply:
+                tools.append({"role": "assistant", "content": record.reply})
+            self.conversation.commit(record.user_text, record.reply, tools)
         else:
             self._unanswered = (record.user_text, time.perf_counter())
 
@@ -333,3 +348,10 @@ class VoiceAssistant:
             worker.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await worker
+
+
+def is_echo(heard: str, said: str) -> bool:
+    """True if most of the heard words come, in the same order, from what the assistant said."""
+    words, own = normalise(heard).split(), normalise(said).split()
+    blocks = SequenceMatcher(None, words, own, autojunk=False).get_matching_blocks()
+    return bool(words) and sum(block.size for block in blocks) >= 0.75 * len(words)

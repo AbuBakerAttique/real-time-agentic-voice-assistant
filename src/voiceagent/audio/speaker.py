@@ -51,6 +51,12 @@ class Speaker:
             self._stream = None
 
     @property
+    def is_loudspeaker(self) -> bool:
+        """True for the speakers of the computer, which its microphone hears. Other devices are
+        not recognised: a monitor with speakers looks like any other output."""
+        return "speaker" in sd.query_devices(self.device, "output")["name"].lower()
+
+    @property
     def busy(self) -> bool:
         return not self._idle.is_set()
 

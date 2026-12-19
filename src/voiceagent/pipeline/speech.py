@@ -45,6 +45,7 @@ class SpokenReplyStats:
     tts_s: list[float] = field(default_factory=list)  # synthesis time per sentence
     sentences: int = 0
     heard: str = ""  # set when the reply was cut off
+    spoken: str = ""  # all text sent to the speaker, heard or not
 
 
 async def respond_aloud(
@@ -124,6 +125,7 @@ async def respond_aloud(
             stats.tts_s.append(time.perf_counter() - t)
             stats.sentences += 1
             speaker.play(audio)
+            stats.spoken += sentence + " "
             queued.append((sentence if part_of_reply else "", len(audio)))
             if not stats.first_audio_s:
                 stats.first_audio_s = time.perf_counter() - start
@@ -155,13 +157,14 @@ async def respond_aloud(
 
 def heard_text(queued: list[tuple[str, int]], played: int) -> str:
     """The text that was played. A sentence that was cut off is cut at about the right word,
-    assuming that all its words take the same time."""
+    assuming that all its words take the same time. There is no mark for the cut, because the
+    model would see it in the history and copy it."""
     heard = []
     for text, samples in queued:
         if played < samples:
             words = text.split()
             if part := words[: int(len(words) * played / samples)]:
-                heard.append(" ".join(part) + "...")
+                heard.append(" ".join(part))
             break
         if text:
             heard.append(text)

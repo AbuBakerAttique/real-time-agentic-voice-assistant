@@ -12,7 +12,7 @@ from test_voice_approval import LevelVAD
 from voiceagent.agent.graph import Agent
 from voiceagent.llm.conversation import Conversation
 from voiceagent.memory.notes import NoteStore
-from voiceagent.pipeline.assistant import State, VoiceAssistant
+from voiceagent.pipeline.assistant import State, VoiceAssistant, is_echo
 from voiceagent.pipeline.speech import heard_text
 from voiceagent.tools import default_registry
 from voiceagent.vad.endpointer import Endpointer
@@ -124,7 +124,7 @@ async def test_speaking_stops_the_reply_and_becomes_the_next_turn(tmp_path):
         history = talk.assistant.conversation
     first, second = talk.turns
     assert first.interrupted and not first.answered
-    assert first.reply == "One two three four five. Six..."
+    assert first.reply == "One two three four five. Six"
     assert second.answered and second.user_text == "stop, why"
     assert history.turns == [("tell me", first.reply), ("stop, why", "Because.")]
     assert "Eight nine" not in str(talk.llm.prompts[1])  # never heard, so never said
@@ -197,9 +197,9 @@ async def test_finished_tool_calls_stay_in_the_history(tmp_path):
         await talk.until(lambda: talk.turns)
         messages = talk.assistant.conversation.messages_for("next")
     assert [m["role"] for m in messages] == [
-        "system", "user", "assistant", "tool", "assistant", "user",
+        "system", "user", "assistant", "tool", "user",
     ]  # fmt: skip
-    assert "17907" in messages[3]["content"] and messages[4]["content"] == "..."
+    assert "17907" in messages[3]["content"]
 
 
 async def test_speaking_over_a_question_is_no_answer_and_does_not_interrupt(tmp_path):
@@ -217,6 +217,38 @@ async def test_speaking_over_a_question_is_no_answer_and_does_not_interrupt(tmp_
     assert talk.turns[0].reply == "Okay." and talk.notes.all() == []
 
 
+async def test_hearing_itself_does_not_start_a_loop(tmp_path, caplog):
+    """What happened in the first real try-out, through the loudspeakers."""
+    heard = ["Hello?", "Hello.", "and now?"]
+    async with Talk(tmp_path, heard, ["Hello, I'm here if you need me.", "Yes."]) as talk:
+        await talk.say()
+        await talk.speaking(1)
+        await talk.say(until=lambda: talk.speaker.stopped)  # its own voice
+        await talk.until(lambda: len(talk.turns) == 2)
+        assert talk.turns[1].ignored == "the assistant's own voice"
+        assert len(talk.llm.prompts) == 1  # not answered
+        assert talk.assistant.barge_in_ms is None and "Use headphones" in caplog.text
+        talk.speaker.finish = True
+        await talk.say()  # the conversation goes on, without interrupting
+        await talk.until(lambda: len(talk.turns) == 3)
+    assert talk.turns[2].answered
+
+
+@pytest.mark.parametrize(
+    ("heard", "said", "expected"),
+    [
+        ("Hello.", "Hello, I'm here if you need me.", True),
+        ("here if you need", "Hello, I'm here if you need me.", True),
+        ("Stop, why is that?", "Berlin is the capital of Germany.", False),
+        ("why is Berlin big", "Berlin is the capital of Germany.", False),
+        ("Hello.", "", False),
+        ("", "Hello.", False),
+    ],
+)
+def test_is_echo(heard, said, expected):
+    assert is_echo(heard, said) is expected
+
+
 async def test_stopping_the_program_while_interrupting(tmp_path):
     async with Talk(tmp_path, ["tell me", "more"], [THREE]) as talk:
         await talk.say()
@@ -229,7 +261,7 @@ async def test_stopping_the_program_while_interrupting(tmp_path):
     ("played", "expected"),
     [
         (0, ""),
-        (49, "One..."),
+        (49, "One"),
         (100, "One two."),
         (120, "One two."),  # inside the question, which is not part of the reply
         (200, "One two. Three"),
