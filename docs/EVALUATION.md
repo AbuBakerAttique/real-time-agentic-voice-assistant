@@ -137,6 +137,10 @@ Training: the same settings as v1 with 500 steps ([v2.yaml](../configs/train/v2.
 - **The detailed prompt** was chosen from eight versions on 150 training examples and confirmed on 74 validation examples (63.5% with the old prompt, 87.8% with the new one). It was not changed after the test run.
 - **Repeatability.** A second run on the validation examples gave 148 of 148 identical answers. The test run itself was done once.
 
+## Re-run with the Phase 11 agent
+
+The agent changed in Phase 11 (new approval steps, more tools that are off by default). With the same five tools, conditions D and E were run again on test set 2 (2026-12-19). All 320 answers and tool calls are identical to the earlier ones, so the results above still hold: 80.6% for the original model, 89.4% for v2. This does not measure the newer tools.
+
 ## Check for lost abilities
 
 Fine-tuning can damage abilities that it was not meant to change. [retention.py](../ml/evaluation/retention.py) compares the original model and v2 on two public question sets with an MIT licence: 1,140 questions from [MMLU](https://huggingface.co/datasets/cais/mmlu) (20 from each of 57 subjects) and 200 from [GSM8K](https://huggingface.co/datasets/openai/gsm8k). The questions, the prompts and the limits were fixed before any model was run. An ability counts as kept if we can be 95% sure that v2 lost less than 3 points on MMLU, or 10 points on GSM8K, which has fewer questions.

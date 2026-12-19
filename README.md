@@ -32,7 +32,9 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Second fine-tuned model ([results](docs/EVALUATION.md#second-fine-tuned-model-v2)): 89.4% correct on 160 new questions, original 80.6% | ✅ Done |
 | Check of general knowledge (v2 lost about 1.7 points on MMLU, none on GSM8K) | ✅ Done |
 | Speed of v2 in the assistant and final report | ⬜ Planned |
-| MCP, memory and RAG, barge-in interruption | ⬜ Planned |
+| Project tools with approval, Docker test box, MCP server and client, prompt injection tests ([design](docs/ARCHITECTURE.md)) | ✅ Done |
+| Memory and document search | 🔄 In progress |
+| Barge-in interruption | 🔄 In progress |
 | Web interface | ⬜ Planned |
 
 The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
