@@ -25,6 +25,8 @@ SILENCE = bytes(1024)
 
 
 class Server:
+    pages = ()
+
     def __init__(self, heard, replies):
         self.llm = ScriptedLLM(*replies)
         self.stt = FakeSTT(heard)
@@ -52,7 +54,7 @@ class Server:
         listener = socket.socket()
         listener.bind(("127.0.0.1", 0))
         self.port = listener.getsockname()[1]
-        app = create_app(self.port, self.make_assistant, LevelVAD(), Endpointer)
+        app = create_app(self.port, self.make_assistant, LevelVAD(), Endpointer, self.pages)
         self.server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
         self.task = asyncio.create_task(self.server.serve(sockets=[listener]))
         while not self.server.started:  # noqa: ASYNC110

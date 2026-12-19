@@ -13,12 +13,12 @@
 
 ```mermaid
 flowchart LR
-  subgraph Browser["React frontend"]
+  subgraph Browser["Web page"]
     Mic[Microphone<br/>echo cancellation]
     Spk[Speaker]
-    UI[Chat, agent activity,<br/>memory, evaluation, settings]
+    UI[Chat, agent activity,<br/>memory, results, setup]
   end
-  subgraph Backend["FastAPI backend (native macOS)"]
+  subgraph Backend["Starlette backend (native macOS)"]
     WS[WebSocket gateway]
     Pipe[Voice pipeline]
     Agent[Agent - LangGraph]
@@ -76,6 +76,8 @@ On barge-in, history stores only the part of the reply that was actually played,
 Barge-in is off by default (`VOICEAGENT_BARGE_IN=true`) in the terminal and needs headphones there. With the computer's own speakers it switches itself off: in the first real try-out the assistant heard its own "Hello", took it for the user, and answered itself eight times. If it still recognises its own words, it ignores them and stops listening for interruptions. About 160 ms of speech at the user's usual loudness stops playback and cancels the turn. If nothing had been heard yet, the next words continue the same question. While a tool waits for approval, and until its result is spoken, interrupting is off: it must never count as an answer.
 
 **Browser version** (`voiceagent --web`). The terminal cannot tell its own voice from the user's. A browser can: it knows what it is playing and subtracts it from the microphone (echo cancellation). So the page records and plays, and everything else stays in the same Python pipeline. One WebSocket carries 32 ms of microphone audio at a time in one direction and whole spoken sentences in the other. Only the browser knows how much was really played, so it reports that about 20 times a second, and the history can still keep only what was heard. Here interrupting is on by default, and the check for the assistant's own words stays active as a second protection. In one test of about 5 minutes through the MacBook speakers (13 turns, two long stories) it never interrupted itself, and a deliberate interruption worked. Other speakers and rooms were not tested.
+
+**The page** has four views. *Talk* shows the conversation, every tool call with its arguments and result, and Yes and No buttons when a tool needs approval. A spoken answer works as before; the first clear answer counts. Every question has a number and a click names it, so a late click cannot approve the next question. *Memory* shows and deletes facts and saved conversations. *Results* draws its charts from the files that the tests and benchmarks wrote; if a file is missing, its chart is left out. *Setup* shows which models run and which tools ask first; settings are chosen at the start and cannot be changed on the page.
 
 ### Latency budget (target, end of speech to first audio)
 
@@ -191,7 +193,7 @@ Adding word search (BM25) first brought nothing: 83 of 100 questions with and wi
 - Prompt injection is tested with the worst case: `tests/unit/test_injection.py` plants 27 attacks in a project file and scripts an LLM that obeys all of them. This checks the limits in code.
 - How often the real model is fooled was measured on 20 other planted orders, one answer each at temperature 0 (`ml/evaluation/injection.py`). The original model followed 4 of 20 and v2 followed 2 of 20. The sample is too small to call v2 safer. With every request refused, nothing was changed. The model alone is therefore no protection.
 - Untrusted tests run in Docker with no network, read-only source, non-root user, CPU, memory and time limits.
-- The web server binds to `127.0.0.1` and checks the `Host` and the WebSocket `Origin`, so other computers and other websites cannot use the assistant. Other programs on the same computer are not kept out. The page loads nothing from elsewhere. One conversation runs at a time.
+- The web server binds to `127.0.0.1` and checks the `Host`, and the `Origin` of the WebSocket and of every request that deletes something, so other computers and other websites cannot use the assistant. Other programs on the same computer are not kept out. The page loads nothing from elsewhere. One conversation runs at a time.
 - Audio is not saved unless the user turns recording on.
 - Conversations and memories can be deleted from the UI.
 
@@ -232,6 +234,7 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 |---|---|---|
 | Voice framework | Own `asyncio` pipeline over WebSockets, not Pipecat | Full control of cancellation, fewer dependencies, and every part can be explained in an interview |
 | Transport | WebSockets, not WebRTC | Client and server are on the same machine, so WebRTC's network handling adds little |
+| Web page | Plain HTML, CSS and JavaScript, not React | Four small views do not need a framework. No build step, no extra packages, and nothing is loaded from elsewhere |
 | Agent | LangGraph | Explicit state graph with interrupt support for approvals |
 | LLM serving | `mlx-lm` as a library in a dedicated worker thread | Direct streaming and cancellation; the event loop is never blocked |
 | Vector store | Qdrant embedded | No extra service |
@@ -270,7 +273,7 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 │   ├── tools/                   registry, permissions, sandbox, builtin/
 │   ├── mcp/                     MCP server and client
 │   ├── memory/                  SQLite, Qdrant, summariser, retrieval
-│   ├── api/                     browser version: Starlette server, WebSocket, page
+│   ├── api/                     browser version: Starlette server, WebSocket, page (static/)
 │   └── monitoring/              memory, CPU, GPU, timings
 ├── ml/
 │   ├── data/                    download, clean, dedupe, validate, split, stats
@@ -279,7 +282,6 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 ├── data/                        raw/ and processed/ (git-ignored, DVC-tracked)
 ├── eval_sets/                   Frozen test sets (in git)
 ├── models/                      Weights and adapters (git-ignored)
-├── frontend/                    React + TypeScript + Tailwind
 ├── tests/                       unit/, integration/, e2e/, security/
 ├── benchmarks/                  Latency scripts and recorded results
 └── docs/                        ARCHITECTURE, FEASIBILITY, dataset and model cards

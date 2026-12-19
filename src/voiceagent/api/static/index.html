@@ -10,11 +10,39 @@
   <body>
     <header>
       <h1>Voice assistant</h1>
-      <p id="state" role="status">Not connected</p>
-      <button id="toggle">Start</button>
+      <nav>
+        <a href="#talk">Talk</a>
+        <a href="#memory">Memory</a>
+        <a href="#results">Results</a>
+        <a href="#setup">Setup</a>
+      </nav>
     </header>
-    <main id="talk" aria-live="polite"></main>
+    <main>
+      <section id="talk">
+        <div id="transcript" aria-live="polite">
+          <div id="welcome">
+            <h2>Press Start and talk</h2>
+            <p>For example:</p>
+            <ul>
+              <li>What time is it?</li>
+              <li>What is eighteen percent of two hundred and forty?</li>
+              <li>Save a note to call Sam on Monday.</li>
+            </ul>
+            <p>You can interrupt it by speaking.</p>
+          </div>
+        </div>
+        <div id="controls">
+          <span id="light"></span>
+          <p id="state" role="status">Not connected</p>
+          <button id="toggle" class="main">Start</button>
+        </div>
+      </section>
+      <section id="memory" hidden></section>
+      <section id="results" hidden></section>
+      <section id="setup" hidden></section>
+    </main>
     <footer>Everything runs on this computer. Audio is not saved.</footer>
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/views.js"></script>
   </body>
 </html>

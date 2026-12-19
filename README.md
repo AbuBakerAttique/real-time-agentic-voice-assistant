@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. You can interrupt it by speaking. A simple browser page exists; the full web interface is not built yet. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. You can interrupt it by speaking. A web interface shows the conversation, the tool calls, the memory and the measured results. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -35,7 +35,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Project tools with approval, Docker test box, MCP server and client, prompt injection tests ([design](docs/ARCHITECTURE.md)) | ✅ Done |
 | Memory and document search (optional, `VOICEAGENT_ALL_TOOLS=true`) | ✅ Done |
 | Barge-in interruption (always on in the browser version, optional in the terminal) | ✅ Done |
-| Web interface | ⬜ Planned |
+| Web interface: conversation, tool calls, approval by voice or button, memory, results | ✅ Done |
 
 The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
@@ -95,11 +95,11 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; so is interruption, there is a simple browser page, and the full web interface is not built.
+This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; so are interruption and the web interface.
 
 ```mermaid
 flowchart LR
-  subgraph Browser["Web interface (React)"]
+  subgraph Browser["Web interface"]
     Mic([Microphone])
     Spk([Speaker])
   end
@@ -227,7 +227,8 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 ## Tech stack
 
 **In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, Qdrant, MCP, Starlette, Docker (test box only), MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA fine-tuning with our own training loop, ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-**Planned:** MLflow, React, TypeScript.
+The web page is plain HTML, CSS and JavaScript without a framework.
+**Planned:** MLflow.
 practice update
 ## Privacy
 

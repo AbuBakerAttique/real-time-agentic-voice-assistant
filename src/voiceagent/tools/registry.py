@@ -84,6 +84,9 @@ class ToolRegistry:
             if self._tools[name].permission is not Permission.FORBIDDEN
         ]
 
+    def permissions(self) -> dict[str, Permission]:
+        return {name: self._tools[name].permission for name in sorted(self._tools)}
+
     def validate(self, name: str, arguments: dict) -> BaseModel:
         """Check arguments without running the tool. Raises KeyError or ValidationError."""
         return self._tools[name].Input.model_validate(arguments)

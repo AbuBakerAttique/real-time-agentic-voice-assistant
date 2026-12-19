@@ -7,8 +7,8 @@ from pathlib import Path
 from voiceagent.core.settings import PROJECT_ROOT, Settings
 from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT, with_memory
 from voiceagent.llm.tool_calls import ToolCall
-from voiceagent.memory.facts import FactStore
-from voiceagent.memory.history import HistoryStore
+from voiceagent.memory.facts import Fact, FactStore
+from voiceagent.memory.history import HistoryStore, Turn
 from voiceagent.memory.index import Index, Memory
 from voiceagent.tools import DATABASE, default_registry, full_registry
 from voiceagent.tools.builtin.memory_tools import Forget, Recall, Remember
@@ -99,6 +99,27 @@ class Toolbox:
             self._history.add(self._conversation, user, reply)
         except Exception:
             log.exception("The turn could not be saved")
+
+    # For the memory page. They read files, so call them on a thread.
+
+    def facts(self) -> list[Fact]:
+        return self._memory.all() if self._memory else []
+
+    def forget(self, fact_id: int) -> bool:
+        deleted = self._memory is not None and self._memory.forget(fact_id)
+        if deleted:
+            self._on_change()
+        return deleted
+
+    def turns(self) -> list[Turn]:
+        return self._history.turns() if self._history else []
+
+    def delete_conversation(self, number: int) -> bool:
+        if self._history is None:
+            return False
+        if number == self._conversation:
+            self._conversation = None  # what is said from now on is a new one
+        return self._history.delete(number) > 0
 
     def close(self) -> None:
         if self._index is not None:

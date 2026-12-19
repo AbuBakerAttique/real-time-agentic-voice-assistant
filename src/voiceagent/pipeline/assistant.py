@@ -17,6 +17,8 @@ keeps only the part of the reply that was played. While a tool waits for a yes o
 its result is spoken, interrupting is off: an interruption must never look like an answer, and
 an approved action must not be lost from the history.
 
+A page can also show buttons for the question and pass the click to `answer`.
+
 Every stage can fail: the model runs out of memory, the audio device disappears, a
 bug. A failure is logged with its stage name, the turn is dropped (the conversation
 history is unchanged) and the assistant returns to LISTENING. It never exits because
@@ -92,6 +94,8 @@ class VoiceAssistant:
         on_state: Callable[[State], None] | None = None,
         on_text: Callable[[str, str], None] | None = None,  # (who, text)
         on_turn: Callable[[TurnRecord], None] | None = None,
+        # (number, text, answer), with None while the answer is open
+        on_question: Callable[[int, str, bool | None], None] | None = None,
     ):
         self.stt = stt
         self.llm = llm
@@ -105,10 +109,13 @@ class VoiceAssistant:
         self._on_state = on_state
         self._on_text = on_text or (lambda who, text: None)
         self._on_turn = on_turn or (lambda record: None)
+        self._on_question = on_question or (lambda number, text, answer: None)
         self.state = State.LISTENING
         self.turns: list[TurnRecord] = []
         self._answer_audio: asyncio.Future[Utterance] | None = None  # set while CONFIRMING
         self._clear_hearing: Callable[[], None] = lambda: None  # set by run()
+        self._questions = 0
+        self._click: asyncio.Future[bool] | None = None  # set while a question is open
         self._turn: asyncio.Task | None = None
         self._interrupted = False
         self._asking = False  # a question for approval is being spoken or answered
@@ -246,11 +253,32 @@ class VoiceAssistant:
             self._unanswered = (record.user_text, time.perf_counter())
 
     async def _confirm(self, question: str) -> bool:
-        """Listen for yes or no. The question has just been spoken. Silence means no."""
+        """Wait for a spoken or clicked yes or no. The question has just been spoken."""
+        self._questions += 1
+        number, approved = self._questions, False
+        self._click = asyncio.get_running_loop().create_future()
+        voice = asyncio.create_task(self._hear_consent())
+        self._on_question(number, question, None)
         try:
-            return await self._hear_consent()
+            done, _ = await asyncio.wait([voice, self._click], return_when=asyncio.FIRST_COMPLETED)
+            # Both in the same moment: only two yeses are a yes.
+            approved = all([answer.result() for answer in done])
+            if voice not in done and self.speaker.busy:
+                self.speaker.stop()  # it was repeating the question
+            return approved
         finally:
+            self._click = None
+            voice.cancel()
+            await asyncio.wait([voice])
+            self._clear_hearing()  # a "yes" that was being said is not the next turn
+            self._set_state(State.THINKING)
             self._asking = False
+            self._on_question(number, question, approved)
+
+    def answer(self, number: int, yes: bool) -> None:
+        """A click. A late one must not answer the next question, so it names its question."""
+        if self._click is not None and not self._click.done() and number == self._questions:
+            self._click.set_result(yes is True)
 
     async def _hear_consent(self) -> bool:
         for last_try in (False, True):

@@ -1,30 +1,101 @@
+import { make } from "/page.js";
+
 const MIC_RATE = 16000;
 const button = document.getElementById("toggle");
 const state = document.getElementById("state");
-const talk = document.getElementById("talk");
+const light = document.getElementById("light");
+const transcript = document.getElementById("transcript");
 const STATES = {
   listening: "Listening…",
   thinking: "Thinking…",
   speaking: "Speaking…",
-  confirming: "Say yes or no…",
+  confirming: "Say yes or no, or click…",
 };
 
 let session = null; // what has to be closed again
+const questions = new Map(); // number -> its card
 
-// textContent, never innerHTML: replies can contain text from files and other programs.
-function show(kind, text, tag = "p") {
-  const line = document.createElement(tag);
-  line.className = kind;
-  line.textContent = text;
-  talk.append(line);
-  line.scrollIntoView({ block: "end" });
+function setState(text, name = "off") {
+  state.textContent = text;
+  light.className = name;
+}
+
+function show(element) {
+  document.getElementById("welcome")?.remove();
+  transcript.append(element);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function showText(who, text) {
+  const last = transcript.lastElementChild;
+  if (who === "assistant" && last?.classList.contains("assistant")) last.append(` ${text}`);
+  else show(make("p", { class: `bubble ${who}` }, text));
+}
+
+function showTool({ name, arguments: given, status, result }) {
+  const ok = status === "ok";
+  const inputs = Object.entries(given).map(([key, value]) => `${key}: ${asText(value)}`);
+  show(
+    make(
+      "details",
+      { class: "card tool" },
+      make(
+        "summary",
+        {},
+        make("strong", {}, name),
+        make("span", { class: "inputs" }, inputs.join(", ")),
+        make("span", { class: ok ? "good" : "bad" }, ok ? "✓ done" : `✗ ${status.replaceAll("_", " ")}`),
+      ),
+      make("pre", {}, asText(result)),
+    ),
+  );
+}
+
+const asText = (value) => (typeof value === "string" ? value : JSON.stringify(value, null, 2));
+
+function showQuestion({ number, text, answer }, socket) {
+  const earlier = questions.get(number);
+  if (earlier) {
+    earlier.querySelector(".choice").replaceWith(
+      make("p", { class: answer ? "good" : "bad" }, answer ? "✓ You approved this" : "✗ Not approved"),
+    );
+    questions.delete(number);
+    return;
+  }
+  const reply = (yes) => () => {
+    card.querySelectorAll("button").forEach((item) => (item.disabled = true));
+    send(socket, JSON.stringify({ type: "answer", number, yes }));
+  };
+  const card = make(
+    "div",
+    { class: "card question" },
+    make("p", {}, make("strong", {}, "Needs your permission")),
+    make("p", {}, text),
+    make(
+      "div",
+      { class: "choice" },
+      make("button", { class: "main", onclick: reply(true) }, "Yes"),
+      make("button", { onclick: reply(false) }, "No"),
+    ),
+  );
+  questions.set(number, card);
+  show(card);
+}
+
+function showMessage(message, socket) {
+  if (message.type === "state") setState(STATES[message.state], message.state);
+  else if (message.type === "text") showText(message.who, message.text);
+  else if (message.type === "tool") showTool(message);
+  else if (message.type === "question") showQuestion(message, socket);
+  else if (message.type === "details") show(make("pre", { class: "card" }, message.text));
+  else show(make("p", { class: "note" }, message.text));
 }
 
 async function start() {
   const open = { contexts: [] };
   session = open;
   button.textContent = "Stop";
-  state.textContent = "Connecting…";
+  setState("Connecting…");
   try {
     // The browser removes the assistant's own voice from the microphone. Automatic volume is
     // off, because the server tells the user from background voices by their loudness.
@@ -32,7 +103,7 @@ async function start() {
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
     });
     const echo = open.stream.getAudioTracks()[0].getSettings().echoCancellation;
-    if (!echo) show("note", "This browser does not cancel echo. Please use headphones.");
+    if (!echo) showMessage({ type: "note", text: "This browser does not cancel echo. Please use headphones." });
     const socket = new WebSocket(`ws://${location.host}/ws`);
     open.socket = socket;
     socket.binaryType = "arraybuffer";
@@ -63,15 +134,13 @@ async function start() {
       if (data instanceof ArrayBuffer) return player.port.postMessage(data, [data]);
       const message = JSON.parse(data);
       if (message.type === "stop") player.port.postMessage("stop");
-      else if (message.type === "state") state.textContent = STATES[message.state];
-      else if (message.type === "details") show("details", message.text, "pre");
-      else show(message.type === "note" ? "note" : message.who, message.text);
+      else showMessage(message, socket);
     };
 
     const recorder = new AudioWorkletNode(listen, "recorder", { numberOfOutputs: 0 });
     recorder.port.onmessage = ({ data }) => send(socket, data);
     listen.createMediaStreamSource(open.stream).connect(recorder);
-    state.textContent = STATES.listening;
+    setState(STATES.listening, "listening");
   } catch (error) {
     stop(open, error.message);
   }
@@ -88,7 +157,9 @@ function stop(open, message) {
   if (session !== open) return;
   session = null;
   button.textContent = "Start";
-  state.textContent = message;
+  setState(message);
+  questions.forEach((card) => card.querySelector(".choice").replaceWith(make("p", { class: "note" }, "Not answered")));
+  questions.clear();
 }
 
 button.onclick = () => (session ? stop(session, "Stopped") : start());

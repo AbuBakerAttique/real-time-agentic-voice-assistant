@@ -16,6 +16,7 @@ import statistics
 import warnings
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from typing import Any
 
 from voiceagent.core.settings import PROJECT_ROOT, Settings, enforce_offline
@@ -134,15 +135,23 @@ class Parts:
     tts: Any
     vad: Any
 
-    def assistant(self, speaker, barge_in: bool, print_: Callable[[str], None], **callbacks):
-        """A new conversation. `print_` shows tool calls, questions and what went wrong."""
+    def assistant(
+        self,
+        speaker,
+        barge_in: bool,
+        on_tool: Callable,  # gets the call and its result
+        on_details: Callable[[str], None],  # gets what must be seen before saying yes
+        on_note: Callable[[str], None],  # gets times and what went wrong
+        **callbacks,
+    ):
+        """A new conversation."""
         from voiceagent.llm.conversation import Conversation
         from voiceagent.llm.summary import update_summary
         from voiceagent.pipeline.assistant import VoiceAssistant
         from voiceagent.vad.loudness import LoudnessGate
 
         settings, toolbox = self.settings, self.toolbox
-        agent = self.agent(print_)
+        agent = self.agent(on_tool, on_details)
         conversation = Conversation(toolbox.system_prompt(), max_turns=settings.history_turns)
 
         def update_prompt() -> None:
@@ -157,7 +166,7 @@ class Parts:
         def finished(turn) -> None:
             if turn.answered or (turn.interrupted and turn.reply):
                 toolbox.save_turn(turn.user_text, turn.reply)
-            print_(describe(turn, remembering=len(conversation.turns)))
+            on_note(describe(turn, remembering=len(conversation.turns)))
 
         return VoiceAssistant(
             self.stt,
@@ -172,18 +181,30 @@ class Parts:
             **callbacks,
         )
 
-    def agent(self, print_: Callable[[str], None]):
+    def agent(self, on_tool: Callable, on_details: Callable[[str], None]):
         from voiceagent.agent.graph import Agent
 
         return Agent(
             self.llm,
             self.toolbox.registry,
-            on_tool=lambda call, result: print_(
-                f"  [{call.name} {call.arguments}: {result.status}]"
-            ),
-            on_details=print_,
+            on_tool=on_tool,
+            on_details=on_details,
             fallback_call=self.toolbox.fallback_call,
         )
+
+    def setup(self) -> dict:
+        """What is running, for the web page."""
+        settings = self.settings
+        adapter = settings.llm_adapter
+        return {
+            "models": {
+                "Language model": settings.llm_model,
+                "Fine-tuning": "/".join(adapter.parts[-2:]) if adapter else "off (original model)",
+                "Speech recognition": settings.stt_model,
+                "Voice": f"{settings.tts_model}, {settings.tts_voice}",
+            },
+            "tools": self.toolbox.registry.permissions(),
+        }
 
     def endpointer(self):
         from voiceagent.vad.endpointer import Endpointer
@@ -253,7 +274,11 @@ async def talk_in_terminal(parts: Parts) -> None:
         assistant = parts.assistant(
             speaker,
             barge_in,
-            print,
+            on_tool=lambda call, result: print(
+                f"  [{call.name} {call.arguments}: {result.status}]"
+            ),
+            on_details=print,
+            on_note=print,
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=lambda who, text: print(f"  {who:>9}: {text}"),
         )
@@ -264,22 +289,49 @@ async def talk_in_terminal(parts: Parts) -> None:
             print_summary(assistant.turns)
 
 
-async def talk_in_browser(parts: Parts) -> None:
-    from voiceagent.api.server import create_app, serve
+def browser_assistant(parts: Parts, speaker, send: Callable[[dict], None]):
+    """A conversation that is shown on the page. `static/app.js` handles these messages."""
+    send({"type": "hello", "rate": parts.tts.sample_rate})
 
-    def make_assistant(speaker, send):
-        send({"type": "hello", "rate": parts.tts.sample_rate})
-        return parts.assistant(
-            speaker,
-            True,  # the browser removes the assistant's own voice from the microphone
-            lambda text: send({"type": "details", "text": text.strip()}),
-            on_state=lambda state: send({"type": "state", "state": str(state)}),
-            on_text=lambda who, text: send({"type": "text", "who": who, "text": text}),
+    def show_tool(call, result) -> None:
+        send(
+            {
+                "type": "tool",
+                "name": call.name,
+                "arguments": call.arguments,
+                "status": str(result.status),
+                "result": result.output if result.ok else result.error,
+            }
         )
 
+    return parts.assistant(
+        speaker,
+        True,  # the browser removes the assistant's own voice from the microphone
+        on_tool=show_tool,
+        on_details=lambda text: send({"type": "details", "text": text.strip()}),
+        on_note=lambda text: send({"type": "note", "text": text.strip(" ()[]")}),
+        on_state=lambda state: send({"type": "state", "state": str(state)}),
+        on_text=lambda who, text: send({"type": "text", "who": who, "text": text}),
+        on_question=lambda number, text, answer: send(
+            {"type": "question", "number": number, "text": text, "answer": answer}
+        ),
+    )
+
+
+async def talk_in_browser(parts: Parts) -> None:
+    from voiceagent.api.pages import pages
+    from voiceagent.api.server import create_app, serve
+
     port = parts.settings.web_port
+    app = create_app(
+        port,
+        partial(browser_assistant, parts),
+        parts.vad,
+        parts.endpointer,
+        pages(parts.toolbox, parts.setup()),
+    )
     print(f"Ready. Open http://127.0.0.1:{port} in Chrome. Ctrl+C to stop.")
-    await serve(create_app(port, make_assistant, parts.vad, parts.endpointer), port)
+    await serve(app, port)
 
 
 def main() -> None:

@@ -191,7 +191,7 @@ Effort assumes part-time work and is a rough estimate.
 **Accept when:**
 - A full conversation with approval and interruption works in the browser.
 - Every chart reads real results from the backend; empty state when there are none.
-- Type check and build pass.
+- No framework, so there is no type check or build (changed 2026-12-19). Instead, the server side is covered by tests, and the page was checked in Chrome with the real models.
 
 ### Phase 15: MLOps, testing, documentation
 **Build:** CI, DVC with a local remote, end-to-end tests, full documentation, screenshots, demo video.
