@@ -1,1 +1,1 @@
-"""Model Context Protocol: share our tools with other programs on this computer."""
+"""Model Context Protocol: share tools with other programs on this computer."""

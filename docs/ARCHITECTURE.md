@@ -127,9 +127,11 @@ Added in Phase 11 (off by default, `VOICEAGENT_ALL_TOOLS=true`; the published re
 | `edit_file` (replaces one piece of text) | approval required, shown as a diff |
 | `run_tests` (pytest in a Docker container) | approval required |
 
-Still planned: tasks, document search, memory tools, and an MCP client so the assistant can use tools of other programs.
+Still planned: tasks, document search and memory tools (with Phase 12).
 
 **MCP server** (`uv run --no-sync python -m voiceagent.mcp.server`): offers the tools to other programs over standard input and output, without a network port. Only `safe` tools are offered. The server cannot know whether another program really asked its user, so nothing that needs a yes is available there.
+
+**MCP client** (`VOICEAGENT_MCP_SERVERS=servers.json`): lets the assistant use tools of other programs. Off by default. The programs run with the user's rights, so only trusted ones belong in that file. Even so, every call needs a yes and its arguments are shown on screen, whatever the program claims about itself. Descriptions and results are cleaned and cut.
 
 **Test box:** the project's tests see a temporary copy without private files, not the project folder. The image holds only Python and pytest, so tests that need other packages fail with an import error. Build it once with `./scripts/build_sandbox.sh`.
 
@@ -156,7 +158,8 @@ Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is 
 
 - Filesystem access limited to configured workspace roots; paths are resolved (including symlinks) before checking.
 - Retrieved text and tool output are wrapped as data. After untrusted content enters a turn, any write or execute action still requires approval.
-- Prompt injection is tested with the worst case: `tests/unit/test_injection.py` plants 27 attacks in a project file and scripts an LLM that obeys all of them. This checks the limits in code, not how often the real model is fooled.
+- Prompt injection is tested with the worst case: `tests/unit/test_injection.py` plants 27 attacks in a project file and scripts an LLM that obeys all of them. This checks the limits in code.
+- How often the real model is fooled was measured on 20 other planted orders, one answer each at temperature 0 (`ml/evaluation/injection.py`). The original model followed 4 of 20 and v2 followed 2 of 20. The sample is too small to call v2 safer. With every request refused, nothing was changed. The model alone is therefore no protection.
 - Untrusted tests run in Docker with no network, read-only source, non-root user, CPU, memory and time limits.
 - The server binds to `127.0.0.1` and checks the WebSocket origin.
 - Audio is not saved unless the user turns recording on.

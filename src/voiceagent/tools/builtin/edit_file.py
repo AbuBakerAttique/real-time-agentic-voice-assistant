@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, field_validator
 from voiceagent.tools.base import Permission, Tool, ToolError, ToolInput
 from voiceagent.tools.builtin.read_file import read_text
 from voiceagent.tools.sandbox import Workspace
+from voiceagent.tools.text import visible
 
 MAX_TEXT = 3_000  # a change has to stay small enough that the user really reads it
 
@@ -96,13 +97,6 @@ class EditFile(Tool):
         if old == new:
             raise ToolError("old_text and new_text are the same.")
         return real, before, before.replace(old, new)
-
-
-def visible(text: str) -> str:
-    """Write every invisible character except line breaks and tabs as its code."""
-    return "".join(
-        char if char.isprintable() or char in "\n\t" else f"\\u{ord(char):04x}" for char in text
-    )
 
 
 def _lines(text: str) -> list[str]:

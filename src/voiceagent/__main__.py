@@ -103,6 +103,14 @@ def print_summary(turns) -> None:
 
 
 async def run(args) -> None:
+    from voiceagent.mcp.client import external_tools
+
+    settings = Settings()
+    async with external_tools(settings.mcp_servers) as external:
+        await converse(args, settings, external)
+
+
+async def converse(args, settings: Settings, external: list) -> None:
     from voiceagent.agent.graph import Agent
     from voiceagent.audio.microphone import Microphone
     from voiceagent.audio.speaker import Speaker
@@ -118,15 +126,17 @@ async def run(args) -> None:
     from voiceagent.vad.loudness import LoudnessGate
     from voiceagent.vad.silero import SileroVAD
 
-    settings = Settings()
     system_prompt = FULL_AGENT_SYSTEM_PROMPT if settings.all_tools else AGENT_SYSTEM_PROMPT
     print("Loading models...")
     stt = await run_mlx(load_stt, settings)
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
+    registry = full_registry() if settings.all_tools else default_registry()
+    for tool in external:
+        registry.register(tool)
     agent = Agent(
         llm,
-        full_registry() if settings.all_tools else default_registry(),
+        registry,
         on_tool=lambda call, result: print(f"  [{call.name} {call.arguments}: {result.status}]"),
         on_details=print,
     )
