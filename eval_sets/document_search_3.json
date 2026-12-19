@@ -1,0 +1,520 @@
+{
+ "about": "The final check of the document search, written by the AI coding assistant after the settings were chosen on the first two sets and before any search was run on it. Finding any one of the sections counts. Not reviewed by the owner.",
+ "documents_at_commit": "f71e4b4",
+ "questions": [
+  {
+   "question": "How many GPU cores does my computer have?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine"
+    }
+   ]
+  },
+  {
+   "question": "Which version of macOS is installed?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine"
+    }
+   ]
+  },
+  {
+   "question": "What do we need Node for?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine > Tools"
+    }
+   ]
+  },
+  {
+   "question": "What are the problems with training Qwen 3.5 on MLX?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Conversational LLM"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Selection check"
+    }
+   ]
+  },
+  {
+   "question": "What is the licence of the Whisper model?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Other models"
+    },
+    {
+     "path": "README.md",
+     "heading": "Models"
+    }
+   ]
+  },
+  {
+   "question": "What does pseudo-streaming mean here?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Streaming support"
+    }
+   ]
+  },
+  {
+   "question": "Why was the Hermes dataset not used?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "3. Datasets"
+    }
+   ]
+  },
+  {
+   "question": "How much memory do the LLM weights take?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Running the assistant"
+    }
+   ]
+  },
+  {
+   "question": "How big will the Docker images be?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "5. Storage estimate"
+    }
+   ]
+  },
+  {
+   "question": "Is there a free alternative to Docker Desktop?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "7. Zero-cost"
+    }
+   ]
+  },
+  {
+   "question": "Is GitHub Actions free for us?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "7. Zero-cost"
+    }
+   ]
+  },
+  {
+   "question": "Is the whole project possible on this machine?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "(top)"
+    }
+   ]
+  },
+  {
+   "question": "How many spoken questions were used to measure the delay?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "1. End-to-end latency"
+    }
+   ]
+  },
+  {
+   "question": "What is the slowest reply when tools are used?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "With tools"
+    },
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "(top)"
+    },
+    {
+     "path": "README.md",
+     "heading": "Measurements"
+    }
+   ]
+  },
+  {
+   "question": "How much faster is the first token with the cache?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "2. LLM: reusing"
+    },
+    {
+     "path": "README.md",
+     "heading": "Measurements"
+    }
+   ]
+  },
+  {
+   "question": "Why can a reply be worded differently with the cache?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "2. LLM: reusing"
+    }
+   ]
+  },
+  {
+   "question": "What does WER mean?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "4. Speech recognition"
+    }
+   ]
+  },
+  {
+   "question": "Was Parakeet trained on the same recordings as our test?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "4. Speech recognition"
+    }
+   ]
+  },
+  {
+   "question": "How many false replies were there in cafeteria noise?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "Replies to background voices"
+    }
+   ]
+  },
+  {
+   "question": "Should the laptop be plugged in for the benchmarks?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "6. Repeat the measurements"
+    }
+   ]
+  },
+  {
+   "question": "Which two changes came out of the measurements?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "(top)"
+    }
+   ]
+  },
+  {
+   "question": "Can I swap the speech model for another one?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "1. Design principles"
+    }
+   ]
+  },
+  {
+   "question": "Which permission levels exist?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "Is there a shell tool?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "Why did version two not open files at first?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "Where are project documents stored for searching?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "6. Memory and RAG"
+    }
+   ]
+  },
+  {
+   "question": "Is my voice recorded and saved?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "7. Security model"
+    },
+    {
+     "path": "README.md",
+     "heading": "Privacy"
+    }
+   ]
+  },
+  {
+   "question": "Which address does the server listen on?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "7. Security model"
+    }
+   ]
+  },
+  {
+   "question": "What is the difference between condition D and condition E?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "8. Experiment design"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Method"
+    }
+   ]
+  },
+  {
+   "question": "How is argument correctness checked?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "8. Experiment design"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Format"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Method"
+    }
+   ]
+  },
+  {
+   "question": "Why was LangGraph chosen?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "9. Technology decisions"
+    }
+   ]
+  },
+  {
+   "question": "Where will the FastAPI routes go?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "10. Folder structure"
+    }
+   ]
+  },
+  {
+   "question": "What does When2Call add to the training data?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Sources"
+    }
+   ]
+  },
+  {
+   "question": "How many examples were removed for being too close to the test set?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Checks"
+    },
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Version 2"
+    }
+   ]
+  },
+  {
+   "question": "Who reviewed the training examples?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "(top)"
+    },
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Version 2"
+    }
+   ]
+  },
+  {
+   "question": "How are the calculations in our own examples made correct?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "How our own examples are made"
+    }
+   ]
+  },
+  {
+   "question": "Why did we need a second version of the training data?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Version 2"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "First fine-tuned model"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Second set"
+    }
+   ]
+  },
+  {
+   "question": "Which learning rate was used for training?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "First fine-tuned model"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Second fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "How often does version one use a tool when one is needed?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "First fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "Which categories got worse with version two?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Second fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "What is the p value for the general knowledge loss?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Check for lost abilities"
+    }
+   ]
+  },
+  {
+   "question": "Did the new agent change the test results?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Re-run with"
+    }
+   ]
+  },
+  {
+   "question": "How long does the full test run take?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Repeat it"
+    }
+   ]
+  },
+  {
+   "question": "How many examples test speech recognition mistakes?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Contents"
+    }
+   ]
+  },
+  {
+   "question": "What is the fingerprint of the second test set?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Second set"
+    }
+   ]
+  },
+  {
+   "question": "Does twelve times seven count the same as seven times twelve?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Format"
+    }
+   ]
+  },
+  {
+   "question": "Which text to speech model do we use?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Models"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Other models"
+    }
+   ]
+  },
+  {
+   "question": "Does it remember what I said before?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "What works today"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "6. Memory and RAG"
+    }
+   ]
+  },
+  {
+   "question": "What has to work before phase four counts as finished?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 4"
+    }
+   ]
+  },
+  {
+   "question": "What goes into the model card phase?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 10"
+    }
+   ]
+  }
+ ]
+}
