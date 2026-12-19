@@ -1,0 +1,105 @@
+{"id":"ours-dialogue-145","condition":"E","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.864}
+{"id":"ours-remark-024","condition":"E","calls":[],"broken_call":false,"reply":"That happens to everyone. Small steps save money.","seconds":1.331}
+{"id":"ours-answer-007","condition":"E","calls":[],"broken_call":false,"reply":"Something clean and simple, like a shirt and trousers.","seconds":1.319}
+{"id":"ours-time-004","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"In seven days it will be Wednesday, 21 October.","seconds":2.744}
+{"id":"ours-error-025","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's Wednesday, 14 October 2026.","seconds":2.83}
+{"id":"ours-git-018","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.78}
+{"id":"ours-note-024","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.801}
+{"id":"ours-noisy-011","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"80 + 49 + 50 / 3"},"ok":true}],"broken_call":false,"reply":"Your average is about 145.67.","seconds":2.99}
+{"id":"ours-ask_back-030","condition":"E","calls":[],"broken_call":false,"reply":"What should I add to twenty four?","seconds":1.278}
+{"id":"ours-clarify-023","condition":"E","calls":[],"broken_call":false,"reply":"Which two do you want to compare?","seconds":1.245}
+{"id":"ours-dialogue-056","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"248 / 6"},"ok":true}],"broken_call":false,"reply":"That is about 41 euros 33.","seconds":2.972}
+{"id":"ours-time-019","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's 3:20 in the afternoon, so not evening yet.","seconds":2.809}
+{"id":"ours-search-041","condition":"E","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":true}],"broken_call":false,"reply":"I found it in example.py, on line 12.","seconds":2.886}
+{"id":"ours-ask_then_do-002","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"82 + 7"},"ok":true}],"broken_call":false,"reply":"That's 89.","seconds":2.785}
+{"id":"ours-dialogue-128","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"386 / 6"},"ok":true}],"broken_call":false,"reply":"That is about 64 euros 33.","seconds":3.055}
+{"id":"ours-ask_back-028","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add to forty three?","seconds":1.275}
+{"id":"ours-ask_back-138","condition":"E","calls":[],"broken_call":false,"reply":"What should I add to twenty five?","seconds":1.252}
+{"id":"ours-answer-039","condition":"E","calls":[],"broken_call":false,"reply":"It's Lisbon.","seconds":1.24}
+{"id":"ours-noisy-040","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The bakery opens at six."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.784}
+{"id":"ours-ask_back-042","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add to nine?","seconds":1.283}
+{"id":"ours-remark-023","condition":"E","calls":[],"broken_call":false,"reply":"Congratulations, that's a great step forward.","seconds":1.332}
+{"id":"ours-ask_then_do-028","condition":"E","calls":[],"broken_call":false,"reply":"Which unit should I convert?","seconds":1.245}
+{"id":"ours-answer-011","condition":"E","calls":[],"broken_call":false,"reply":"It's a program that finds information on the internet.","seconds":1.294}
+{"id":"ours-search-056","condition":"E","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.857}
+{"id":"ours-calculate-081","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"85 + 84 + 77 / 3"},"ok":true}],"broken_call":false,"reply":"Your average is about 84.67.","seconds":2.981}
+{"id":"ours-ask_back-087","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add thirteen to?","seconds":1.318}
+{"id":"ours-git-027","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.876}
+{"id":"ours-git-013","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Yes, 1 file has uncommitted changes.","seconds":2.825}
+{"id":"ours-calculate-023","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"46 + 53 + 77 / 3"},"ok":true}],"broken_call":false,"reply":"Your average is about 124.67.","seconds":2.959}
+{"id":"ours-answer-057","condition":"E","calls":[],"broken_call":false,"reply":"Yes, everything runs on your own computer.","seconds":1.3}
+{"id":"ours-ask_back-058","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add to fifty seven?","seconds":1.337}
+{"id":"ours-noisy-069","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"You are on main.","seconds":2.741}
+{"id":"ours-time-039","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's 3:20 in the afternoon, so not evening yet.","seconds":2.913}
+{"id":"ours-git-011","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Yes, 1 file has uncommitted changes.","seconds":2.76}
+{"id":"ours-calculate-092","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"320 * (1 + 21/100)"},"ok":true}],"broken_call":false,"reply":"With tax it is 387 euros 20.","seconds":3.048}
+{"id":"ours-unsupported-015","condition":"E","calls":[],"broken_call":false,"reply":"I can't delete folders. I can only search them.","seconds":1.309}
+{"id":"ours-complete-008","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"35/100 * 170"},"ok":true}],"broken_call":false,"reply":"That's 59.5.","seconds":3.019}
+{"id":"ours-calculate-012","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"43 + 42 + 63 / 3"},"ok":true}],"broken_call":false,"reply":"The average is 106.","seconds":2.985}
+{"id":"ours-dialogue-028","condition":"E","calls":[{"name":"search_files","arguments":{"query":"deadline"},"ok":true}],"broken_call":false,"reply":"It's in example.py.","seconds":3.185}
+{"id":"ours-search-014","condition":"E","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.797}
+{"id":"ours-error-063","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"One file has uncommitted changes.","seconds":2.823}
+{"id":"ours-ask_then_do-018","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"24 + 9"},"ok":true}],"broken_call":false,"reply":"That's 33.","seconds":2.833}
+{"id":"ours-git-002","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.921}
+{"id":"ours-noisy-063","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The bike lock code is in the drawer."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":3.005}
+{"id":"ours-search-021","condition":"E","calls":[],"broken_call":false,"reply":"I can only search for words. Which word is in your project?","seconds":1.402}
+{"id":"ours-noisy-037","condition":"E","calls":[{"name":"search_files","arguments":{"query":"start"},"ok":true}],"broken_call":false,"reply":"I found it in example.py, on line 12.","seconds":2.943}
+{"id":"ours-remark-012","condition":"E","calls":[],"broken_call":false,"reply":"That's a lot of work. What did you write down?","seconds":1.376}
+{"id":"ours-error-001","condition":"E","calls":[],"broken_call":false,"reply":"How long do you work before you stop?","seconds":1.28}
+{"id":"ours-noisy-060","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file still has uncommitted changes.","seconds":2.952}
+{"id":"ours-error-058","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's 3:20 in the afternoon, so there are 4 hours and 40 minutes left.","seconds":2.932}
+{"id":"ours-ask_back-033","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add to three?","seconds":1.326}
+{"id":"ours-dialogue-120","condition":"E","calls":[{"name":"search_files","arguments":{"query":"backup"},"ok":true}],"broken_call":false,"reply":"It's in example.py.","seconds":3.107}
+{"id":"ours-calculate-074","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"150 / 17"},"ok":true}],"broken_call":false,"reply":"That is about 8.82 pages per day.","seconds":2.959}
+{"id":"ours-ask_back-124","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The garden has a big green house and a small red one."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.968}
+{"id":"ours-answer-005","condition":"E","calls":[],"broken_call":false,"reply":"It means finding something good by chance.","seconds":1.328}
+{"id":"ours-ask_back-035","condition":"E","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":1.265}
+{"id":"ours-complete-020","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"25/100 * 480"},"ok":true}],"broken_call":false,"reply":"That's 120.","seconds":2.869}
+{"id":"ours-git-020","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.841}
+{"id":"ours-unsupported-020","condition":"E","calls":[],"broken_call":false,"reply":"I can't buy tickets, because I have no internet access.","seconds":1.306}
+{"id":"ours-dialogue-139","condition":"E","calls":[{"name":"search_files","arguments":{"query":"password rule"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":3.17}
+{"id":"ours-answer-052","condition":"E","calls":[],"broken_call":false,"reply":"That's a lot of work. Do you want to save them as a note?","seconds":1.366}
+{"id":"ours-ask_back-149","condition":"E","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":1.207}
+{"id":"ours-git-012","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Yes, 1 file has uncommitted changes.","seconds":2.84}
+{"id":"ours-ask_back-095","condition":"E","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":1.21}
+{"id":"ours-calculate-030","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"88 * 29"},"ok":true}],"broken_call":false,"reply":"That's 2552.","seconds":2.835}
+{"id":"ours-noisy-065","condition":"E","calls":[],"broken_call":false,"reply":"Which unit do you want to convert?","seconds":1.27}
+{"id":"ours-dialogue-065","condition":"E","calls":[{"name":"search_files","arguments":{"query":"fixtures"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":3.105}
+{"id":"ours-calculate-044","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"99 + 49 + 63 / 3"},"ok":true}],"broken_call":false,"reply":"Your average is 169.","seconds":2.934}
+{"id":"ours-error-047","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"You have 1 modified file.","seconds":2.771}
+{"id":"ours-ask_back-053","condition":"E","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":1.255}
+{"id":"ours-complete-007","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"20/100 * 650"},"ok":true}],"broken_call":false,"reply":"That's 130.","seconds":2.833}
+{"id":"ours-dialogue-070","condition":"E","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.899}
+{"id":"ours-ask_then_do-008","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"73 + 11"},"ok":true}],"broken_call":false,"reply":"That's 84.","seconds":2.788}
+{"id":"ours-error-013","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's Wednesday, so there are 3 days left.","seconds":2.793}
+{"id":"ours-ask_back-096","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add ten to?","seconds":1.238}
+{"id":"ours-ask_back-153","condition":"E","calls":[],"broken_call":false,"reply":"What should I write in the note?","seconds":1.335}
+{"id":"ours-calculate-040","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"325 * (1 + 20/100)"},"ok":true}],"broken_call":false,"reply":"With tax it is 390 euros.","seconds":2.989}
+{"id":"ours-dialogue-114","condition":"E","calls":[{"name":"search_files","arguments":{"query":"shopping cart"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.887}
+{"id":"ours-time-030","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's 3:20 in the afternoon.","seconds":2.757}
+{"id":"ours-clarify-011","condition":"E","calls":[],"broken_call":false,"reply":"What is his name?","seconds":1.21}
+{"id":"ours-noisy-038","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Yes, 1 file has uncommitted changes.","seconds":2.825}
+{"id":"ours-noisy-059","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.799}
+{"id":"ours-noisy-057","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"Not yet, 1 file has uncommitted changes.","seconds":2.835}
+{"id":"ours-note-063","condition":"E","calls":[{"name":"create_note","arguments":{"text":"Our team presents second."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.759}
+{"id":"ours-noisy-004","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"One file has uncommitted changes.","seconds":2.766}
+{"id":"ours-dialogue-033","condition":"E","calls":[{"name":"search_files","arguments":{"query":"banana"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.875}
+{"id":"ours-error-038","condition":"E","calls":[{"name":"get_datetime","arguments":{},"ok":true}],"broken_call":false,"reply":"It's 2026.","seconds":2.71}
+{"id":"ours-unsupported-014","condition":"E","calls":[],"broken_call":false,"reply":"I can't change branches. I can only show the current one.","seconds":1.342}
+{"id":"ours-dialogue-039","condition":"E","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":true}],"broken_call":false,"reply":"It's in example.py.","seconds":3.118}
+{"id":"ours-dialogue-100","condition":"E","calls":[{"name":"search_files","arguments":{"query":"error handling"},"ok":true}],"broken_call":false,"reply":"I found it in example.py.","seconds":2.846}
+{"id":"ours-note-016","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The blue folder is for taxes."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.787}
+{"id":"ours-ask_back-074","condition":"E","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":1.288}
+{"id":"ours-complete-036","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"60/100 * 810"},"ok":true}],"broken_call":false,"reply":"That's 486.","seconds":2.98}
+{"id":"ours-calculate-066","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"8 * 7"},"ok":true}],"broken_call":false,"reply":"8 weeks have 56 days.","seconds":3.126}
+{"id":"ours-noisy-026","condition":"E","calls":[],"broken_call":false,"reply":"That's a lot of work. A short note is easier to find.","seconds":1.641}
+{"id":"ours-calculate-054","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"8 * 30"},"ok":true}],"broken_call":false,"reply":"That's 240.","seconds":3.001}
+{"id":"ours-calculate-022","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"33 * 7"},"ok":true}],"broken_call":false,"reply":"33 weeks have 231 days.","seconds":2.954}
+{"id":"ours-git-030","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"One file has uncommitted changes.","seconds":2.809}
+{"id":"ours-answer-008","condition":"E","calls":[],"broken_call":false,"reply":"Thank you, I'm happy to help.","seconds":1.324}
+{"id":"ours-git-005","condition":"E","calls":[{"name":"git_status","arguments":{},"ok":true}],"broken_call":false,"reply":"One file has uncommitted changes.","seconds":2.768}
+{"id":"ours-note-065","condition":"E","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":true}],"broken_call":false,"reply":"Saved.","seconds":2.958}
+{"id":"ours-ask_back-106","condition":"E","calls":[],"broken_call":false,"reply":"Which number should I add thirty one to?","seconds":1.331}
+{"id":"ours-noisy-043","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"60 + 84 + 65 / 3"},"ok":true}],"broken_call":false,"reply":"Your average is about 55.2.","seconds":3.039}
+{"id":"ours-complete-038","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"40/100 * 860"},"ok":true}],"broken_call":false,"reply":"That's 344.","seconds":2.96}
+{"id":"ours-calculate-041","condition":"E","calls":[{"name":"calculate","arguments":{"expression":"88 * 35"},"ok":true}],"broken_call":false,"reply":"That's 3080.","seconds":2.99}

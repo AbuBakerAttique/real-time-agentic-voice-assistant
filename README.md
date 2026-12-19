@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. Memory, interruption and the web interface are not built yet, and no model has been fine-tuned. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. A first fine-tuned model has been tested, but the assistant does not use it yet. Memory, interruption and the web interface are not built yet. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -28,7 +28,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Frozen test set for tool use ([details](eval_sets/README.md)) | ✅ Done |
 | Training data v1 ([dataset card](docs/DATASET.md)) | ✅ Done |
 | Baseline evaluation of the original model ([report](docs/EVALUATION.md)) | ✅ Done |
-| QLoRA fine-tuning and comparison | ⬜ Planned |
+| First fine-tuned model ([results](docs/EVALUATION.md#first-fine-tuned-model-v1)): uses tools more reliably, but asks back less often | ✅ Done |
+| Second fine-tuned model and final comparison | 🔄 In progress |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
 | Web interface | ⬜ Planned |
 
@@ -217,8 +218,8 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-**Planned:** QLoRA fine-tuning with MLX-LM, MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
+**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA fine-tuning with our own training loop, ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
+**Planned:** MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
 practice update
 ## Privacy
 

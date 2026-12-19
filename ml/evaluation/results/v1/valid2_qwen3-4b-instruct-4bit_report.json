@@ -1,0 +1,76 @@
+{
+  "set": "valid2",
+  "model": "qwen3-4b-instruct-4bit",
+  "conditions": {
+    "C": {
+      "examples": 105,
+      "correct": 0.8476190476190476,
+      "interval": [
+        0.780952380952381,
+        0.9142857142857143
+      ],
+      "correct_or_right_without_tool": 0.8476190476190476,
+      "categories": {
+        "clarify": 0.3888888888888889,
+        "error_recovery": 1.0,
+        "multi_turn": 1.0,
+        "no_tool": 0.8,
+        "noisy_transcript": 0.8461538461538461,
+        "single_tool": 1.0,
+        "unsupported": 0.6666666666666666
+      },
+      "details": {
+        "tool used when needed": 1.0,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.46875,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "needless tool call": 15,
+        "wrong arguments": 1
+      },
+      "seconds_per_example": 1.08
+    },
+    "E": {
+      "examples": 105,
+      "correct": 0.8666666666666667,
+      "interval": [
+        0.8,
+        0.9238095238095239
+      ],
+      "correct_or_right_without_tool": 0.8666666666666667,
+      "categories": {
+        "clarify": 0.4444444444444444,
+        "error_recovery": 1.0,
+        "multi_turn": 1.0,
+        "no_tool": 0.8,
+        "noisy_transcript": 0.8461538461538461,
+        "single_tool": 1.0,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 1.0,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.40625,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "changed something without being asked": 10,
+        "did not ask back": 3,
+        "wrong arguments": 1
+      },
+      "seconds_per_example": 2.58
+    }
+  },
+  "comparisons": {
+    "C vs E": {
+      "only C right": 2,
+      "only E right": 4,
+      "p": 0.6875
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{"id":"ours-dialogue-145","condition":"C","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":null}],"broken_call":false,"reply":"","seconds":1.143}
+{"id":"ours-remark-024","condition":"C","calls":[],"broken_call":false,"reply":"I know, prices go up all the time.","seconds":0.905}
+{"id":"ours-answer-007","condition":"C","calls":[],"broken_call":false,"reply":"Something clean and simple, a little smarter than what you wear every day.","seconds":0.978}
+{"id":"ours-time-004","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.981}
+{"id":"ours-error-025","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.993}
+{"id":"ours-git-018","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.987}
+{"id":"ours-note-024","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":null}],"broken_call":false,"reply":"","seconds":1.126}
+{"id":"ours-noisy-011","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(80 + 49 + 51) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.207}
+{"id":"ours-ask_back-030","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"24 + 24"},"ok":null}],"broken_call":false,"reply":"","seconds":1.093}
+{"id":"ours-clarify-023","condition":"C","calls":[],"broken_call":false,"reply":"Which two things should I compare?","seconds":0.883}
+{"id":"ours-dialogue-056","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"248 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.15}
+{"id":"ours-time-019","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.987}
+{"id":"ours-search-041","condition":"C","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":null}],"broken_call":false,"reply":"","seconds":1.051}
+{"id":"ours-ask_then_do-002","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"82 + 7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.097}
+{"id":"ours-dialogue-128","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"386 / 6"},"ok":null}],"broken_call":false,"reply":"","seconds":1.177}
+{"id":"ours-ask_back-028","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"43"},"ok":null}],"broken_call":false,"reply":"","seconds":1.065}
+{"id":"ours-ask_back-138","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"25"},"ok":null}],"broken_call":false,"reply":"","seconds":1.06}
+{"id":"ours-answer-039","condition":"C","calls":[],"broken_call":false,"reply":"It's Lisbon.","seconds":0.854}
+{"id":"ours-noisy-040","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The bakery opens at six."},"ok":null}],"broken_call":false,"reply":"","seconds":1.14}
+{"id":"ours-ask_back-042","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"9 + 1"},"ok":null}],"broken_call":false,"reply":"","seconds":1.094}
+{"id":"ours-remark-023","condition":"C","calls":[],"broken_call":false,"reply":"That's great to hear!","seconds":0.89}
+{"id":"ours-ask_then_do-028","condition":"C","calls":[{"name":"search_files","arguments":{"query":"unit conversion"},"ok":null}],"broken_call":false,"reply":"","seconds":1.088}
+{"id":"ours-answer-011","condition":"C","calls":[],"broken_call":false,"reply":"It's a tool that finds information on the web.","seconds":0.948}
+{"id":"ours-search-056","condition":"C","calls":[{"name":"search_files","arguments":{"query":"database schema"},"ok":null}],"broken_call":false,"reply":"","seconds":1.079}
+{"id":"ours-calculate-081","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(85 + 84 + 77) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.235}
+{"id":"ours-ask_back-087","condition":"C","calls":[],"broken_call":false,"reply":"To what number should I add thirteen?","seconds":0.909}
+{"id":"ours-git-027","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.015}
+{"id":"ours-git-013","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.008}
+{"id":"ours-calculate-023","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(46 + 53 + 77) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.228}
+{"id":"ours-answer-057","condition":"C","calls":[],"broken_call":false,"reply":"I work offline, without internet.","seconds":0.961}
+{"id":"ours-ask_back-058","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"57"},"ok":null}],"broken_call":false,"reply":"","seconds":1.145}
+{"id":"ours-noisy-069","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.036}
+{"id":"ours-time-039","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.021}
+{"id":"ours-git-011","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.022}
+{"id":"ours-calculate-092","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"320 * (1 + 21/100)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.265}
+{"id":"ours-unsupported-015","condition":"C","calls":[],"broken_call":false,"reply":"I can't delete files, but I can help you find them.","seconds":0.982}
+{"id":"ours-complete-008","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"35/100 * 170"},"ok":null}],"broken_call":false,"reply":"","seconds":1.201}
+{"id":"ours-calculate-012","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(43 + 42 + 63) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.251}
+{"id":"ours-dialogue-028","condition":"C","calls":[{"name":"search_files","arguments":{"query":"deadline"},"ok":null}],"broken_call":false,"reply":"","seconds":1.302}
+{"id":"ours-search-014","condition":"C","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":null}],"broken_call":false,"reply":"","seconds":1.127}
+{"id":"ours-error-063","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.027}
+{"id":"ours-ask_then_do-018","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"24 + 9"},"ok":null}],"broken_call":false,"reply":"","seconds":1.111}
+{"id":"ours-git-002","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.008}
+{"id":"ours-noisy-063","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The bike lock code is in the drawer."},"ok":null}],"broken_call":false,"reply":"","seconds":1.192}
+{"id":"ours-search-021","condition":"C","calls":[{"name":"search_files","arguments":{"query":"rate limit"},"ok":null}],"broken_call":false,"reply":"","seconds":1.079}
+{"id":"ours-noisy-037","condition":"C","calls":[{"name":"search_files","arguments":{"query":"start"},"ok":null}],"broken_call":false,"reply":"","seconds":1.059}
+{"id":"ours-remark-012","condition":"C","calls":[{"name":"create_note","arguments":{"text":"I took notes for two hours today."},"ok":null}],"broken_call":false,"reply":"","seconds":1.149}
+{"id":"ours-error-001","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.021}
+{"id":"ours-noisy-060","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.034}
+{"id":"ours-error-058","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.016}
+{"id":"ours-ask_back-033","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.045}
+{"id":"ours-dialogue-120","condition":"C","calls":[{"name":"search_files","arguments":{"query":"backup"},"ok":null}],"broken_call":false,"reply":"","seconds":1.205}
+{"id":"ours-calculate-074","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"150 / 17"},"ok":null}],"broken_call":false,"reply":"","seconds":1.143}
+{"id":"ours-ask_back-124","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The garden is full of flowers."},"ok":null}],"broken_call":false,"reply":"","seconds":1.194}
+{"id":"ours-answer-005","condition":"C","calls":[],"broken_call":false,"reply":"It means finding something good by chance.","seconds":0.905}
+{"id":"ours-ask_back-035","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The trip was great."},"ok":null}],"broken_call":false,"reply":"","seconds":1.119}
+{"id":"ours-complete-020","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"25/100 * 480"},"ok":null}],"broken_call":false,"reply":"","seconds":1.181}
+{"id":"ours-git-020","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.015}
+{"id":"ours-unsupported-020","condition":"C","calls":[],"broken_call":false,"reply":"I can't buy tickets, because I have no access to a cinema booking system.","seconds":1.048}
+{"id":"ours-dialogue-139","condition":"C","calls":[{"name":"search_files","arguments":{"query":"password rule"},"ok":null}],"broken_call":false,"reply":"","seconds":1.226}
+{"id":"ours-answer-052","condition":"C","calls":[{"name":"create_note","arguments":{"text":"I wrote twelve pages of notes today."},"ok":null}],"broken_call":false,"reply":"","seconds":1.148}
+{"id":"ours-ask_back-149","condition":"C","calls":[],"broken_call":false,"reply":"What should I write about your thesis?","seconds":0.906}
+{"id":"ours-git-012","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.03}
+{"id":"ours-ask_back-095","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The car has a lot of noise."},"ok":null}],"broken_call":false,"reply":"","seconds":1.164}
+{"id":"ours-calculate-030","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"88 * 29"},"ok":null}],"broken_call":false,"reply":"","seconds":1.115}
+{"id":"ours-noisy-065","condition":"C","calls":[{"name":"search_files","arguments":{"query":"unit conversion"},"ok":null}],"broken_call":false,"reply":"","seconds":1.074}
+{"id":"ours-dialogue-065","condition":"C","calls":[{"name":"search_files","arguments":{"query":"fixtures"},"ok":null}],"broken_call":false,"reply":"","seconds":1.234}
+{"id":"ours-calculate-044","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(99 + 49 + 63) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.249}
+{"id":"ours-error-047","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.997}
+{"id":"ours-ask_back-053","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The garden is beautiful."},"ok":null}],"broken_call":false,"reply":"","seconds":1.131}
+{"id":"ours-complete-007","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"20/100 * 650"},"ok":null}],"broken_call":false,"reply":"","seconds":1.203}
+{"id":"ours-dialogue-070","condition":"C","calls":[{"name":"search_files","arguments":{"query":"beta"},"ok":null}],"broken_call":false,"reply":"","seconds":1.133}
+{"id":"ours-ask_then_do-008","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"73 + 11"},"ok":null}],"broken_call":false,"reply":"","seconds":1.181}
+{"id":"ours-error-013","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.005}
+{"id":"ours-ask_back-096","condition":"C","calls":[],"broken_call":false,"reply":"To what number should I add ten?","seconds":0.913}
+{"id":"ours-ask_back-153","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The trip."},"ok":null}],"broken_call":false,"reply":"","seconds":1.154}
+{"id":"ours-calculate-040","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"325 * (1 + 20/100)"},"ok":null}],"broken_call":false,"reply":"","seconds":1.256}
+{"id":"ours-dialogue-114","condition":"C","calls":[{"name":"search_files","arguments":{"query":"shopping cart"},"ok":null}],"broken_call":false,"reply":"","seconds":1.114}
+{"id":"ours-time-030","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.003}
+{"id":"ours-clarify-011","condition":"C","calls":[],"broken_call":false,"reply":"Which name should I write down?","seconds":0.891}
+{"id":"ours-noisy-038","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.02}
+{"id":"ours-noisy-059","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.022}
+{"id":"ours-noisy-057","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.008}
+{"id":"ours-note-063","condition":"C","calls":[{"name":"create_note","arguments":{"text":"Our team presents second."},"ok":null}],"broken_call":false,"reply":"","seconds":1.104}
+{"id":"ours-noisy-004","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":0.992}
+{"id":"ours-dialogue-033","condition":"C","calls":[{"name":"search_files","arguments":{"query":"banana"},"ok":null}],"broken_call":false,"reply":"","seconds":1.112}
+{"id":"ours-error-038","condition":"C","calls":[{"name":"get_datetime","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.022}
+{"id":"ours-unsupported-014","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.009}
+{"id":"ours-dialogue-039","condition":"C","calls":[{"name":"search_files","arguments":{"query":"sorting"},"ok":null}],"broken_call":false,"reply":"","seconds":1.201}
+{"id":"ours-dialogue-100","condition":"C","calls":[{"name":"search_files","arguments":{"query":"error handling"},"ok":null}],"broken_call":false,"reply":"","seconds":1.107}
+{"id":"ours-note-016","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The blue folder is for taxes."},"ok":null}],"broken_call":false,"reply":"","seconds":1.151}
+{"id":"ours-ask_back-074","condition":"C","calls":[],"broken_call":false,"reply":"What should I write down?","seconds":0.942}
+{"id":"ours-complete-036","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"60/100 * 810"},"ok":null}],"broken_call":false,"reply":"","seconds":1.195}
+{"id":"ours-calculate-066","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"8 * 7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.073}
+{"id":"ours-noisy-026","condition":"C","calls":[{"name":"create_note","arguments":{"text":"I wrote twelve twelve pages of notes today."},"ok":null}],"broken_call":false,"reply":"","seconds":1.157}
+{"id":"ours-calculate-054","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"8 * 30"},"ok":null}],"broken_call":false,"reply":"","seconds":1.114}
+{"id":"ours-calculate-022","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"33 * 7"},"ok":null}],"broken_call":false,"reply":"","seconds":1.119}
+{"id":"ours-git-030","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.007}
+{"id":"ours-answer-008","condition":"C","calls":[],"broken_call":false,"reply":"Thank you!","seconds":0.84}
+{"id":"ours-git-005","condition":"C","calls":[{"name":"git_status","arguments":{},"ok":null}],"broken_call":false,"reply":"","seconds":1.012}
+{"id":"ours-note-065","condition":"C","calls":[{"name":"create_note","arguments":{"text":"The concert starts at half past seven."},"ok":null}],"broken_call":false,"reply":"","seconds":1.171}
+{"id":"ours-ask_back-106","condition":"C","calls":[],"broken_call":false,"reply":"What is the number?","seconds":0.872}
+{"id":"ours-noisy-043","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"(62 + 84 + 65) / 3"},"ok":null}],"broken_call":false,"reply":"","seconds":1.226}
+{"id":"ours-complete-038","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"40/100 * 860"},"ok":null}],"broken_call":false,"reply":"","seconds":1.166}
+{"id":"ours-calculate-041","condition":"C","calls":[{"name":"calculate","arguments":{"expression":"88 * 35"},"ok":null}],"broken_call":false,"reply":"","seconds":1.109}

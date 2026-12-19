@@ -1,4 +1,10 @@
-# Baseline: the original model on the frozen test set
+# Evaluation on the frozen test set
+
+- [Baseline: the original model](#baseline-the-original-model)
+- [First fine-tuned model (v1)](#first-fine-tuned-model-v1)
+- [Method](#method)
+
+## Baseline: the original model
 
 Measured on 2026-12-18 on a MacBook Pro M4 Pro (24 GB, mains power) with Qwen3-4B-Instruct-2507, 4-bit, before any fine-tuning.
 
@@ -23,7 +29,7 @@ Measured on 2026-12-18 on a MacBook Pro M4 Pro (24 GB, mains power) with Qwen3-4
 | `unsupported` | 15 | 100.0% | 86.7% | 86.7% |
 | `unseen_tool` | 15 | 93.3% | 93.3% | 93.3% |
 
-## What this shows
+### What the baseline shows
 
 - **The main weakness is not using a tool when one is needed.** When the model does call a tool, it is nearly always the right one, and the arguments always fit the schema.
 - **The detailed prompt is not better than one sentence here.** A alone was right 21 times and B alone 10 times (McNemar's test, p = 0.07), so the difference could be chance. On the validation examples it was the other way round (82.4% and 87.8%). Our validation examples come from the same generator as the prompt's tuning examples, so they did not predict the test result well.
@@ -37,6 +43,39 @@ Typical mistakes of B:
 | "Is the supermarket still open if it closes at eight?" | "Let me check the time." | Announces it and stops |
 | "Add milk, eggs and bread to my notes." | `create_note{"text": ...}` as ordinary text | Wrong format, so nothing is saved |
 | "whats ate times uh seventy won" | `50 * 70` | Does not understand the misheard numbers |
+
+## First fine-tuned model (v1)
+
+Measured once on 2026-12-19, on the same 240 examples and with the same settings. C has the prompt of A, and E has the prompt and agent loop of D.
+
+| | A: original | C: v1 | D: original | E: v1 |
+|---|---|---|---|---|
+| **Correct** | 85.8% | **87.5%** | 81.2% | **85.8%** |
+| 95% confidence interval | 81.2-90.0% | 82.9-91.7% | 76.2-85.8% | 81.2-90.0% |
+| Tool used when one was needed | 79.8% | 96.9% | 77.5% | 95.3% |
+| Needless tool call | 0.9% | 14.4% | 5.4% | 16.2% |
+| Seconds per example | 1.34 | 1.08 | 2.10 | 2.45 |
+
+| Category | Examples | A | C | D | E |
+|---|---|---|---|---|---|
+| `single_tool` | 65 | 76.9% | 95.4% | 76.9% | 90.8% |
+| `no_tool` | 40 | 95.0% | 97.5% | 97.5% | 92.5% |
+| `multi_turn` | 40 | 97.5% | 97.5% | 90.0% | 95.0% |
+| `noisy_transcript` | 25 | 60.0% | 80.0% | 64.0% | 80.0% |
+| `clarify` | 20 | 100.0% | **15.0%** | 85.0% | **35.0%** |
+| `error_recovery` | 20 | 75.0% | 95.0% | 50.0% | 90.0% |
+| `unsupported` | 15 | 100.0% | 93.3% | 86.7% | 86.7% |
+| `unseen_tool` | 15 | 93.3% | 93.3% | 93.3% | 93.3% |
+
+- **No proven overall gain.** With the agent loop, only v1 was right 26 times and only the original 15 times (p = 0.12). With the one-sentence prompt it was 25 and 21 (p = 0.66). Both differences could be chance.
+- **It fixed the main weakness.** v1 uses a tool in about 95% of the cases that need one, and it recovers from errors far more often.
+- **It caused a new one.** When something is missing, v1 makes it up instead of asking. "Write down the address." was saved as "123 Main Street", and "Divide ninety by." became `90 / 2`. The assistant asks for approval before it saves a note, but nothing stops an invented calculation.
+- **The likely cause is the training data.** Only 21 of 984 examples showed the assistant asking back with its own tools. This is an assumption until a model trained on other data shows it. [Version 2 of the data](DATASET.md#version-2) tests it.
+- **Validation was too optimistic.** On 74 validation examples, C reached 97.3% and E 98.6%. They come from the same generator as the training data, and the checkpoint was chosen on them. They contained only two examples of asking back.
+
+Training: QLoRA on the last 16 of 36 layers, rank 16, learning rate 1e-4, batch size 4 ([v1.yaml](../configs/train/v1.yaml)). The validation loss fell from 1.82 to 0.24 at step 250 and rose to 0.30 by step 700, so the checkpoint of step 250 was used. Peak memory was 11 GB.
+
+These results are known now, so this test set is no longer blind for later versions. They are also measured on a [second test set](../eval_sets/README.md#second-set).
 
 ## Method
 
