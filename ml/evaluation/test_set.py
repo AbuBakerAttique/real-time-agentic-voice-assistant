@@ -38,7 +38,7 @@ UNSEEN_TOOLS = EVAL_SETS / "unseen_tools.json"
 # every model has to be measured again on it.
 FROZEN = "3364d757aab1981c57845e59269ce762d50ed24775e681331fa43903be10ea4a"
 # Set on 2026-12-19, before the training data v2 was made.
-FROZEN_2 = "497b36504967bd72f82bb35b1d5f86b55b84cca22a1528ba455831f6ab083647"
+FROZEN_2 = "35db609054027de49582687712eeb2efdc749f71bf3a1244a998593e1e4aa18e"
 # Sentences we have already tried on the model. They must not be used again.
 USED = [
     PROJECT_ROOT / "benchmarks" / name

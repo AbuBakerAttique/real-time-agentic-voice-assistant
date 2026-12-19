@@ -46,14 +46,15 @@ The check for `clarify`, `answer` and `refuse` is limited: the reply text can on
 
 ## Second set
 
-[tool_use_2.jsonl](tool_use_2.jsonl) has 160 new questions, frozen on 2026-12-19. Fingerprint: `497b36504967bd72f82bb35b1d5f86b55b84cca22a1528ba455831f6ab083647`
+[tool_use_2.jsonl](tool_use_2.jsonl) has 160 new questions, frozen on 2026-12-19. Fingerprint: `35db609054027de49582687712eeb2efdc749f71bf3a1244a998593e1e4aa18e`
 
 The first fine-tuned model (v1) was tested on the first set. The results showed that it invents missing details instead of asking for them, and the training data v2 is made to correct this. From then on the first set is no longer a blind test, so a second one was needed. Both are reported.
 
 - It was written after the results of v1 were known, but before the data v2 was made, and no model was run on it before it was frozen.
 - 40 of the 160 questions lack something that the assistant has to ask for (first set: 20 of 240). Others look similar but are complete, because a model that always asks back would be wrong too. The total scores of the two sets can therefore not be compared with each other.
 - No question has a cosine similarity of 0.88 or more to a question in the first set or to a sentence in the training data v1. This is checked for the last user message.
-- It was written by the AI coding assistant. The project owner has not reviewed it yet.
+- It was written by the AI coding assistant. The project owner read through all 160 questions and approved them.
+- Two unclear questions (`clarify-211`, `unseen_tool-207`) were replaced on the same day, after the data v2 was made but before any model had seen the set. The new ones passed the same similarity check, also against the data v2.
 
 | `clarify` | `single_tool` | `multi_turn` | `no_tool` | `noisy_transcript` | `error_recovery` | `unsupported` | `unseen_tool` |
 |---|---|---|---|---|---|---|---|
