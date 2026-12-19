@@ -33,7 +33,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Check of general knowledge (v2 lost about 1.7 points on MMLU, none on GSM8K) | ✅ Done |
 | Speed of v2 in the assistant and final report | ⬜ Planned |
 | Project tools with approval, Docker test box, MCP server and client, prompt injection tests ([design](docs/ARCHITECTURE.md)) | ✅ Done |
-| Memory and document search | 🔄 In progress |
+| Memory and document search (optional, `VOICEAGENT_ALL_TOOLS=true`) | ✅ Done |
 | Barge-in interruption | 🔄 In progress |
 | Web interface | ⬜ Planned |
 
@@ -86,15 +86,15 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 **Current limitations**
 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
-- Half-duplex: while it thinks or speaks, it does not listen, and you cannot interrupt it yet. Use headphones.
-- Occasional slow turn: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
+- You can interrupt it only with headphones. Through loudspeakers it would hear itself, so it does not listen while it speaks.
+- Occasional slow turn, only without `VOICEAGENT_ALL_TOOLS=true`: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
 - The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
-- No long-term memory, English only.
+- English only. Long-term memory is off by default. Summaries of long conversations can lose details.
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; the agent has its first five tools; memory, interruption and web interface are not built.
+This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; interruption works with headphones only, and the web interface is not built.
 
 ```mermaid
 flowchart LR
@@ -125,7 +125,7 @@ Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 ## How one conversation turn will work
 
-Listening, thinking and speaking work today. Approval of sensitive actions and interruption ("barge-in": if you start talking while it is speaking, it stops and listens) are planned.
+Interruption ("barge-in") means: if you start talking while it is speaking, it stops and listens. So far it works with headphones only.
 
 ```mermaid
 stateDiagram-v2
@@ -202,11 +202,13 @@ Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
 ## Talk to it
 
-Use headphones: the assistant does not listen while it speaks, but laptop speakers can
-still leak into the microphone. macOS asks for microphone permission on the first run.
+Use headphones: you can then interrupt the assistant by speaking. Through loudspeakers it does
+not listen while it speaks. macOS asks for microphone permission on the first run.
 
 ```bash
 uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop
+VOICEAGENT_ALL_TOOLS=true uv run voiceagent   # also with files, documents and memory
+uv run python scripts/memory.py            # list or delete what it remembers
 uv run python scripts/chat.py              # type instead of speaking; can use the tools
 uv run python scripts/listen.py            # see what the voice activity detector hears
 ```

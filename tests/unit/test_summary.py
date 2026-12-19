@@ -13,9 +13,11 @@ class NotesLLM:
     def __init__(self, notes="They talked about <b>cats</b>."):
         self.notes = notes
         self.calls = []
+        self.adapter = []
 
-    def stream(self, messages, tools=None, max_tokens=None, temperature=None):
+    def stream(self, messages, tools=None, max_tokens=None, temperature=None, adapter=True):
         self.calls.append((messages, tools))
+        self.adapter.append(adapter)
         yield self.notes if len(self.calls) % 2 else "x"
 
 
@@ -37,6 +39,7 @@ async def test_dropped_turns_go_into_the_summary_and_the_prompt():
     assert "<" not in system
     assert conversation.dropped == []
     assert llm.calls[1][0][:-1] == conversation.messages_for("x")[:-1]  # read in advance
+    assert llm.adapter == [False, True]  # notes by the original weights, then the normal model
 
 
 async def test_the_next_summary_builds_on_the_last_one():

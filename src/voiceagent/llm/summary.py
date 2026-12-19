@@ -4,6 +4,9 @@ After 12 exchanges the oldest four leave the prompt. Without a summary the assis
 what the conversation was about. The summary is written while the assistant is listening, so
 nobody waits for it, and the shortened conversation is read into the prompt cache right after.
 That read used to happen when the user asked the next question, and made that one answer slow.
+
+The notes are written with the original weights, without our adapter. The adapter was trained on
+short spoken replies and tool calls, and its notes left out most names and numbers.
 """
 
 from contextlib import aclosing
@@ -36,7 +39,7 @@ async def update_summary(llm, conversation: Conversation, tools: list[dict]) -> 
         {"role": "system", "content": INSTRUCTION},
         {"role": "user", "content": f"{earlier}Conversation:\n{turns}\n\nNotes:"},
     ]
-    text = await _write(llm, messages, max_tokens=MAX_TOKENS, temperature=0.0)
+    text = await _write(llm, messages, max_tokens=MAX_TOKENS, temperature=0.0, adapter=False)
     # "<" could close the system message in which the summary is placed.
     clean = " ".join(text.replace("<", " ").replace(">", " ").split())
     if clean:

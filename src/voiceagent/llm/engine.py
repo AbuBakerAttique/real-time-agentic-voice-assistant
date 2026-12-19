@@ -38,6 +38,7 @@ class LLMEngine:
             raise FileNotFoundError(f"There are no trained weights in {adapter}")
         self.model, tokenizer = load(str(path), adapter_path=str(adapter) if adapter else None)
         self.tokenizer = use_project_template(tokenizer)
+        self._lora = [m for m in self.model.modules() if hasattr(m, "lora_a")]
         self._cache = None
         self._cached_tokens: list[int] = []  # the tokens self._cache has already read
         self.reused_tokens = 0  # of the last prompt; for benchmarks and tests
@@ -48,8 +49,17 @@ class LLMEngine:
         tools: list[dict] | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
+        adapter: bool = True,
     ) -> Iterator[str]:
-        """Yield the reply piece by piece as tokens are generated."""
+        """Yield the reply piece by piece as tokens are generated.
+
+        `adapter=False` answers with the original weights, for work the adapter was not
+        trained for. The adapter is a separate small sum added to the original layers, so
+        multiplying it by zero switches it off without loading a second model.
+        """
+        if not adapter and self._lora:
+            yield from self._stream_original(messages, tools, temperature, max_tokens)
+            return
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
 
@@ -74,6 +84,20 @@ class LLMEngine:
             self._keep_cache(cache, prompt + generated)
             raise
         self._keep_cache(cache, prompt + generated)
+
+    def _stream_original(self, *args) -> Iterator[str]:
+        scales = [layer.scale for layer in self._lora]
+        # What the trained model has read does not fit the original one, and the other way round.
+        kept = self._cache, self._cached_tokens
+        self._cache, self._cached_tokens = None, []
+        try:
+            for layer in self._lora:
+                layer.scale = 0.0
+            yield from self.stream(*args)
+        finally:
+            for layer, scale in zip(self._lora, scales, strict=True):
+                layer.scale = scale
+            self._cache, self._cached_tokens = kept
 
     def _take_cache(self, prompt: list[int]) -> tuple[list, int]:
         """Return a cache holding a prefix of `prompt`, and the length of that prefix.

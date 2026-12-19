@@ -129,7 +129,14 @@ Added in Phase 11 (off by default, `VOICEAGENT_ALL_TOOLS=true`; the published re
 | `edit_file` (replaces one piece of text) | approval required, shown as a diff |
 | `run_tests` (pytest in a Docker container) | approval required |
 
-Still planned: tasks, document search and memory tools (with Phase 12).
+Added in Phase 12 (same switch):
+
+| Tool | Permission |
+|---|---|
+| `search_documents` (the project's `.md` and `.txt` files) | safe, read-only |
+| `recall` (look up saved facts) | safe, read-only |
+| `remember` (save a fact) | approval required |
+| `forget` (delete a fact) | approval required |
 
 **MCP server** (`uv run --no-sync python -m voiceagent.mcp.server`): offers the tools to other programs over standard input and output, without a network port. Only `safe` tools are offered. The server cannot know whether another program really asked its user, so nothing that needs a yes is available there.
 
@@ -156,7 +163,15 @@ Each tool is one class with a Pydantic input model, an output model, a permissio
 
 Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is needed. Deleting a memory removes it from both stores.
 
-Built so far: the storage for facts, the document splitter and the index. They are not connected to the assistant yet.
+All of this is off by default and starts with `VOICEAGENT_ALL_TOOLS=true`. The owner can list and delete saved facts and conversations with `uv run --no-sync python scripts/memory.py`.
+
+**Facts.** A fact is saved or deleted only after a yes. The newest 20 facts are placed in the system prompt, and older ones are found with `recall`. Checked with both real models: a name and a preference were still known after a simulated restart.
+
+**When documents are searched.** The LLM decides first. If it starts to answer without a tool although the question clearly fits the documents, it is stopped at its first word, the documents are searched, and it answers again. Searching before the LLM was tried first and dropped: on 30 requests for other tools, the right tool was used only 15 times instead of 30. With the search as a fallback it is 30 of 30 again, small talk stays without a search (15 of 15), and document questions are answered correctly in 15 of 18 tries with both models (before: original 1, v2 2). These are small informal checks that were also used to choose the design, not test results.
+
+**Summaries.** After 12 exchanges the oldest four leave the prompt. Notes about them are written while the assistant listens, and the shortened prompt is read in advance. The first token of the next answer then takes 55 to 70 ms instead of 530 to 730 ms (single runs). The notes take 2 to 3 s in the background, and they stop if the user speaks.
+
+The notes are written by the **original weights**, also when the fine-tuned adapter is in use. Notes written by v2 left out the city, the travel companion and the budget, and it then answered 1 of 3 questions about the first turns. LoRA is a small sum added to the original layers, so multiplying it by zero for this one call gives exactly the original model, without loading it a second time. With that, v2 answered 5 of 6 questions in two conversations. In the missed one, the notes did not say whose birthday it was, and v2 made up an age. Summaries lose details; that limit remains.
 
 **Document search, measured 2026-12-19** on three sets of 50 questions about this project's own documents (114 pieces). Each set was written before any search was run on it. Recall@5 is the share of questions with a right section among the first five results; the target is 0.85.
 
