@@ -27,6 +27,7 @@ from voiceagent.memory.split import split_document
 
 DOCUMENTS = "documents"
 FACTS = "facts"
+NEWEST = 20  # facts that are always in the prompt
 CANDIDATES = 20  # taken from each of the two lists before they are merged
 RANK_CONSTANT = 60  # the usual value for reciprocal rank fusion
 # Left out of the word search: they are in nearly every text and would decide between texts that
@@ -259,6 +260,11 @@ class Memory:
 
     def all(self) -> list[Fact]:
         return self._store.all()
+
+    def newest(self, limit: int = NEWEST) -> list[Fact]:
+        """The facts that are always in the prompt. Older ones are found with `recall`."""
+        facts = sorted(self._store.all(), key=lambda fact: (fact.updated_at, fact.id))
+        return facts[-limit:]
 
 
 def _hash(text: str) -> str:

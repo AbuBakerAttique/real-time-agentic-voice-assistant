@@ -104,44 +104,46 @@ def print_summary(turns) -> None:
 
 
 async def run(args) -> None:
+    from voiceagent.app import Toolbox
     from voiceagent.mcp.client import external_tools
 
     settings = Settings()
     async with external_tools(settings.mcp_servers) as external:
-        await converse(args, settings, external)
+        toolbox = Toolbox(settings)
+        try:
+            await converse(args, settings, external, toolbox)
+        finally:
+            toolbox.close()
 
 
-async def converse(args, settings: Settings, external: list) -> None:
+async def converse(args, settings: Settings, external: list, toolbox) -> None:
     from voiceagent.agent.graph import Agent
     from voiceagent.audio.microphone import Microphone
     from voiceagent.audio.speaker import Speaker
     from voiceagent.core.workers import run_mlx, run_tts
     from voiceagent.llm.conversation import Conversation
     from voiceagent.llm.engine import LLMEngine
-    from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT
+    from voiceagent.llm.summary import update_summary
     from voiceagent.pipeline.assistant import VoiceAssistant
     from voiceagent.stt import load_stt
-    from voiceagent.tools import default_registry, full_registry
     from voiceagent.tts.kokoro import KokoroTTS
     from voiceagent.vad.endpointer import Endpointer
     from voiceagent.vad.loudness import LoudnessGate
     from voiceagent.vad.silero import SileroVAD
 
-    system_prompt = FULL_AGENT_SYSTEM_PROMPT if settings.all_tools else AGENT_SYSTEM_PROMPT
     print("Loading models...")
     stt = await run_mlx(load_stt, settings)
     await run_mlx(stt.warm_up)
     llm = await run_mlx(LLMEngine, settings)
-    registry = full_registry() if settings.all_tools else default_registry()
     for tool in external:
-        registry.register(tool)
+        toolbox.registry.register(tool)
     agent = Agent(
         llm,
-        registry,
+        toolbox.registry,
         on_tool=lambda call, result: print(f"  [{call.name} {call.arguments}: {result.status}]"),
         on_details=print,
     )
-    await run_mlx(llm.warm_up, system_prompt, agent.tools)
+    await run_mlx(llm.warm_up, toolbox.system_prompt(), agent.tools)
     # mlx-audio prints "Creating new KokoroPipeline..." on first use. Nothing else
     # prints during start-up, so hiding stdout for these two calls hides only that.
     with contextlib.redirect_stdout(io.StringIO()):
@@ -163,6 +165,8 @@ async def converse(args, settings: Settings, external: list) -> None:
         print(f"  {who:>9}: {text}")
 
     def show_turn(turn) -> None:
+        if turn.answered or (turn.interrupted and turn.reply):
+            toolbox.save_turn(turn.user_text, turn.reply)
         if turn.ignored:
             heard = f", heard {turn.user_text!r}" if turn.user_text else ""
             print(f"  (ignored: {turn.ignored}{heard})")
@@ -182,6 +186,16 @@ async def converse(args, settings: Settings, external: list) -> None:
         Speaker(tts.sample_rate) as speaker,
         Microphone(vad.sample_rate, vad.frame_size, settings.input_device) as mic,
     ):
+        conversation = Conversation(toolbox.system_prompt(), max_turns=settings.history_turns)
+
+        def update_prompt() -> None:
+            conversation.system_prompt = toolbox.system_prompt()
+
+        toolbox.on_memory_change(update_prompt)
+
+        async def summarise() -> None:
+            await update_summary(llm, conversation, agent.tools)
+
         barge_in = settings.barge_in
         if barge_in and speaker.is_loudspeaker:
             barge_in = False
@@ -192,9 +206,10 @@ async def converse(args, settings: Settings, external: list) -> None:
             agent,
             tts,
             speaker,
-            Conversation(system_prompt, max_turns=settings.history_turns),
+            conversation,
             loudness=LoudnessGate(settings.background_margin_db),
             barge_in_ms=settings.barge_in_ms if barge_in else None,
+            when_idle=summarise if settings.all_tools else None,
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=show_text,
             on_turn=show_turn,

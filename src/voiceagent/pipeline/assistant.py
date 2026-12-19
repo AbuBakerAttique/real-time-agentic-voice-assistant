@@ -27,7 +27,7 @@ import asyncio
 import contextlib
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from enum import StrEnum
@@ -88,6 +88,7 @@ class VoiceAssistant:
         conversation: Conversation,
         loudness: LoudnessGate | None = None,
         barge_in_ms: int | None = None,  # None: the user cannot interrupt
+        when_idle: Callable[[], Awaitable] | None = None,  # after a turn; stopped when they speak
         on_state: Callable[[State], None] | None = None,
         on_text: Callable[[str, str], None] | None = None,  # (who, text)
         on_turn: Callable[[TurnRecord], None] | None = None,
@@ -99,6 +100,8 @@ class VoiceAssistant:
         self.conversation = conversation
         self.loudness = loudness
         self.barge_in_ms = barge_in_ms
+        self._when_idle = when_idle
+        self._idle_work: asyncio.Task | None = None
         self._on_state = on_state
         self._on_text = on_text or (lambda who, text: None)
         self._on_turn = on_turn or (lambda record: None)
@@ -300,6 +303,18 @@ class VoiceAssistant:
         self.speaker.play(audio)
         await self.speaker.drained()
 
+    async def _work_while_idle(self) -> None:
+        try:
+            await self._when_idle()
+        except Exception:
+            log.exception("Work between two turns failed")
+
+    async def _stop_idle_work(self) -> None:
+        if self._idle_work is not None:
+            self._idle_work.cancel()
+            await asyncio.wait([self._idle_work])
+            self._idle_work = None
+
     async def run(self, mic, vad, endpointer: Endpointer) -> None:
         """Listen forever (until cancelled), answering one utterance at a time."""
         pending: asyncio.Queue[Utterance] = asyncio.Queue(maxsize=1)
@@ -313,6 +328,7 @@ class VoiceAssistant:
         async def answer_turns() -> None:
             while True:
                 utterance = await pending.get()
+                await self._stop_idle_work()  # it would keep the GPU busy
                 # A task of its own, so that an interruption ends the turn but not this loop.
                 self._turn = asyncio.create_task(self.handle_utterance(utterance))
                 await self._turn
@@ -321,6 +337,8 @@ class VoiceAssistant:
                 # only be the user, perhaps just starting to speak.
                 if self.barge_in_ms is None:
                     clear_hearing()
+                if self._when_idle is not None:
+                    self._idle_work = asyncio.create_task(self._work_while_idle())
 
         worker = asyncio.create_task(answer_turns())
         self.state = State.LISTENING
@@ -332,6 +350,8 @@ class VoiceAssistant:
             ):
                 if worker.done():  # only a bug can end the worker; surface it
                     worker.result()
+                if self._idle_work is not None:
+                    self._idle_work.cancel()  # the user speaks; be ready when they finish
                 if self._answer_audio is not None:
                     if isinstance(event, Utterance) and not self._answer_audio.done():
                         self._answer_audio.set_result(event)
@@ -348,6 +368,7 @@ class VoiceAssistant:
             worker.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await worker
+            await self._stop_idle_work()
 
 
 def is_echo(heard: str, said: str) -> bool:

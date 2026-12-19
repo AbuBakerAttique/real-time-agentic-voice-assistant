@@ -1,0 +1,103 @@
+"""Puts the tools, the memory and the prompt together, for the voice app and the typed chat."""
+
+import logging
+from collections.abc import Callable
+from pathlib import Path
+
+from voiceagent.core.settings import PROJECT_ROOT, Settings
+from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT, with_memory
+from voiceagent.memory.facts import FactStore
+from voiceagent.memory.history import HistoryStore
+from voiceagent.memory.index import Index, Memory
+from voiceagent.tools import DATABASE, default_registry, full_registry
+from voiceagent.tools.builtin.memory_tools import Forget, Recall, Remember
+from voiceagent.tools.builtin.read_file import read_text
+from voiceagent.tools.builtin.search_documents import SearchDocuments
+from voiceagent.tools.sandbox import Workspace
+
+log = logging.getLogger(__name__)
+
+DOCUMENT_TYPES = {".md", ".txt"}
+
+
+class Toolbox:
+    """`registry` and `system_prompt()`. The prompt changes when a fact is saved or deleted."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        root: Path = PROJECT_ROOT,
+        database: Path = DATABASE,
+        make_embedder: Callable | None = None,
+    ):
+        self._index: Index | None = None
+        self._memory: Memory | None = None
+        self._on_change: Callable[[], None] = lambda: None
+        self._history: HistoryStore | None = None
+        if not settings.all_tools:
+            self.registry = default_registry(root, database)
+            return
+        self.registry = full_registry(root, database)
+        self._history = HistoryStore(database)
+        self._conversation: int | None = None
+        try:
+            self._index = Index(database.parent / "qdrant", (make_embedder or _embedder)(settings))
+        except Exception:
+            # For example a second assistant is running: only one can open the index.
+            log.exception("Memory and document search are off")
+            return
+        self._index.update_documents(read_documents(Workspace(root)))
+        self._memory = Memory(FactStore(database), self._index)
+        for tool in (
+            SearchDocuments(self._index),
+            Recall(self._memory),
+            Remember(self._memory, lambda: self._on_change()),
+            Forget(self._memory, lambda: self._on_change()),
+        ):
+            self.registry.register(tool)
+
+    @property
+    def keeps_history(self) -> bool:
+        return self._history is not None
+
+    def on_memory_change(self, callback: Callable[[], None]) -> None:
+        self._on_change = callback
+
+    def system_prompt(self) -> str:
+        if self._history is None:
+            return AGENT_SYSTEM_PROMPT
+        if self._memory is None:
+            return FULL_AGENT_SYSTEM_PROMPT
+        return with_memory(FULL_AGENT_SYSTEM_PROMPT, [fact.text for fact in self._memory.newest()])
+
+    def save_turn(self, user: str, reply: str) -> None:
+        """Keep a finished turn. A full disk must not end the conversation."""
+        if self._history is None:
+            return
+        try:
+            if self._conversation is None:
+                self._conversation = self._history.start()
+            self._history.add(self._conversation, user, reply)
+        except Exception:
+            log.exception("The turn could not be saved")
+
+    def close(self) -> None:
+        if self._index is not None:
+            self._index.close()
+
+
+def read_documents(workspace: Workspace) -> dict[str, str]:
+    documents = {}
+    for real in workspace.files():
+        if real.suffix.lower() in DOCUMENT_TYPES:
+            try:
+                documents[workspace.relative(real)] = read_text(real)
+            except Exception:
+                log.warning("A document could not be read and is left out")
+    return documents
+
+
+def _embedder(settings: Settings):
+    from voiceagent.memory.embeddings import Embedder
+
+    return Embedder(settings)

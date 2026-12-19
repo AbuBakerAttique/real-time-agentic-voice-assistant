@@ -22,12 +22,12 @@ from voiceagent.core.settings import Settings, enforce_offline
 enforce_offline()
 
 from voiceagent.agent.graph import Agent  # noqa: E402
+from voiceagent.app import Toolbox  # noqa: E402
 from voiceagent.core.workers import run_mlx, run_tts  # noqa: E402
 from voiceagent.llm.conversation import Conversation  # noqa: E402
-from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT  # noqa: E402
+from voiceagent.llm.summary import update_summary  # noqa: E402
 from voiceagent.mcp.client import external_tools  # noqa: E402
 from voiceagent.pipeline.responder import ReplyStats, stream_reply  # noqa: E402
-from voiceagent.tools import default_registry, full_registry  # noqa: E402
 
 log = logging.getLogger("chat")
 
@@ -90,7 +90,7 @@ def show_tool(call, result) -> None:
     print(f"\n  [{call.name} {call.arguments}: {result.status}]", flush=True)
 
 
-async def keyboard_chat(assistant: Assistant) -> None:
+async def keyboard_chat(assistant: Assistant, toolbox: Toolbox) -> None:
     while True:
         text = (await asyncio.to_thread(input, "you> ")).strip()
         if text == "/quit":
@@ -99,23 +99,34 @@ async def keyboard_chat(assistant: Assistant) -> None:
             assistant.conversation.clear()
             print("  [history cleared]\n")
         elif text:
+            before = list(assistant.conversation.turns)
             await assistant.answer(text)
+            if assistant.conversation.turns != before:
+                toolbox.save_turn(*assistant.conversation.turns[-1])
+            if toolbox.keeps_history:
+                await update_summary(assistant.llm.llm, assistant.conversation, assistant.llm.tools)
 
 
 async def main_async(mute: bool) -> None:
     from voiceagent.llm.engine import LLMEngine
 
     settings = Settings()
-    system_prompt = FULL_AGENT_SYSTEM_PROMPT if settings.all_tools else AGENT_SYSTEM_PROMPT
-    registry = full_registry() if settings.all_tools else default_registry()
+    toolbox = Toolbox(settings)
+    registry = toolbox.registry
     print("Loading models...")
     llm = await run_mlx(LLMEngine, settings)
     async with contextlib.AsyncExitStack() as stack:
+        stack.callback(toolbox.close)
         for tool in await stack.enter_async_context(external_tools(settings.mcp_servers)):
             registry.register(tool)
         agent = Agent(llm, registry, on_tool=show_tool, on_details=lambda text: print(f"\n{text}"))
-        await run_mlx(llm.warm_up, system_prompt, agent.tools)
-        conversation = Conversation(system_prompt, max_turns=settings.history_turns)
+        await run_mlx(llm.warm_up, toolbox.system_prompt(), agent.tools)
+        conversation = Conversation(toolbox.system_prompt(), max_turns=settings.history_turns)
+
+        def update_prompt() -> None:
+            conversation.system_prompt = toolbox.system_prompt()
+
+        toolbox.on_memory_change(update_prompt)
 
         tts = speaker = None
         if not mute:
@@ -125,7 +136,7 @@ async def main_async(mute: bool) -> None:
             tts = await run_tts(KokoroTTS, settings)
             await run_tts(tts.synthesize, "Warm up.")
             speaker = await stack.enter_async_context(Speaker(tts.sample_rate))
-        await keyboard_chat(Assistant(agent, conversation, tts, speaker))
+        await keyboard_chat(Assistant(agent, conversation, tts, speaker), toolbox)
 
 
 def main() -> None:
