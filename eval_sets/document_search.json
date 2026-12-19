@@ -1,0 +1,520 @@
+{
+ "about": "Questions about this project's own documents and the sections that answer them. Finding any one of them counts. Written by the AI coding assistant before the first search was run; not reviewed by the owner.",
+ "documents_at_commit": "f71e4b4",
+ "questions": [
+  {
+   "question": "How much memory does this laptop have?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine"
+    }
+   ]
+  },
+  {
+   "question": "Why did we pick Qwen 3 instead of the newer 3.5 model?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Selection check"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Conversational LLM"
+    }
+   ]
+  },
+  {
+   "question": "Is Whisper really streaming?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Streaming support"
+    }
+   ]
+  },
+  {
+   "question": "Which public datasets may we use for training?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "3. Datasets"
+    },
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Sources"
+    }
+   ]
+  },
+  {
+   "question": "How much disk space will everything take?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "5. Storage estimate"
+    },
+    {
+     "path": "README.md",
+     "heading": "Setup"
+    }
+   ]
+  },
+  {
+   "question": "What could go wrong in this project?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "6. Technical risks"
+    }
+   ]
+  },
+  {
+   "question": "Does anything here cost money?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "7. Zero-cost"
+    },
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Zero-cost rule"
+    }
+   ]
+  },
+  {
+   "question": "How much memory does training need?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Fine-tuning (assistant stopped)"
+    }
+   ]
+  },
+  {
+   "question": "How much RAM does the assistant use while it runs?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Running the assistant"
+    }
+   ]
+  },
+  {
+   "question": "Which Python version should I use and why?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Tools"
+    }
+   ]
+  },
+  {
+   "question": "How long do I wait after I stop talking until I hear something?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "1. End-to-end latency"
+    },
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "(top)"
+    },
+    {
+     "path": "README.md",
+     "heading": "Measurements"
+    }
+   ]
+  },
+  {
+   "question": "Do the tools make the assistant slower?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "With tools"
+    }
+   ]
+  },
+  {
+   "question": "Why does the prompt cache matter?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "2. LLM: reusing"
+    }
+   ]
+  },
+  {
+   "question": "How quickly does Kokoro make a sentence?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "3. Text to speech"
+    }
+   ]
+  },
+  {
+   "question": "Which speech recogniser makes fewer mistakes?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "4. Speech recognition"
+    }
+   ]
+  },
+  {
+   "question": "What happens when other people talk in the background?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "Replies to background voices"
+    }
+   ]
+  },
+  {
+   "question": "Does typing on the keyboard trigger the assistant?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "Silence and typing"
+    }
+   ]
+  },
+  {
+   "question": "How can I repeat the speed measurements?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "6. Repeat the measurements"
+    }
+   ]
+  },
+  {
+   "question": "Which performance problems are not solved yet?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "5. What is still open"
+    }
+   ]
+  },
+  {
+   "question": "What are the principles behind the design?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "1. Design principles"
+    }
+   ]
+  },
+  {
+   "question": "Which states can a conversation be in?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "Conversation states"
+    }
+   ]
+  },
+  {
+   "question": "What is the time budget for each step of a reply?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "Latency budget"
+    }
+   ]
+  },
+  {
+   "question": "Which tools need my approval?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "Can other programs use our tools?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "Where are my preferences stored?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "6. Memory and RAG"
+    }
+   ]
+  },
+  {
+   "question": "How is the assistant protected against malicious text in files?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "7. Security model"
+    }
+   ]
+  },
+  {
+   "question": "Which conditions do we compare in the experiment?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "8. Experiment design"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Method"
+    }
+   ]
+  },
+  {
+   "question": "Why don't we use Pipecat?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "9. Technology decisions"
+    }
+   ]
+  },
+  {
+   "question": "In which folder is the code for voice detection?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "10. Folder structure"
+    }
+   ]
+  },
+  {
+   "question": "How many tool calls can it make for one question?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "4. Agent workflow"
+    }
+   ]
+  },
+  {
+   "question": "Where do the training examples come from?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Sources"
+    }
+   ]
+  },
+  {
+   "question": "How do we make sure no test questions leak into the training data?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Checks"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Rules"
+    }
+   ]
+  },
+  {
+   "question": "What are the weaknesses of the training data?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Known limits"
+    }
+   ]
+  },
+  {
+   "question": "What changed in the second version of the data?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Version 2"
+    }
+   ]
+  },
+  {
+   "question": "How do I build the dataset again?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Rebuild"
+    }
+   ]
+  },
+  {
+   "question": "How good was the model before fine-tuning?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Baseline"
+    }
+   ]
+  },
+  {
+   "question": "What is the main weakness of the original model?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "What the baseline shows"
+    }
+   ]
+  },
+  {
+   "question": "Did the first fine-tuned model ask back less often?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "First fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "How well did version two do on the new questions?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Second fine-tuned model"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Re-run with"
+    }
+   ]
+  },
+  {
+   "question": "Did the model forget general knowledge through training?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Check for lost abilities"
+    }
+   ]
+  },
+  {
+   "question": "How are the answers scored?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Method"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Format"
+    }
+   ]
+  },
+  {
+   "question": "What kinds of requests are in the test set?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Contents"
+    }
+   ]
+  },
+  {
+   "question": "May the test questions be changed later?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Rules"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "(top)"
+    }
+   ]
+  },
+  {
+   "question": "Who checked the test examples?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "How the examples are made"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Limits"
+    },
+    {
+     "path": "eval_sets/README.md",
+     "heading": "(top)"
+    }
+   ]
+  },
+  {
+   "question": "What is the research question?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Research question"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "8. Experiment design"
+    }
+   ]
+  },
+  {
+   "question": "How do I install the project?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Setup"
+    }
+   ]
+  },
+  {
+   "question": "How do I start talking to it?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Talk to it"
+    }
+   ]
+  },
+  {
+   "question": "Which models are used and what are their licences?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Models"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Other models"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Conversational LLM"
+    }
+   ]
+  },
+  {
+   "question": "When is the interruption feature finished?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 13"
+    }
+   ]
+  },
+  {
+   "question": "What do I have to build for the web interface?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 14"
+    }
+   ]
+  }
+ ]
+}
