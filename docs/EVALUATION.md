@@ -137,6 +137,21 @@ Training: the same settings as v1 with 500 steps ([v2.yaml](../configs/train/v2.
 - **The detailed prompt** was chosen from eight versions on 150 training examples and confirmed on 74 validation examples (63.5% with the old prompt, 87.8% with the new one). It was not changed after the test run.
 - **Repeatability.** A second run on the validation examples gave 148 of 148 identical answers. The test run itself was done once.
 
+## Check for lost abilities
+
+Fine-tuning can damage abilities that it was not meant to change. [retention.py](../ml/evaluation/retention.py) compares the original model and v2 on two public question sets with an MIT licence: 1,140 questions from [MMLU](https://huggingface.co/datasets/cais/mmlu) (20 from each of 57 subjects) and 200 from [GSM8K](https://huggingface.co/datasets/openai/gsm8k). The questions, the prompts and the limits were fixed before any model was run. An ability counts as kept if we can be 95% sure that v2 lost less than 3 points on MMLU, or 10 points on GSM8K, which has fewer questions.
+
+**Not measured yet.**
+
+```bash
+mkdir -p data/raw/mmlu data/raw/gsm8k
+curl -fL -o data/raw/mmlu/test.parquet https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet
+curl -fL -o data/raw/gsm8k/test.parquet https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet
+uv run --no-sync python -m ml.evaluation.retention run
+uv run --no-sync python -m ml.evaluation.retention run --adapter models/adapters/v2/best
+uv run --no-sync python -m ml.evaluation.retention report
+```
+
 ## Limits
 
 - 120 of the 240 examples in the first set were checked only by the AI assistant that drafted them. The project owner approved all 160 of the second set.
