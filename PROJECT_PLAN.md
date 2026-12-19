@@ -56,7 +56,7 @@ Effort assumes part-time work and is a rough estimate.
 ### Phase 2: Model selection and architecture
 - [x] Models selected with alternatives
 - [x] Architecture, folder structure, roadmap, acceptance criteria
-- [ ] Approved by you
+- [x] Approved by you
 
 ### Phase 3: Download and test pretrained models
 **Learn:** quantization, unified memory, chat templates, tokenization.
@@ -194,13 +194,14 @@ Effort assumes part-time work and is a rough estimate.
 - No framework, so there is no type check or build (changed 2026-12-19). Instead, the server side is covered by tests, and the page was checked in Chrome with the real models.
 
 ### Phase 15: MLOps, testing, documentation
-**Build:** CI, DVC with a local remote, end-to-end tests, full documentation, screenshots, demo video.
+**Build:** CI, full documentation, licence, screenshots, demo video.
 
 **Accept when:**
 - CI passes on GitHub (without downloading large models).
 - Core module test coverage ≥ 80%.
 - A clean clone can be installed and evaluated by following the README only.
-- README results match logged MLflow runs.
+- README results match the stored result files.
+- MLflow and DVC were dropped (2026-12-19): only two versions were trained to the end, and their configurations, data manifests and scores are already in git.
 
 ## Interview topics by phase
 

@@ -2,46 +2,31 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. You can interrupt it by speaking. A web interface shows the conversation, the tool calls, the memory and the measured results. This README describes only what exists and what is planned.
-
-## Research question
-
-Can parameter-efficient fine-tuning (QLoRA) of a small local LLM improve conversational understanding, tool-calling accuracy and task completion in a real-time agentic voice assistant?
-
-The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original model under equal conditions. Results will be published here as measured, whether or not fine-tuning helps.
-
-## Progress
-
-| Stage | Status |
+| Talk: tools, and a question before anything is saved | Results: charts read from the test files |
 |---|---|
-| Feasibility study and licence check | ✅ Done |
-| Architecture and roadmap | ✅ Done |
-| Python environment with locked dependencies | ✅ Done |
-| Model download script with pinned revisions | ✅ Done |
-| Offline smoke tests for each model | ✅ Done |
-| Base model selection (Qwen3 vs Qwen3.5) | ✅ Done |
-| Continuous integration (lint and tests) | ✅ Done |
-| Basic voice conversation (terminal) | ✅ Done |
-| Speech and latency benchmarks ([report](benchmarks/REPORT.md)) | ✅ Done |
-| First five tools with permissions and approval (typed test only) | ✅ Done |
-| Agent loop with tools and spoken approval (LangGraph) | ✅ Done |
-| Frozen test set for tool use ([details](eval_sets/README.md)) | ✅ Done |
-| Training data v1 ([dataset card](docs/DATASET.md)) | ✅ Done |
-| Baseline evaluation of the original model ([report](docs/EVALUATION.md)) | ✅ Done |
-| First fine-tuned model ([results](docs/EVALUATION.md#first-fine-tuned-model-v1)): uses tools more reliably, but asks back less often | ✅ Done |
-| Second fine-tuned model ([results](docs/EVALUATION.md#second-fine-tuned-model-v2)): 89.4% correct on 160 new questions, original 80.6% | ✅ Done |
-| Check of general knowledge (v2 lost about 1.7 points on MMLU, none on GSM8K) | ✅ Done |
-| Speed of v2 in the assistant, and [model card](docs/MODEL_CARD.md): as fast as the original, but it sometimes searches files for no reason in ordinary conversation | ✅ Done |
-| Project tools with approval, Docker test box, MCP server and client, prompt injection tests ([design](docs/ARCHITECTURE.md)) | ✅ Done |
-| Memory and document search (optional, `VOICEAGENT_ALL_TOOLS=true`) | ✅ Done |
-| Barge-in interruption (always on in the browser version, optional in the terminal) | ✅ Done |
-| Web interface: conversation, tool calls, approval by voice or button, memory, results | ✅ Done |
+| ![A conversation in the browser. The assistant asks for permission before it saves a note.](docs/images/talk.png) | ![Bar charts that compare the original model with two fine-tuned versions.](docs/images/results.png) |
 
-The full roadmap with acceptance criteria is in [PROJECT_PLAN.md](PROJECT_PLAN.md).
+- **Talks naturally:** speak, pause, hear the answer about 1.5 seconds after you stop. Interrupt it by speaking.
+- **Uses tools:** time, calculator, notes, files, git, document search, tests in a Docker box. Anything that changes something needs your yes, by voice or button.
+- **Remembers:** facts about you and past conversations, stored on your Mac, which you can see and delete.
+- **Fine-tuned and measured:** a QLoRA adapter for a 4B model, compared with the original on frozen test sets, including where it got worse.
 
-## What works today
+## Did fine-tuning help?
 
-A spoken conversation in the terminal: you speak, pause, and hear the answer. It remembers up to 12 recent exchanges, so follow-up questions work. Before it saves a note, it reads the note back and waits for a spoken yes; "no", silence or an unclear answer saves nothing.
+The research question: can QLoRA fine-tuning of a small local LLM make a voice assistant better at using tools?
+
+| | Original Qwen3-4B | Fine-tuned (v2) |
+|---|---:|---:|
+| **Tool use, 160 new questions** | 80.6% | **89.4%** (p = 0.001) |
+| General knowledge (MMLU, 1,140 questions) | **70.0%** | 68.3% |
+| Maths word problems (GSM8K, 200 questions) | 88.0% | 90.0% (not proven) |
+| **Everyday chat, replies with a needless tool call** | **4 of 64** | 19 of 64 |
+
+**Yes for tools, no for ordinary conversation.** The fine-tuned model calls the right tool more often and asks back when a detail is missing. But it also searches files when nobody asked, and its explanations are very short. The original model therefore stays the default. The v2 weights are not published yet.
+
+The tool test was frozen before its training data was made. The first version (v1) got worse at asking back, which is why there is a v2. Everything, including the failures: [evaluation report](docs/EVALUATION.md), [model card](docs/MODEL_CARD.md), [training data](docs/DATASET.md).
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -58,7 +43,6 @@ flowchart LR
 - **Recovers from failures:** if speech recognition, the LLM or text-to-speech fails, the error is logged, the turn is dropped and the assistant listens again. `uv run voiceagent --fail-once llm` demonstrates it.
 - **Ignores non-speech:** a 2-minute live test of silence and typing produced no replies.
 - **Ignores quiet background voices:** speech more than 12 dB below the user's recent turns is not answered.
-
 - **Reuses what the LLM has already read:** the KV cache is kept between turns, so only the new message is processed (prompt caching).
 
 ### Measurements
@@ -88,14 +72,12 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
 - In the terminal you can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. The browser version (`voiceagent --web`) removes the assistant's own voice from the microphone. In one test of about 5 minutes through the MacBook speakers it never interrupted itself; other speakers and rooms were not tested.
 - Occasional slow turn, only without `VOICEAGENT_ALL_TOOLS=true`: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
-- The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
+- The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?".
 - The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
 - The fine-tuned model uses tools more reliably, but in ordinary conversation it answers very briefly and sometimes searches files for no reason. The original model is therefore the default ([model card](docs/MODEL_CARD.md)).
 - English only. Long-term memory is off by default. Summaries of long conversations can lose details.
 
-## Planned architecture
-
-This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; so are interruption and the web interface.
+### The whole system
 
 ```mermaid
 flowchart LR
@@ -108,7 +90,7 @@ flowchart LR
     VAD[Silero VAD<br/>is someone speaking?]
     STT[Parakeet<br/>speech to text]
     Agent[Agent<br/>LangGraph]
-    LLM[Qwen3-4B<br/>to be fine-tuned]
+    LLM[Qwen3-4B<br/>original or fine-tuned]
     TTS[Kokoro<br/>text to speech]
     Tools[Tools<br/>with permissions]
     Memory[(Memory<br/>SQLite + Qdrant)]
@@ -124,7 +106,7 @@ flowchart LR
 
 Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## How one conversation turn will work
+### One conversation turn
 
 Interruption ("barge-in") means: if you start talking while it is speaking, it stops and listens. In the terminal this needs headphones; the browser version also works through the MacBook speakers.
 
@@ -139,7 +121,7 @@ stateDiagram-v2
   Speaking --> Listening: finished, or you interrupt
 ```
 
-## How it will decide what to do
+### Deciding what to do
 
 The model only proposes a tool call. Code validates it and enforces permissions.
 
@@ -158,16 +140,16 @@ flowchart TD
   Run -->|result or error| Decide
 ```
 
-## How fine-tuning will be tested
+### Testing the fine-tuning
 
-Both models answer the same frozen test set, which is written before any training data so it cannot leak into training.
+Both models answer the same frozen test questions, and the questions do not appear in the training data.
 
 ```mermaid
 flowchart LR
   Test[(Frozen test set)]
   Data[(Training data)] --> Train[QLoRA fine-tuning]
   Base[Qwen3-4B] --> Train
-  Train --> Tuned[VoiceAgent-4B-v1]
+  Train --> Tuned[Fine-tuned adapter]
   Base --> Eval[Same evaluation]
   Tuned --> Eval
   Test --> Eval
@@ -178,7 +160,7 @@ flowchart LR
 
 | Role | Model | Licence |
 |---|---|---|
-| Language model (to be fine-tuned) | Qwen3-4B-Instruct-2507, 4-bit | Apache-2.0 |
+| Language model (fine-tuned with QLoRA) | Qwen3-4B-Instruct-2507, 4-bit | Apache-2.0 |
 | Speech-to-text | Parakeet TDT 0.6B v2 (NVIDIA, MLX) | CC BY 4.0 |
 | Speech-to-text, alternative | Whisper Small (MLX) | Apache-2.0 (upstream) |
 | Text-to-speech | Kokoro 82M | Apache-2.0 |
@@ -189,7 +171,7 @@ Why these were chosen, with memory estimates and risks: [docs/FEASIBILITY.md](do
 
 ## Setup
 
-Requirements: Apple Silicon Mac, [Homebrew](https://brew.sh), about 8 GB of free disk for models and dependencies beyond the Python environment.
+Requirements: Apple Silicon Mac, [Homebrew](https://brew.sh), about 8 GB of free disk for models and dependencies beyond the Python environment. Docker is needed only for the tool that runs tests.
 
 ```bash
 git clone https://github.com/AbuBakerAttique/real-time-agentic-voice-assistant.git
@@ -203,17 +185,23 @@ Developed on a MacBook Pro M4 Pro with 24 GB of memory.
 
 ## Talk to it
 
-Use headphones. With `VOICEAGENT_BARGE_IN=true` you can then interrupt the assistant by speaking.
-Through loudspeakers it does not listen while it speaks. macOS asks for microphone permission on the first run.
+```bash
+VOICEAGENT_ALL_TOOLS=true uv run voiceagent --web   # then open http://127.0.0.1:8765 in Chrome
+```
+
+Press **Start** and allow the microphone. Try "What is 18 percent of 240?", "Save a note to call Sam on Monday", or interrupt a long story.
+
+More ways to start it:
 
 ```bash
-uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop
-VOICEAGENT_ALL_TOOLS=true uv run voiceagent   # also with files, documents and memory
-uv run voiceagent --web                    # talk in Chrome at http://127.0.0.1:8765
+uv run voiceagent                          # in the terminal; use headphones; Ctrl+C to stop
+VOICEAGENT_BARGE_IN=true uv run voiceagent    # the same, and you can interrupt it
+uv run python scripts/chat.py              # type instead of speaking
 uv run python scripts/memory.py            # list or delete what it remembers
-uv run python scripts/chat.py              # type instead of speaking; can use the tools
 uv run python scripts/listen.py            # see what the voice activity detector hears
 ```
+
+Without `VOICEAGENT_ALL_TOOLS=true` it has only the five tools of the published tests (time, calculator, file search, git status, notes) and keeps no long-term memory.
 
 ## Try the models
 
@@ -226,12 +214,19 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, Qdrant, MCP, Starlette, Docker (test box only), MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA fine-tuning with our own training loop, ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-The web page is plain HTML, CSS and JavaScript without a framework.
-**Planned:** MLflow.
-practice update
+Python 3.12, uv, asyncio, LangGraph, MCP, Starlette, SQLite, Qdrant, MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA with our own training loop, ONNX Runtime, sounddevice, Docker (test box only), pytest, Ruff, GitHub Actions. The web page is plain HTML, CSS and JavaScript without a framework.
+
+## Documents
+
+| | |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Design, security model and the reasons for each choice |
+| [Evaluation report](docs/EVALUATION.md) | Original model, v1 and v2, with intervals and mistakes |
+| [Benchmark report](benchmarks/REPORT.md) | Speed, speech recognition, interruption |
+| [Model card](docs/MODEL_CARD.md), [dataset card](docs/DATASET.md) | The fine-tuned adapter and its training data |
+| [Feasibility study](docs/FEASIBILITY.md) | Models and licences that were considered |
+| [Project plan](PROJECT_PLAN.md) | The 15 phases and their acceptance criteria |
+
 ## Privacy
 
-All speech processing and inference are designed to run locally. The network is needed only to install dependencies and download models.
-
-_Last reviewed: 2026-12-18._
+All speech processing and inference run on your Mac. The network is needed only to install dependencies and download models. The assistant does not save audio. Notes, and with `VOICEAGENT_ALL_TOOLS=true` also facts and conversations, are stored in `storage/` on your Mac.

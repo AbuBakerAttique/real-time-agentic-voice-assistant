@@ -238,29 +238,23 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 | Agent | LangGraph | Explicit state graph with interrupt support for approvals |
 | LLM serving | `mlx-lm` as a library in a dedicated worker thread | Direct streaming and cancellation; the event loop is never blocked |
 | Vector store | Qdrant embedded | No extra service |
-| Experiment tracking | MLflow with a local SQLite backend | Free and offline; mlx-lm has no MLflow reporter, so we add a training callback |
+| Experiment tracking | Plain files in git, not MLflow | Only two versions were trained to the end. Their configurations, data manifests and scores are in the repository, so the numbers can be traced without another program |
 
 ## 10. Folder structure
 
 ```
 .
-├── CLAUDE.md                    Project context for Claude Code
 ├── PROJECT_PLAN.md              Phased roadmap and acceptance criteria
-├── PROJECT_PROGRESS.md          Status, experiments, known issues
 ├── README.md
 ├── LICENSE
 ├── pyproject.toml / uv.lock     Pinned Python dependencies
-├── Makefile                     setup, test, lint, run, train, eval
-├── .env.example
 ├── .github/workflows/ci.yml
 ├── docker/
 │   └── sandbox.Dockerfile       Isolated test runner
 ├── scripts/                     setup_macos.sh, download_models.py
 ├── configs/
-│   ├── app.yaml
 │   ├── data/                    Dataset recipes
-│   ├── train/                   smoke.yaml, v1_1k.yaml, ...
-│   └── eval/
+│   └── train/                   smoke.yaml, v1.yaml, v2.yaml
 ├── src/voiceagent/
 │   ├── core/                    settings, logging, errors, shared types
 │   ├── audio/                   capture, playback, resampling
@@ -273,18 +267,15 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 │   ├── tools/                   registry, permissions, sandbox, builtin/
 │   ├── mcp/                     MCP server and client
 │   ├── memory/                  SQLite, Qdrant, summariser, retrieval
-│   ├── api/                     browser version: Starlette server, WebSocket, page (static/)
-│   └── monitoring/              memory, CPU, GPU, timings
+│   └── api/                     browser version: Starlette server, WebSocket, page (static/)
 ├── ml/
 │   ├── data/                    download, clean, dedupe, validate, split, stats
-│   ├── training/                MLX-LM wrapper, checkpoints, MLflow callback
+│   ├── training/                Training loop on MLX-LM layers, checkpoints
 │   └── evaluation/              metrics, runners, reports, speech tests
-├── data/                        raw/ and processed/ (git-ignored, DVC-tracked)
+├── data/                        raw/ and processed/ (git-ignored; rebuilt from the recipes)
 ├── eval_sets/                   Frozen test sets (in git)
 ├── models/                      Weights and adapters (git-ignored)
-├── tests/                       unit/, integration/, e2e/, security/
+├── tests/                       unit/, integration/
 ├── benchmarks/                  Latency scripts and recorded results
 └── docs/                        ARCHITECTURE, FEASIBILITY, dataset and model cards
 ```
-
-Folders are created when their phase starts, not all at once.
