@@ -10,6 +10,13 @@ I fine-tuned a 4-billion-parameter language model for it with QLoRA on the same 
 
 *Real models at real speed, without sound. The questions were spoken by a computer voice.*
 
+<details>
+<summary><b>▶️ Show demo video (with sound)</b></summary>
+
+https://github.com/user-attachments/assets/1a1266de-6107-496b-b101-d05c58c7c0ca
+
+</details>
+
 [What it does](#what-it-does) · [Did fine-tuning help?](#did-fine-tuning-help) · [How it works](#how-it-works) · [Measurements](#measurements) · [Try it](#try-it) · [Limitations](#limitations)
 
 ## What it does
