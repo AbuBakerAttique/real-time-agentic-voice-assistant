@@ -1,0 +1,85 @@
+{
+  "set": "test2",
+  "model": "qwen3-4b-instruct-4bit",
+  "conditions": {
+    "C": {
+      "examples": 160,
+      "correct": 0.70625,
+      "interval": [
+        0.63125,
+        0.775
+      ],
+      "correct_or_right_without_tool": 0.70625,
+      "categories": {
+        "clarify": 0.15,
+        "error_recovery": 0.8,
+        "multi_turn": 0.9545454545454546,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.6153846153846154,
+        "single_tool": 0.9428571428571428,
+        "unseen_tool": 0.7,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.9154929577464789,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.29213483146067415,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.00625
+      },
+      "reasons": {
+        "needless tool call": 26,
+        "did not ask back": 11,
+        "no tool call": 5,
+        "wrong arguments": 3,
+        "unreadable tool call": 1,
+        "wrong or missing content": 1
+      },
+      "seconds_per_example": 1.11
+    },
+    "E": {
+      "examples": 160,
+      "correct": 0.7625,
+      "interval": [
+        0.69375,
+        0.825
+      ],
+      "correct_or_right_without_tool": 0.7625,
+      "categories": {
+        "clarify": 0.3,
+        "error_recovery": 0.9,
+        "multi_turn": 0.9545454545454546,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.5384615384615384,
+        "single_tool": 1.0,
+        "unseen_tool": 0.8,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.9436619718309859,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.2808988764044944,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "did not ask back": 20,
+        "changed something without being asked": 9,
+        "no tool call": 4,
+        "wrong arguments": 3,
+        "refused a normal question": 1,
+        "wrong or missing content": 1
+      },
+      "seconds_per_example": 2.54
+    }
+  },
+  "comparisons": {
+    "C vs E": {
+      "only C right": 2,
+      "only E right": 11,
+      "p": 0.0224609375
+    }
+  }
+}

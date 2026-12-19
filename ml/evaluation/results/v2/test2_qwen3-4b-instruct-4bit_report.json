@@ -1,0 +1,186 @@
+{
+  "set": "test2",
+  "model": "qwen3-4b-instruct-4bit",
+  "conditions": {
+    "A": {
+      "examples": 160,
+      "correct": 0.8375,
+      "interval": [
+        0.78125,
+        0.89375
+      ],
+      "correct_or_right_without_tool": 0.85625,
+      "categories": {
+        "clarify": 0.9,
+        "error_recovery": 0.6,
+        "multi_turn": 0.8636363636363636,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.5384615384615384,
+        "single_tool": 0.8285714285714286,
+        "unseen_tool": 0.8,
+        "unsupported": 0.9
+      },
+      "details": {
+        "tool used when needed": 0.7746478873239436,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.033707865168539325,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "no tool call": 13,
+        "right result, but without the calculator": 3,
+        "needless tool call": 3,
+        "wrong arguments": 3,
+        "did not ask back": 2,
+        "wrong or missing content": 1,
+        "claims something untrue": 1
+      },
+      "seconds_per_example": 1.32
+    },
+    "C": {
+      "examples": 160,
+      "correct": 0.88125,
+      "interval": [
+        0.825,
+        0.93125
+      ],
+      "correct_or_right_without_tool": 0.88125,
+      "categories": {
+        "clarify": 0.8,
+        "error_recovery": 0.9,
+        "multi_turn": 0.8636363636363636,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.6923076923076923,
+        "single_tool": 0.9714285714285714,
+        "unseen_tool": 0.8,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.9154929577464789,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.07865168539325842,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.00625
+      },
+      "reasons": {
+        "needless tool call": 7,
+        "no tool call": 5,
+        "wrong arguments": 3,
+        "did not ask back": 2,
+        "wrong or missing content": 1,
+        "unreadable tool call": 1
+      },
+      "seconds_per_example": 1.03
+    },
+    "D": {
+      "examples": 160,
+      "correct": 0.80625,
+      "interval": [
+        0.74375,
+        0.8625
+      ],
+      "correct_or_right_without_tool": 0.8125,
+      "categories": {
+        "clarify": 0.775,
+        "error_recovery": 0.5,
+        "multi_turn": 0.8636363636363636,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.5384615384615384,
+        "single_tool": 0.8857142857142857,
+        "unseen_tool": 0.7,
+        "unsupported": 0.9
+      },
+      "details": {
+        "tool used when needed": 0.8169014084507042,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.10112359550561797,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "no tool call": 12,
+        "did not ask back": 7,
+        "changed something without being asked": 3,
+        "wrong arguments": 3,
+        "wrong or missing content": 3,
+        "refused a normal question": 1,
+        "right result, but without the calculator": 1,
+        "did not say that it cannot": 1
+      },
+      "seconds_per_example": 2.01
+    },
+    "E": {
+      "examples": 160,
+      "correct": 0.89375,
+      "interval": [
+        0.84375,
+        0.9375
+      ],
+      "correct_or_right_without_tool": 0.89375,
+      "categories": {
+        "clarify": 0.9,
+        "error_recovery": 0.9,
+        "multi_turn": 0.8181818181818182,
+        "no_tool": 1.0,
+        "noisy_transcript": 0.6923076923076923,
+        "single_tool": 0.9714285714285714,
+        "unseen_tool": 0.8,
+        "unsupported": 0.9
+      },
+      "details": {
+        "tool used when needed": 0.9295774647887324,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.0898876404494382,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "no tool call": 5,
+        "changed something without being asked": 3,
+        "wrong or missing content": 3,
+        "wrong arguments": 3,
+        "did not ask back": 1,
+        "no answer": 1,
+        "did not say that it cannot": 1
+      },
+      "seconds_per_example": 2.24
+    }
+  },
+  "comparisons": {
+    "A vs C": {
+      "only A right": 6,
+      "only C right": 13,
+      "p": 0.1670684814453125
+    },
+    "A vs D": {
+      "only A right": 13,
+      "only D right": 8,
+      "p": 0.38331031799316406
+    },
+    "A vs E": {
+      "only A right": 6,
+      "only E right": 15,
+      "p": 0.0783538818359375
+    },
+    "C vs D": {
+      "only C right": 17,
+      "only D right": 5,
+      "p": 0.01690053939819336
+    },
+    "C vs E": {
+      "only C right": 3,
+      "only E right": 5,
+      "p": 0.7265625
+    },
+    "D vs E": {
+      "only D right": 2,
+      "only E right": 16,
+      "p": 0.001312255859375
+    }
+  }
+}
