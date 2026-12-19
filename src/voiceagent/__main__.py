@@ -142,6 +142,7 @@ async def converse(args, settings: Settings, external: list, toolbox) -> None:
         toolbox.registry,
         on_tool=lambda call, result: print(f"  [{call.name} {call.arguments}: {result.status}]"),
         on_details=print,
+        fallback_call=toolbox.fallback_call,
     )
     await run_mlx(llm.warm_up, toolbox.system_prompt(), agent.tools)
     # mlx-audio prints "Creating new KokoroPipeline..." on first use. Nothing else

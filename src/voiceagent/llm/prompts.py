@@ -69,7 +69,7 @@ def with_memory(prompt: str, facts: list[str]) -> str:
 - create_note when the user wants something written down, such as a reminder or a list
 - remember for a lasting fact about the user, such as a preference or a name
 - recall for something about the user that is not listed below
-- forget when the user wants you to forget a fact about them
+- forget as soon as the user says you should forget something; nothing is deleted without this tool
 """,
     )
     if not facts:

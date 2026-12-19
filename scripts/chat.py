@@ -119,7 +119,13 @@ async def main_async(mute: bool) -> None:
         stack.callback(toolbox.close)
         for tool in await stack.enter_async_context(external_tools(settings.mcp_servers)):
             registry.register(tool)
-        agent = Agent(llm, registry, on_tool=show_tool, on_details=lambda text: print(f"\n{text}"))
+        agent = Agent(
+            llm,
+            registry,
+            on_tool=show_tool,
+            on_details=lambda text: print(f"\n{text}"),
+            fallback_call=toolbox.fallback_call,
+        )
         await run_mlx(llm.warm_up, toolbox.system_prompt(), agent.tools)
         conversation = Conversation(toolbox.system_prompt(), max_turns=settings.history_turns)
 

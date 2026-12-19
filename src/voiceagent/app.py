@@ -6,6 +6,7 @@ from pathlib import Path
 
 from voiceagent.core.settings import PROJECT_ROOT, Settings
 from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT, with_memory
+from voiceagent.llm.tool_calls import ToolCall
 from voiceagent.memory.facts import FactStore
 from voiceagent.memory.history import HistoryStore
 from voiceagent.memory.index import Index, Memory
@@ -18,6 +19,10 @@ from voiceagent.tools.sandbox import Workspace
 log = logging.getLogger(__name__)
 
 DOCUMENT_TYPES = {".md", ".txt"}
+# From this similarity on, the documents are searched if the LLM wants to answer without a tool.
+# 89% of 150 questions about the documents are above it, and 20% of 157 other requests from the
+# validation examples, mostly ones about files and git.
+CLOSE_MATCH = 0.62
 
 
 class Toolbox:
@@ -59,6 +64,16 @@ class Toolbox:
     @property
     def keeps_history(self) -> bool:
         return self._history is not None
+
+    def fallback_call(self, text: str) -> ToolCall | None:
+        """Search the documents, if the question clearly fits them.
+
+        Asked to decide for themselves, the models searched in 1 and 6 of 24 cases and otherwise
+        guessed or said that they did not know.
+        """
+        if self._memory is None or self._index.document_similarity(text) < CLOSE_MATCH:
+            return None
+        return ToolCall(name=SearchDocuments.name, arguments={"question": text[:300]})
 
     def on_memory_change(self, callback: Callable[[], None]) -> None:
         self._on_change = callback

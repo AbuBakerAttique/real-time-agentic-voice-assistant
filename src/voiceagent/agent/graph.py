@@ -1,5 +1,9 @@
 """The agent loop: think -> run a tool -> think again, until there is an answer.
 
+`fallback_call` may name a tool for the case that the LLM wants to answer at once without any, for
+example a document search. The LLM is then stopped at its first word, the tool runs, and the LLM
+answers with its result. If the LLM chooses a tool itself, the fallback is not used.
+
     think --no tool call--> END
       |
       +--tool call--> needs a yes? --yes--> ask --> run
@@ -11,6 +15,8 @@ graph (terminal, voice, later the web page) and continue with the answer. The sa
 not here: the registry checks every call again when it runs, whatever the graph decided.
 """
 
+import asyncio
+import logging
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import aclosing
 from dataclasses import asdict
@@ -32,6 +38,8 @@ from voiceagent.tools.registry import Status, ToolRegistry, ToolResult
 # over all environment variables.
 langsmith.configure(enabled=False)
 
+logger = logging.getLogger(__name__)
+
 MAX_TOOL_STEPS = 5
 NO_ANSWER = "Sorry, I could not finish that."
 
@@ -44,6 +52,7 @@ class AgentState(TypedDict):
 
     messages: list[dict]
     calls: list[dict]  # still to run
+    fallback: dict | None  # tool call to make if the LLM starts without one
     steps: int  # tool steps used in this turn
     approved: bool  # the user's answer for the next call
     shown: str | None  # the details the user saw when they answered
@@ -59,6 +68,7 @@ class Agent:
         registry: ToolRegistry,
         on_tool: Callable[[ToolCall, ToolResult], None] | None = None,
         on_details: Callable[[str], None] | None = None,
+        fallback_call: Callable[[str], ToolCall | None] | None = None,  # gets the user's text
     ):
         """`on_details` shows what is too long to say aloud, such as a diff, before the user is
         asked. Without it, calls that need it are refused: nobody can approve what they did not
@@ -71,6 +81,7 @@ class Agent:
         self._turn_start = 0
         self._on_tool = on_tool or (lambda call, result: None)
         self._on_details = on_details
+        self._fallback_call = fallback_call
         self._memory = InMemorySaver()  # holds a paused turn; emptied after each turn
         graph = StateGraph(AgentState)
         graph.add_node("think", self._think)
@@ -97,6 +108,7 @@ class Agent:
         graph_input = AgentState(
             messages=messages,
             calls=[],
+            fallback=await self._choose_fallback(messages),
             steps=0,
             approved=False,
             shown=None,
@@ -124,6 +136,16 @@ class Agent:
         finally:
             self._memory.delete_thread(thread)
 
+    async def _choose_fallback(self, messages: list[dict]) -> dict | None:
+        if self._fallback_call is None or messages[-1]["role"] != "user":
+            return None
+        try:
+            call = await asyncio.to_thread(self._fallback_call, messages[-1]["content"])
+        except Exception:
+            logger.exception("Choosing a fallback tool failed")
+            return None
+        return call.model_dump() if call else None
+
     async def _get_approval(self, request: dict, ask: Ask | None) -> bool:
         if ask is None:
             return False
@@ -141,6 +163,7 @@ class Agent:
         visible = ToolCallFilter()
         spoke, started = state["spoke"], False
         raw = []
+        fallback = state["fallback"]
 
         def show(text: str) -> None:
             nonlocal spoke, started
@@ -157,8 +180,19 @@ class Agent:
         async with aclosing(tokens):
             async for piece in tokens:
                 raw.append(piece)
-                show(visible.push(piece))
-        show(visible.flush())
+                text = visible.push(piece)
+                if fallback and text.strip():
+                    break  # it answers without a tool; nothing has been shown yet
+                show(text)
+            else:
+                text = visible.flush()
+                if not (fallback and text.strip()):
+                    show(text)
+                    fallback = None
+        if fallback:
+            message = {"role": "assistant", "content": "", "tool_calls": [fallback]}
+            messages = [*state["messages"], message]
+            return {"messages": messages, "calls": [fallback], "fallback": None}
 
         text = "".join(raw)
         calls = [call.model_dump() for call in parse_tool_calls(text)]
@@ -177,7 +211,12 @@ class Agent:
                 "content": text.partition(ToolCallFilter.TAG)[0].strip(),
                 "tool_calls": calls,
             }
-            return {"messages": [*state["messages"], message], "calls": calls, "spoke": spoke}
+            return {
+                "messages": [*state["messages"], message],
+                "calls": calls,
+                "spoke": spoke,
+                "fallback": None,
+            }
         # Broken JSON. Tell the LLM and let it try again; this costs one step.
         error = ToolResult(
             tool="", status=Status.INVALID_ARGUMENTS, error="The tool call is not valid JSON."
@@ -187,7 +226,7 @@ class Agent:
             {"role": "assistant", "content": text.strip()},
             {"role": "tool", "content": error.for_llm()},
         ]
-        return {"messages": messages, "steps": steps + 1, "spoke": spoke}
+        return {"messages": messages, "steps": steps + 1, "spoke": spoke, "fallback": None}
 
     def _next(self, state: AgentState) -> str:
         if state["done"]:

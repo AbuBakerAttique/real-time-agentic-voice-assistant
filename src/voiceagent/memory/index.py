@@ -164,6 +164,11 @@ class Index:
             points = {point.id: point for point in self._client.retrieve(DOCUMENTS, best)}
         return _as_found([points[i] for i in best if i in points], scores)
 
+    def document_similarity(self, question: str) -> float:
+        """Cosine similarity of the nearest passage, from about 0.4 (unrelated) to 1."""
+        nearest = self._nearest(DOCUMENTS, question, 1)
+        return nearest[0].score if nearest else 0.0
+
     def _document_hashes(self) -> dict[str, str]:
         return {
             point.payload["path"]: point.payload["hash"]

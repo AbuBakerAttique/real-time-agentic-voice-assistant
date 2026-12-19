@@ -167,3 +167,39 @@ def test_the_standard_assistant_is_unchanged_and_stores_nothing(place):
     assert toolbox.system_prompt() == AGENT_SYSTEM_PROMPT
     assert len(toolbox.registry.schemas()) == 5
     assert not place[1].exists() and not (place[1].parent / "qdrant").exists()
+
+
+async def test_documents_are_searched_if_the_llm_wants_to_answer_without(place, monkeypatch):
+    monkeypatch.setattr("voiceagent.app.CLOSE_MATCH", 0.3)
+    toolbox = open_toolbox(place)
+
+    async def say(text, *replies):
+        llm = ScriptedLLM(*replies)
+        agent = Agent(llm, toolbox.registry, fallback_call=toolbox.fallback_call)
+        answer = "".join([p async for p in agent.reply([{"role": "user", "content": text}])])
+        return answer, llm.prompts, agent.turn_messages
+
+    shipping = "What does shipping cost in the shop?"
+    answer, prompts, added = await say(shipping, "I do not know that.", "Twenty euros.")
+    assert answer == "Twenty euros."  # the first attempt is never shown
+    call, result = prompts[1][1:]
+    assert call["tool_calls"][0]["name"] == "search_documents"
+    assert result["role"] == "tool" and "It costs twenty euros." in result["content"]
+    assert added[:2] == [call, result] and len(prompts) == 2
+
+    # The LLM's own choice of a tool comes first.
+    clock = tool_call("get_datetime")
+    answer, prompts, added = await say(shipping, clock, "It is noon.")
+    assert answer == "It is noon." and "search_documents" not in json.dumps(added)
+
+    answer, prompts, _ = await say("hello", "Hi.")  # does not fit the documents
+    assert (answer, len(prompts)) == ("Hi.", 1)
+    toolbox.close()
+
+
+async def test_a_failing_fallback_is_not_the_end(place):
+    def broken(text):
+        raise RuntimeError("boom")
+
+    agent = Agent(ScriptedLLM("Hi."), open_toolbox(place, False).registry, fallback_call=broken)
+    assert [p async for p in agent.reply([{"role": "user", "content": "x"}])] == ["Hi."]
