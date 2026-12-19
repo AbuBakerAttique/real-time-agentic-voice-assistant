@@ -47,6 +47,8 @@ FRAME_S = FRAME / 16_000
 class SilentSpeaker:
     """Takes the audio like the real speaker, but only notes when the first piece came."""
 
+    played_samples = 0  # only needed when the user interrupts, which does not happen here
+
     def __init__(self):
         self.first_play: float | None = None
 
