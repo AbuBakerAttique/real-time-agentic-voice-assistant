@@ -156,6 +156,10 @@ Each tool is one class with a Pydantic input model, an output model, a permissio
 
 Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is needed. Deleting a memory removes it from both stores.
 
+Built so far: the storage for facts, the document splitter and the index. They are not connected to the assistant yet.
+
+First measurement of the document search (2026-12-19), on 50 questions about this project's own documents (114 pieces), written before the first search: the right section was among the first five results for 41 of 50, **recall@5 = 0.82** (95% interval 0.70 to 0.92). The target of 0.85 is not reached yet. Recall@1 is 0.48. Because the mistakes have been looked at, improvements must be confirmed on new questions. Run it with `uv run --no-sync python -m ml.evaluation.document_search`.
+
 ## 7. Security model
 
 - Filesystem access limited to configured workspace roots; paths are resolved (including symlinks) before checking.
