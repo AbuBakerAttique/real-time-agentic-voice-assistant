@@ -8,40 +8,45 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <header>
-      <h1>Voice assistant</h1>
+    <aside>
+      <h1>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13v6M12 7v18M19 10v12M26 13v6" /></svg>
+        Voice assistant
+      </h1>
       <nav>
-        <a href="#talk">Talk</a>
-        <a href="#memory">Memory</a>
-        <a href="#results">Results</a>
-        <a href="#setup">Setup</a>
+        <a href="#talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21" /></svg>Talk</a>
+        <a href="#memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12V21l-6-4.500L6 21Z" /></svg>Memory</a>
+        <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500h16M7 17v-5M12 17V5M17 17V9" /></svg>Results</a>
+        <a href="#setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 5.800v4.400M9 13.800v4.400" /></svg>Setup</a>
       </nav>
-    </header>
+      <footer>Everything runs on this computer. Audio is not saved.</footer>
+    </aside>
     <main>
       <section id="talk">
         <div id="transcript" aria-live="polite">
           <div id="welcome">
-            <h2>Press Start and talk</h2>
-            <p>For example:</p>
+            <h2>Try saying</h2>
             <ul>
-              <li>What time is it?</li>
-              <li>What is eighteen percent of two hundred and forty?</li>
-              <li>Save a note to call Sam on Monday.</li>
+              <li><strong>Calculate</strong>“What is 18 percent of 240?”</li>
+              <li><strong>Take a note</strong>“Save a note to call Sam on Monday.”</li>
+              <li><strong>Search this project</strong>“Which file plays the sound?”</li>
+              <li><strong>Just talk</strong>“Tell me a story about a dragon.”</li>
             </ul>
-            <p>You can interrupt it by speaking.</p>
           </div>
         </div>
-        <div id="controls">
-          <span id="light"></span>
-          <p id="state" role="status">Not connected</p>
-          <button id="toggle" class="main">Start</button>
+        <div id="dock">
+          <button id="toggle" aria-label="Start talking">
+            <canvas id="orb" aria-hidden="true"></canvas>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21" /></svg>
+          </button>
+          <p id="state" role="status">Click the circle and talk</p>
+          <button id="end" hidden>End</button>
         </div>
       </section>
       <section id="memory" hidden></section>
       <section id="results" hidden></section>
       <section id="setup" hidden></section>
     </main>
-    <footer>Everything runs on this computer. Audio is not saved.</footer>
     <script type="module" src="/app.js"></script>
     <script type="module" src="/views.js"></script>
   </body>

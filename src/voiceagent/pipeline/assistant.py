@@ -94,6 +94,7 @@ class VoiceAssistant:
         on_state: Callable[[State], None] | None = None,
         on_text: Callable[[str, str], None] | None = None,  # (who, text)
         on_turn: Callable[[TurnRecord], None] | None = None,
+        on_question_text: Callable[[str], None] | None = None,  # otherwise it goes to on_text
         # (number, text, answer), with None while the answer is open
         on_question: Callable[[int, str, bool | None], None] | None = None,
     ):
@@ -109,6 +110,7 @@ class VoiceAssistant:
         self._on_state = on_state
         self._on_text = on_text or (lambda who, text: None)
         self._on_turn = on_turn or (lambda record: None)
+        self._on_question_text = on_question_text
         self._on_question = on_question or (lambda number, text, answer: None)
         self.state = State.LISTENING
         self.turns: list[TurnRecord] = []
@@ -209,6 +211,7 @@ class VoiceAssistant:
             on_audio=self._started_to_speak,
             confirm=self._confirm,
             on_question=self._protect_question,
+            on_question_sentence=self._on_question_text,
         )
         record.first_token_s = record.stt_s + stats.llm.first_token_s
         record.first_audio_s = record.stt_s + stats.first_audio_s

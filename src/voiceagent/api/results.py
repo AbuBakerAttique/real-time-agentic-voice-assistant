@@ -42,13 +42,23 @@ def load_results(root: Path = PROJECT_ROOT) -> dict:
 
     return {
         "names": NAMES,
-        "figures": collect([stop_time, word_errors]),
+        "figures": collect([best_tool_use, stop_time, word_errors]),
         "charts": collect([tool_use, response_time, needless_tools, general_ability]),
     }
 
 
 def percent(share: float) -> float:
     return round(100 * share, 1)
+
+
+def best_tool_use(read: Read) -> dict:
+    scores = read(f"{TESTS}/v2/test2_{MODEL}_report.json")["conditions"]
+    return {
+        "label": "Uses its tools correctly, fine-tuned",
+        "value": f"{percent(scores['E']['correct'])}%",
+        "note": f"{scores['E']['examples']} new questions; "
+        f"original model: {percent(scores['D']['correct'])}%",
+    }
 
 
 def stop_time(read: Read) -> dict:

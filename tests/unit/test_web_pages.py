@@ -12,11 +12,12 @@ from test_toolbox import TEA, open_toolbox, place  # noqa: F401 (place is a fixt
 from test_voice_approval import LevelVAD
 from test_web import Browser, Server
 
-from voiceagent.__main__ import Parts, browser_assistant
+from voiceagent.__main__ import Parts, browser_assistant, summarise
 from voiceagent.api.pages import pages
 from voiceagent.api.results import SPEED, TESTS, load_results
 from voiceagent.core.settings import Settings
 from voiceagent.memory.notes import NoteStore
+from voiceagent.pipeline.assistant import TurnRecord
 
 
 class App(Server):
@@ -75,7 +76,7 @@ class Clicker(Browser):
         await self.socket.send(json.dumps(message))
 
     def finished(self):
-        return bool(self.all("note")) and self.state == "listening"
+        return bool(self.all("turn")) and self.state == "listening"
 
 
 @pytest.fixture
@@ -97,6 +98,9 @@ async def test_a_click_answers_the_question(place, toolbox, yes):  # noqa: F811
         await browser.click(1, yes)
         await browser.until(browser.finished)
     assert [q["answer"] for q in browser.all("question")] == [None, yes]
+    asked = [m["text"] for m in browser.all("text") if m["who"] == "question"]
+    assert " ".join(asked) == browser.all("question")[0]["text"]
+    assert browser.said("assistant") == ["Done."]  # the question is shown only once
     assert NoteStore(place[1]).all() == ([(1, "Call Sam")] if yes else [])
     tool = browser.all("tool")[0]
     assert (tool["name"], tool["arguments"]) == ("create_note", {"text": "Call Sam"})
@@ -184,7 +188,7 @@ async def test_memory_is_off_without_all_tools(place):  # noqa: F811
 
 async def test_the_results_come_from_the_files():
     found = load_results()
-    assert [len(found["figures"]), len(found["charts"])] == [2, 4]
+    assert [len(found["figures"]), len(found["charts"])] == [3, 4]
     tools = next(c for c in found["charts"] if c["title"] == "Uses its tools correctly")
     values = [[bar["value"] for bar in group["bars"]] for group in tools["groups"]]
     assert values == [[81.2, 85.8, 92.1], [80.6, 76.2, 89.4]]  # as in docs/EVALUATION.md
@@ -199,3 +203,12 @@ def test_results_without_files_or_with_broken_ones_are_left_out(tmp_path):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text(text)
     assert load_results(tmp_path)["charts"] == load_results(tmp_path)["figures"] == []
+
+
+def test_the_short_line_under_a_turn():
+    assert summarise(TurnRecord(first_audio_s=0.8), 700).endswith(
+        "about 1.5 s after you stopped speaking"
+    )
+    assert summarise(TurnRecord(interrupted=True), 700) == "You interrupted it"
+    assert "did not answer" in summarise(TurnRecord(ignored="silence"), 700)
+    assert "wrong" in summarise(TurnRecord(error="llm"), 700)

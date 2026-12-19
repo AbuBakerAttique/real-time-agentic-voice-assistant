@@ -39,6 +39,7 @@ async function memory(section) {
   const reload = () => open(section);
   return [
     make("h2", {}, "What it remembers about you"),
+    note("Stored only on this computer. A deleted fact is gone for good."),
     ...(facts.length ? [] : [note("Nothing yet. Say: remember that I prefer tea.")]),
     make(
       "ul",
@@ -84,11 +85,11 @@ async function results() {
     title,
     note("All measured on a MacBook Pro M4 Pro with 24 GB. The limits of each test are in docs/EVALUATION.md and benchmarks/REPORT.md."),
     make("div", { class: "figures" }, ...figures.map(figure)),
-    ...charts.map((item) => chart(item, names)),
+    make("div", { class: "charts" }, ...charts.map((item) => chart(item, names))),
   ];
 }
 
-const PERMISSIONS = { safe: "Runs without asking", approval_required: "Asks you first", forbidden: "Never runs" };
+const PERMISSIONS = { safe: "Runs freely", approval_required: "Asks you first", forbidden: "Never runs" };
 
 async function setup() {
   const { models, tools } = await get("/api/setup");
@@ -99,11 +100,17 @@ async function setup() {
       make("table", {}, ...Object.entries(rows).map(([name, value]) => make("tr", {}, make("th", {}, name), make("td", {}, value)))),
     );
   return [
-    make("h2", {}, "Models"),
+    make("h2", {}, "Setup"),
+    note("What is running now. Settings are chosen when the assistant starts."),
     table(models),
     make("h2", {}, "Tools"),
-    table(Object.fromEntries(Object.entries(tools).map(([name, permission]) => [name, PERMISSIONS[permission]]))),
-    note("Settings are chosen when the assistant starts. The README lists them."),
+    make(
+      "ul",
+      { class: "card tools" },
+      ...Object.entries(tools).map(([name, permission]) =>
+        make("li", {}, name, make("span", { class: permission === "safe" ? "" : "asks" }, PERMISSIONS[permission])),
+      ),
+    ),
   ];
 }
 

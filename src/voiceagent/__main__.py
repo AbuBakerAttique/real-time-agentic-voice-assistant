@@ -141,7 +141,7 @@ class Parts:
         barge_in: bool,
         on_tool: Callable,  # gets the call and its result
         on_details: Callable[[str], None],  # gets what must be seen before saying yes
-        on_note: Callable[[str], None],  # gets times and what went wrong
+        on_finished: Callable,  # gets the TurnRecord and the number of remembered turns
         **callbacks,
     ):
         """A new conversation."""
@@ -166,7 +166,7 @@ class Parts:
         def finished(turn) -> None:
             if turn.answered or (turn.interrupted and turn.reply):
                 toolbox.save_turn(turn.user_text, turn.reply)
-            on_note(describe(turn, remembering=len(conversation.turns)))
+            on_finished(turn, len(conversation.turns))
 
         return VoiceAssistant(
             self.stt,
@@ -228,6 +228,19 @@ def describe(turn, remembering: int) -> str:
     )
 
 
+def summarise(turn, end_silence_ms: int) -> str:
+    """One short line for the page."""
+    if turn.ignored:
+        return "Heard something, but did not answer"
+    if turn.interrupted:
+        return "You interrupted it"
+    if turn.error:
+        return "Something went wrong. Please ask again."
+    # The clock of a turn starts after the silence that ends it. The user waits for that too.
+    seconds = turn.first_audio_s + end_silence_ms / 1000
+    return f"Started to answer about {seconds:.1f} s after you stopped speaking"
+
+
 async def load_parts(args, settings: Settings, toolbox) -> Parts:
     from voiceagent.core.workers import run_mlx, run_tts
     from voiceagent.llm.engine import LLMEngine
@@ -278,7 +291,7 @@ async def talk_in_terminal(parts: Parts) -> None:
                 f"  [{call.name} {call.arguments}: {result.status}]"
             ),
             on_details=print,
-            on_note=print,
+            on_finished=lambda turn, remembering: print(describe(turn, remembering)),
             on_state=lambda state: print(STATE_LABELS[state]),
             on_text=lambda who, text: print(f"  {who:>9}: {text}"),
         )
@@ -309,9 +322,16 @@ def browser_assistant(parts: Parts, speaker, send: Callable[[dict], None]):
         True,  # the browser removes the assistant's own voice from the microphone
         on_tool=show_tool,
         on_details=lambda text: send({"type": "details", "text": text.strip()}),
-        on_note=lambda text: send({"type": "note", "text": text.strip(" ()[]")}),
+        on_finished=lambda turn, remembering: send(
+            {
+                "type": "turn",
+                "summary": summarise(turn, parts.settings.end_silence_ms),
+                "details": describe(turn, remembering).strip(" ()[]"),
+            }
+        ),
         on_state=lambda state: send({"type": "state", "state": str(state)}),
         on_text=lambda who, text: send({"type": "text", "who": who, "text": text}),
+        on_question_text=lambda text: send({"type": "text", "who": "question", "text": text}),
         on_question=lambda number, text, answer: send(
             {"type": "question", "number": number, "text": text, "answer": answer}
         ),

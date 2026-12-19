@@ -59,6 +59,7 @@ async def respond_aloud(
     on_audio: Callable[[], None] | None = None,  # called for every sentence that is played
     confirm: Ask | None = None,
     on_question: Callable[[], None] | None = None,  # before a question for `confirm` is spoken
+    on_question_sentence: Callable[[str], None] | None = None,  # instead of `on_sentence`
 ) -> SpokenReplyStats:
     stats = stats if stats is not None else SpokenReplyStats()
     # (sentence, is it part of the reply?) Questions for approval are not.
@@ -115,8 +116,9 @@ async def respond_aloud(
     async def speak() -> None:
         while (item := await sentences.get()) is not None:
             sentence, part_of_reply = item
-            if on_sentence is not None:
-                on_sentence(sentence)
+            show = on_sentence if part_of_reply else on_question_sentence or on_sentence
+            if show is not None:
+                show(sentence)
             t = time.perf_counter()
             try:
                 audio = await run_tts(tts.synthesize, sentence)
