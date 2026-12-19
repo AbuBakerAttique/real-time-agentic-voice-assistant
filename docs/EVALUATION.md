@@ -3,7 +3,10 @@
 - [Baseline: the original model](#baseline-the-original-model)
 - [First fine-tuned model (v1)](#first-fine-tuned-model-v1)
 - [Second fine-tuned model (v2)](#second-fine-tuned-model-v2)
+- [Needless tool calls in everyday conversations](#needless-tool-calls-in-everyday-conversations)
 - [Method](#method)
+
+The final model is summarised in the [model card](MODEL_CARD.md).
 
 ## Baseline: the original model
 
@@ -125,7 +128,7 @@ What v2 still gets wrong:
 | "Is this a leap year?" | "What year do you mean?" | Asks although the clock would answer it |
 | Average of three numbers (validation) | `85 + 84 + 77 / 3` | Forgets the brackets; only one training example covers averages |
 
-It is not known yet whether the wrong facts come from the training or were there before. A separate check of general knowledge is planned.
+Whether these wrong facts come from the training is not known. The [check for lost abilities](#check-for-lost-abilities) found a small loss of general knowledge.
 
 Training: the same settings as v1 with 500 steps ([v2.yaml](../configs/train/v2.yaml)). The validation loss was lowest at step 300 (0.246, before training 1.98). Peak memory was 11 GB.
 
@@ -161,6 +164,23 @@ curl -fL -o data/raw/gsm8k/test.parquet https://huggingface.co/datasets/openai/g
 uv run --no-sync python -m ml.evaluation.retention run
 uv run --no-sync python -m ml.evaluation.retention run --adapter models/adapters/v2/best
 uv run --no-sync python -m ml.evaluation.retention report
+```
+
+## Needless tool calls in everyday conversations
+
+The speed test of Phase 10 showed a problem that the test sets had missed: in a conversation about cooking, v2 searched the project files in 14 of 16 turns. To see whether this was chance, eight other everyday conversations of eight turns were written, and then both models were run on them once (2026-12-19). None of the turns needs a tool.
+
+| | Original | v2 |
+|---|---:|---:|
+| Turns with a tool call | 4 of 64 | **19 of 64** |
+| Conversations with one | 2 of 8 | 3 of 8 |
+| Words per reply | 34 | 9 |
+
+v2 searched files in 18 of its 19 turns. After the first search it usually went on searching in the same conversation. Some replies only named files, such as "I found two files." The likely reason is that the training data has few longer conversations without a tool, but this has not been tested. Two limits: the turns of one conversation depend on each other, so this is closer to 8 cases than to 64, and the file with the questions was in the searched project, so the searches found it.
+
+```bash
+uv run --no-sync python -m ml.evaluation.everyday
+uv run --no-sync python -m ml.evaluation.everyday --adapter models/adapters/v2/best
 ```
 
 ## Limits

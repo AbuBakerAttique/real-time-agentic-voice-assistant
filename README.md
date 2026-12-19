@@ -31,7 +31,7 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | First fine-tuned model ([results](docs/EVALUATION.md#first-fine-tuned-model-v1)): uses tools more reliably, but asks back less often | ✅ Done |
 | Second fine-tuned model ([results](docs/EVALUATION.md#second-fine-tuned-model-v2)): 89.4% correct on 160 new questions, original 80.6% | ✅ Done |
 | Check of general knowledge (v2 lost about 1.7 points on MMLU, none on GSM8K) | ✅ Done |
-| Speed of v2 in the assistant and final report | ⬜ Planned |
+| Speed of v2 in the assistant, and [model card](docs/MODEL_CARD.md): as fast as the original, but it sometimes searches files for no reason in ordinary conversation | ✅ Done |
 | Project tools with approval, Docker test box, MCP server and client, prompt injection tests ([design](docs/ARCHITECTURE.md)) | ✅ Done |
 | Memory and document search (optional, `VOICEAGENT_ALL_TOOLS=true`) | ✅ Done |
 | Barge-in interruption (always on in the browser version, optional in the terminal) | ✅ Done |
@@ -86,10 +86,11 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 **Current limitations**
 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
-- In the terminal you can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. The browser version (`voiceagent --web`) removes the assistant's own voice from the microphone. In one test of about 5 minutes through the MacBook speakers it never interrupted itself; other speakers and rooms were not tested. Through loudspeakers it would hear itself, so it does not listen while it speaks.
+- In the terminal you can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. The browser version (`voiceagent --web`) removes the assistant's own voice from the microphone. In one test of about 5 minutes through the MacBook speakers it never interrupted itself; other speakers and rooms were not tested.
 - Occasional slow turn, only without `VOICEAGENT_ALL_TOOLS=true`: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
 - The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
+- The fine-tuned model uses tools more reliably, but in ordinary conversation it answers very briefly and sometimes searches files for no reason. The original model is therefore the default ([model card](docs/MODEL_CARD.md)).
 - English only. Long-term memory is off by default. Summaries of long conversations can lose details.
 
 ## Planned architecture
@@ -225,8 +226,8 @@ uv run python scripts/try_model.py tool "Save a note to call Sam"   # asks befor
 
 ## Tech stack
 
-**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA fine-tuning with our own training loop, ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
-**Planned:** MCP, FastAPI, Qdrant, MLflow, React, TypeScript.
+**In use:** Python 3.12, uv, asyncio, LangGraph, SQLite, Qdrant, MCP, Starlette, Docker (test box only), MLX (mlx-lm, mlx-whisper, mlx-audio), QLoRA fine-tuning with our own training loop, ONNX Runtime, sounddevice, pytest, Ruff, GitHub Actions.
+**Planned:** MLflow, React, TypeScript.
 practice update
 ## Privacy
 

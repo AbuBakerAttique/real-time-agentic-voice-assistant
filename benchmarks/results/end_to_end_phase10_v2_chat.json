@@ -1,0 +1,864 @@
+{
+ "environment": {
+  "date": "2026-12-19T14:29",
+  "commit": "3b23660",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "mains",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "summary": {
+  "questions": 48,
+  "answered_normally": 48,
+  "end_to_end_ms": {
+   "n": 48,
+   "p50": 1278.5,
+   "p95": 2000.7,
+   "max": 4152
+  },
+  "of_which": {
+   "turn_end_detection_ms": {
+    "n": 48,
+    "p50": 705.6,
+    "p95": 737.4,
+    "max": 738.3
+   },
+   "transcript_ms": {
+    "n": 48,
+    "p50": 80.2,
+    "p95": 97.2,
+    "max": 101.6
+   },
+   "llm_first_token_ms": {
+    "n": 48,
+    "p50": 97.2,
+    "p95": 917.3,
+    "max": 2848.7
+   },
+   "first_sentence_and_speech_ms": {
+    "n": 48,
+    "p50": 287.1,
+    "p95": 467.2,
+    "max": 1025.6
+   }
+  },
+  "end_to_end_ms_without_tool_call": {
+   "n": 34,
+   "p50": 1200.0,
+   "p95": 1506.0,
+   "max": 1695
+  },
+  "end_to_end_ms_with_tool_call": {
+   "n": 14,
+   "p50": 1721.5,
+   "p95": 3307.6,
+   "max": 4152
+  },
+  "first_turns_llm_first_token_ms": [
+   93.6,
+   90.1,
+   93.6
+  ],
+  "peak_process_memory_gb": 10.8,
+  "peak_mlx_memory_gb": 7.89
+ },
+ "samples": [
+  {
+   "conversation": 0,
+   "turn": 1,
+   "question": "What is the tallest mountain in Europe?",
+   "heard": "What is the tallest mountain in Europe?",
+   "reply": "Mount Elbrus is the tallest mountain in Europe.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1027,
+   "transcript_ms": 60.4,
+   "llm_first_token_ms": 93.6,
+   "first_audio_after_turn_end_ms": 417.8,
+   "turn_end_detection_ms": 609.2,
+   "first_sentence_and_speech_ms": 263.8
+  },
+  {
+   "conversation": 0,
+   "turn": 2,
+   "question": "Which country is it in?",
+   "heard": "Which country is it in?",
+   "reply": "It is in Russia.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 999,
+   "transcript_ms": 68.7,
+   "llm_first_token_ms": 87.6,
+   "first_audio_after_turn_end_ms": 293.3,
+   "turn_end_detection_ms": 705.7,
+   "first_sentence_and_speech_ms": 137.0
+  },
+  {
+   "conversation": 0,
+   "turn": 3,
+   "question": "How long does it take to climb?",
+   "heard": "How long does it take to climb?",
+   "reply": "It takes about two to three days for experienced climbers.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1182,
+   "transcript_ms": 74.3,
+   "llm_first_token_ms": 89.0,
+   "first_audio_after_turn_end_ms": 443.7,
+   "turn_end_detection_ms": 738.3,
+   "first_sentence_and_speech_ms": 280.4
+  },
+  {
+   "conversation": 0,
+   "turn": 4,
+   "question": "What should I pack for a trip like that?",
+   "heard": "What should I pack for a trip like that?",
+   "reply": "Pack warm clothes, good boots, and enough food and water.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1213,
+   "transcript_ms": 83.9,
+   "llm_first_token_ms": 114.8,
+   "first_audio_after_turn_end_ms": 507.6,
+   "turn_end_detection_ms": 705.4,
+   "first_sentence_and_speech_ms": 308.9
+  },
+  {
+   "conversation": 0,
+   "turn": 5,
+   "question": "Is it dangerous?",
+   "heard": "Is it dangerous?",
+   "reply": "Yes, it can be dangerous because of cold weather and thin air.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1219,
+   "transcript_ms": 70.4,
+   "llm_first_token_ms": 85.3,
+   "first_audio_after_turn_end_ms": 482.9,
+   "turn_end_detection_ms": 736.1,
+   "first_sentence_and_speech_ms": 327.2
+  },
+  {
+   "conversation": 0,
+   "turn": 6,
+   "question": "What is the best month to go?",
+   "heard": "What is the best month to go?",
+   "reply": "The best time is from June to September, when the weather is warm and sunny.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1297,
+   "transcript_ms": 75.9,
+   "llm_first_token_ms": 89.0,
+   "first_audio_after_turn_end_ms": 559.9,
+   "turn_end_detection_ms": 737.1,
+   "first_sentence_and_speech_ms": 395.0
+  },
+  {
+   "conversation": 0,
+   "turn": 7,
+   "question": "How cold does it get at the top?",
+   "heard": "How cold does it get at the top?",
+   "reply": "At the top it gets as cold as minus 40 degrees.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1144,
+   "transcript_ms": 80.0,
+   "llm_first_token_ms": 113.3,
+   "first_audio_after_turn_end_ms": 503.4,
+   "turn_end_detection_ms": 640.6,
+   "first_sentence_and_speech_ms": 310.1
+  },
+  {
+   "conversation": 0,
+   "turn": 8,
+   "question": "Tell me about altitude sickness.",
+   "heard": "Tell me about altitude sickness.",
+   "reply": "It happens when your body doesn't get used to the thin air. It can cause headaches, nausea and dizziness.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1290,
+   "transcript_ms": 70.8,
+   "llm_first_token_ms": 89.3,
+   "first_audio_after_turn_end_ms": 553.6,
+   "turn_end_detection_ms": 736.4,
+   "first_sentence_and_speech_ms": 393.5
+  },
+  {
+   "conversation": 0,
+   "turn": 9,
+   "question": "How do people prevent it?",
+   "heard": "How do people prevent it?",
+   "reply": "They go slowly up, drink plenty of water, and take medicine if needed.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1285,
+   "transcript_ms": 76.9,
+   "llm_first_token_ms": 91.9,
+   "first_audio_after_turn_end_ms": 548.0,
+   "turn_end_detection_ms": 737.0,
+   "first_sentence_and_speech_ms": 379.2
+  },
+  {
+   "conversation": 0,
+   "turn": 10,
+   "question": "Do I need a guide?",
+   "heard": "Do I need a guide?",
+   "reply": "Yes, it is safer with a guide.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 984,
+   "transcript_ms": 68.5,
+   "llm_first_token_ms": 95.0,
+   "first_audio_after_turn_end_ms": 375.6,
+   "turn_end_detection_ms": 608.4,
+   "first_sentence_and_speech_ms": 212.1
+  },
+  {
+   "conversation": 0,
+   "turn": 11,
+   "question": "What does a guide usually do?",
+   "heard": "What does a guide usually do?",
+   "reply": "They show the way, check your health, and keep you safe.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1184,
+   "transcript_ms": 76.1,
+   "llm_first_token_ms": 91.4,
+   "first_audio_after_turn_end_ms": 479.2,
+   "turn_end_detection_ms": 704.8,
+   "first_sentence_and_speech_ms": 311.7
+  },
+  {
+   "conversation": 0,
+   "turn": 12,
+   "question": "Suggest an easier mountain for a beginner.",
+   "heard": "Suggest an easier mountain for a beginner.",
+   "reply": "How about the Alps? They have easier climbs.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1116,
+   "transcript_ms": 76.7,
+   "llm_first_token_ms": 116.1,
+   "first_audio_after_turn_end_ms": 379.0,
+   "turn_end_detection_ms": 737.0,
+   "first_sentence_and_speech_ms": 186.2
+  },
+  {
+   "conversation": 0,
+   "turn": 13,
+   "question": "Why is that one easier?",
+   "heard": "Why is that one easier?",
+   "reply": "They have less snow and thinner air.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1099,
+   "transcript_ms": 70.5,
+   "llm_first_token_ms": 91.6,
+   "first_audio_after_turn_end_ms": 362.0,
+   "turn_end_detection_ms": 737.0,
+   "first_sentence_and_speech_ms": 199.9
+  },
+  {
+   "conversation": 0,
+   "turn": 14,
+   "question": "How fit do I need to be?",
+   "heard": "How fit do I need to be?",
+   "reply": "You need good walking strength and a good heart.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1597,
+   "transcript_ms": 78.7,
+   "llm_first_token_ms": 537.8,
+   "first_audio_after_turn_end_ms": 859.5,
+   "turn_end_detection_ms": 737.5,
+   "first_sentence_and_speech_ms": 243.0
+  },
+  {
+   "conversation": 0,
+   "turn": 15,
+   "question": "Give me a simple training plan.",
+   "heard": "Give me a simple training plan.",
+   "reply": "Go for 30 minutes a day, five days a week.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1192,
+   "transcript_ms": 78.3,
+   "llm_first_token_ms": 92.4,
+   "first_audio_after_turn_end_ms": 486.4,
+   "turn_end_detection_ms": 705.6,
+   "first_sentence_and_speech_ms": 315.7
+  },
+  {
+   "conversation": 0,
+   "turn": 16,
+   "question": "Thanks, what should I do first?",
+   "heard": "Thanks. What should I do first?",
+   "reply": "Go to a doctor first.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1029,
+   "transcript_ms": 70.1,
+   "llm_first_token_ms": 90.6,
+   "first_audio_after_turn_end_ms": 323.7,
+   "turn_end_detection_ms": 705.3,
+   "first_sentence_and_speech_ms": 163.0
+  },
+  {
+   "conversation": 1,
+   "turn": 1,
+   "question": "Explain what a database index is.",
+   "heard": "Explain what a database index is.",
+   "reply": "It's a data structure that improves the speed of data retrieval operations on a database table.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1358,
+   "transcript_ms": 79.2,
+   "llm_first_token_ms": 90.1,
+   "first_audio_after_turn_end_ms": 620.9,
+   "turn_end_detection_ms": 737.1,
+   "first_sentence_and_speech_ms": 451.6
+  },
+  {
+   "conversation": 1,
+   "turn": 2,
+   "question": "Why does it make queries faster?",
+   "heard": "Why does it make queries faster?",
+   "reply": "It avoids scanning the whole table, by pointing directly to the needed data.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1261,
+   "transcript_ms": 90.6,
+   "llm_first_token_ms": 95.9,
+   "first_audio_after_turn_end_ms": 555.9,
+   "turn_end_detection_ms": 705.1,
+   "first_sentence_and_speech_ms": 369.4
+  },
+  {
+   "conversation": 1,
+   "turn": 3,
+   "question": "Does it have any downsides?",
+   "heard": "Does it have any downsides?",
+   "reply": "Yes, it takes up extra space and slows down data updates.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1195,
+   "transcript_ms": 77.9,
+   "llm_first_token_ms": 92.3,
+   "first_audio_after_turn_end_ms": 491.1,
+   "turn_end_detection_ms": 703.9,
+   "first_sentence_and_speech_ms": 320.9
+  },
+  {
+   "conversation": 1,
+   "turn": 4,
+   "question": "When should I avoid one?",
+   "heard": "When should I avoid want?",
+   "reply": "When the table is small or updates are frequent.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1127,
+   "transcript_ms": 78.1,
+   "llm_first_token_ms": 93.3,
+   "first_audio_after_turn_end_ms": 422.0,
+   "turn_end_detection_ms": 705.0,
+   "first_sentence_and_speech_ms": 250.6
+  },
+  {
+   "conversation": 1,
+   "turn": 5,
+   "question": "What is a primary key?",
+   "heard": "What is a primary key?",
+   "reply": "It's a unique identifier for each row in a database table.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1242,
+   "transcript_ms": 90.2,
+   "llm_first_token_ms": 94.0,
+   "first_audio_after_turn_end_ms": 505.6,
+   "turn_end_detection_ms": 736.4,
+   "first_sentence_and_speech_ms": 321.4
+  },
+  {
+   "conversation": 1,
+   "turn": 6,
+   "question": "How is that different from a foreign key?",
+   "heard": "How is that different from a foreign key?",
+   "reply": "A foreign key links to the primary key of another table.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1196,
+   "transcript_ms": 80.6,
+   "llm_first_token_ms": 116.5,
+   "first_audio_after_turn_end_ms": 491.8,
+   "turn_end_detection_ms": 704.2,
+   "first_sentence_and_speech_ms": 294.7
+  },
+  {
+   "conversation": 1,
+   "turn": 7,
+   "question": "Give me an example with customers and orders.",
+   "heard": "Give me an example with customers and orders,",
+   "reply": "A customer has a primary key, and each order has a foreign key that points to the customer's primary key.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1457,
+   "transcript_ms": 79.0,
+   "llm_first_token_ms": 117.5,
+   "first_audio_after_turn_end_ms": 721.2,
+   "turn_end_detection_ms": 735.8,
+   "first_sentence_and_speech_ms": 524.7
+  },
+  {
+   "conversation": 1,
+   "turn": 8,
+   "question": "What does a join do?",
+   "heard": "What does a join do?",
+   "reply": "It combines rows from two tables based on a common field.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1233,
+   "transcript_ms": 89.9,
+   "llm_first_token_ms": 97.3,
+   "first_audio_after_turn_end_ms": 495.9,
+   "turn_end_detection_ms": 737.1,
+   "first_sentence_and_speech_ms": 308.7
+  },
+  {
+   "conversation": 1,
+   "turn": 9,
+   "question": "What is the most common type of join?",
+   "heard": "What is the most common type of join?",
+   "reply": "An inner join returns only the rows that have matching values in both tables.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1282,
+   "transcript_ms": 78.7,
+   "llm_first_token_ms": 118.1,
+   "first_audio_after_turn_end_ms": 577.2,
+   "turn_end_detection_ms": 704.8,
+   "first_sentence_and_speech_ms": 380.4
+  },
+  {
+   "conversation": 1,
+   "turn": 10,
+   "question": "What happens to rows that do not match?",
+   "heard": "What happens to rows that do not match?",
+   "reply": "They are not included in the result.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1109,
+   "transcript_ms": 84.8,
+   "llm_first_token_ms": 117.3,
+   "first_audio_after_turn_end_ms": 403.2,
+   "turn_end_detection_ms": 705.8,
+   "first_sentence_and_speech_ms": 201.1
+  },
+  {
+   "conversation": 1,
+   "turn": 11,
+   "question": "What is a transaction?",
+   "heard": "What is a transaction?",
+   "reply": "It's a group of related database operations that either all succeed or all fail.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1301,
+   "transcript_ms": 97.2,
+   "llm_first_token_ms": 96.7,
+   "first_audio_after_turn_end_ms": 595.9,
+   "turn_end_detection_ms": 705.1,
+   "first_sentence_and_speech_ms": 402.0
+  },
+  {
+   "conversation": 1,
+   "turn": 12,
+   "question": "Why do banks need them?",
+   "heard": "Why do banks need them?",
+   "reply": "They ensure that money is not lost, for example if one part of a transfer fails.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1359,
+   "transcript_ms": 95.5,
+   "llm_first_token_ms": 97.2,
+   "first_audio_after_turn_end_ms": 622.6,
+   "turn_end_detection_ms": 736.4,
+   "first_sentence_and_speech_ms": 429.9
+  },
+  {
+   "conversation": 1,
+   "turn": 13,
+   "question": "What does it mean to roll back?",
+   "heard": "What does it mean to roll back?",
+   "reply": "It means to undo all changes that were made.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 996,
+   "transcript_ms": 81.0,
+   "llm_first_token_ms": 94.4,
+   "first_audio_after_turn_end_ms": 418.7,
+   "turn_end_detection_ms": 577.3,
+   "first_sentence_and_speech_ms": 243.3
+  },
+  {
+   "conversation": 1,
+   "turn": 14,
+   "question": "What is SQLite good for?",
+   "heard": "What is SQ like good for?",
+   "reply": "It's good for reading and writing data, and for running reports.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1695,
+   "transcript_ms": 80.8,
+   "llm_first_token_ms": 547.2,
+   "first_audio_after_turn_end_ms": 958.9,
+   "turn_end_detection_ms": 736.1,
+   "first_sentence_and_speech_ms": 330.9
+  },
+  {
+   "conversation": 1,
+   "turn": 15,
+   "question": "When would you pick something bigger?",
+   "heard": "When would you pick something bigger?",
+   "reply": "When you need to store more data than fits in the smaller one.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1204,
+   "transcript_ms": 79.7,
+   "llm_first_token_ms": 92.6,
+   "first_audio_after_turn_end_ms": 498.4,
+   "turn_end_detection_ms": 705.6,
+   "first_sentence_and_speech_ms": 326.1
+  },
+  {
+   "conversation": 1,
+   "turn": 16,
+   "question": "Summarise what we covered.",
+   "heard": "Summarize what we covered.",
+   "reply": "We looked at primary keys, foreign keys, joins, transactions and rolling back.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1275,
+   "transcript_ms": 86.1,
+   "llm_first_token_ms": 94.4,
+   "first_audio_after_turn_end_ms": 570.5,
+   "turn_end_detection_ms": 704.5,
+   "first_sentence_and_speech_ms": 390.0
+  },
+  {
+   "conversation": 2,
+   "turn": 1,
+   "question": "I want to cook dinner for four people.",
+   "heard": "I want to cook dinner for four people.",
+   "reply": "How much meat do you want for each person?",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1122,
+   "transcript_ms": 83.4,
+   "llm_first_token_ms": 93.6,
+   "first_audio_after_turn_end_ms": 417.2,
+   "turn_end_detection_ms": 704.8,
+   "first_sentence_and_speech_ms": 240.2
+  },
+  {
+   "conversation": 2,
+   "turn": 2,
+   "question": "Two of them are vegetarian.",
+   "heard": "Two of them are vegetarian.",
+   "reply": "I found it in latency_conversations.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1741,
+   "transcript_ms": 78.4,
+   "llm_first_token_ms": 714.5,
+   "first_audio_after_turn_end_ms": 1035.5,
+   "turn_end_detection_ms": 705.5,
+   "first_sentence_and_speech_ms": 242.6
+  },
+  {
+   "conversation": 2,
+   "turn": 3,
+   "question": "Suggest one main dish.",
+   "heard": "Suggest one main dish.",
+   "reply": "How long do you want to cook it for?",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1131,
+   "transcript_ms": 80.5,
+   "llm_first_token_ms": 93.1,
+   "first_audio_after_turn_end_ms": 394.3,
+   "turn_end_detection_ms": 736.7,
+   "first_sentence_and_speech_ms": 220.7
+  },
+  {
+   "conversation": 2,
+   "turn": 4,
+   "question": "What ingredients do I need?",
+   "heard": "What ingredients do I need?",
+   "reply": "I found it in latency_conversations.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1676,
+   "transcript_ms": 81.9,
+   "llm_first_token_ms": 710.6,
+   "first_audio_after_turn_end_ms": 1033.7,
+   "turn_end_detection_ms": 642.3,
+   "first_sentence_and_speech_ms": 241.2
+  },
+  {
+   "conversation": 2,
+   "turn": 5,
+   "question": "How long will it take?",
+   "heard": "How long will it take?",
+   "reply": "I found nothing about cooking time.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1571,
+   "transcript_ms": 80.0,
+   "llm_first_token_ms": 629.2,
+   "first_audio_after_turn_end_ms": 899.1,
+   "turn_end_detection_ms": 671.9,
+   "first_sentence_and_speech_ms": 189.9
+  },
+  {
+   "conversation": 2,
+   "turn": 6,
+   "question": "Can I prepare some of it in advance?",
+   "heard": "Can I prepare some of it in advance?",
+   "reply": "I found nothing about preparation.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1632,
+   "transcript_ms": 84.7,
+   "llm_first_token_ms": 637.8,
+   "first_audio_after_turn_end_ms": 895.4,
+   "turn_end_detection_ms": 736.6,
+   "first_sentence_and_speech_ms": 172.9
+  },
+  {
+   "conversation": 2,
+   "turn": 7,
+   "question": "What goes well with it as a side?",
+   "heard": "What goes well with it as a side?",
+   "reply": "I found it in latency_conversations.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1702,
+   "transcript_ms": 88.4,
+   "llm_first_token_ms": 762.0,
+   "first_audio_after_turn_end_ms": 1092.4,
+   "turn_end_detection_ms": 609.6,
+   "first_sentence_and_speech_ms": 242.0
+  },
+  {
+   "conversation": 2,
+   "turn": 8,
+   "question": "I do not like coriander, what can I use instead?",
+   "heard": "I do not like coriander. What can I use instead?",
+   "reply": "I found nothing about coriander substitutes.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1648,
+   "transcript_ms": 93.4,
+   "llm_first_token_ms": 647.4,
+   "first_audio_after_turn_end_ms": 974.7,
+   "turn_end_detection_ms": 673.3,
+   "first_sentence_and_speech_ms": 233.9
+  },
+  {
+   "conversation": 2,
+   "turn": 9,
+   "question": "How do I know when the rice is done?",
+   "heard": "How do I know when the rice is done?",
+   "reply": "I found it in end_to_end_battery.json, end_to_end_mains.json, end_to_end_no_tools_phase6.json, end_to_end_phase10_original_chat.json and end_to_end_tools_chat.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2853,
+   "transcript_ms": 79.0,
+   "llm_first_token_ms": 1010.9,
+   "first_audio_after_turn_end_ms": 2115.5,
+   "turn_end_detection_ms": 737.5,
+   "first_sentence_and_speech_ms": 1025.6
+  },
+  {
+   "conversation": 2,
+   "turn": 10,
+   "question": "What about a simple dessert?",
+   "heard": "What about a simple dessert?",
+   "reply": "I found nothing about simple dessert recipes.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1600,
+   "transcript_ms": 96.3,
+   "llm_first_token_ms": 636.8,
+   "first_audio_after_turn_end_ms": 958.9,
+   "turn_end_detection_ms": 641.1,
+   "first_sentence_and_speech_ms": 225.8
+  },
+  {
+   "conversation": 2,
+   "turn": 11,
+   "question": "Can I make that without eggs?",
+   "heard": "Can I make that without eggs?",
+   "reply": "I found nothing about simple dessert recipes without eggs.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1771,
+   "transcript_ms": 85.5,
+   "llm_first_token_ms": 668.0,
+   "first_audio_after_turn_end_ms": 1034.5,
+   "turn_end_detection_ms": 736.5,
+   "first_sentence_and_speech_ms": 281.0
+  },
+  {
+   "conversation": 2,
+   "turn": 12,
+   "question": "How much sugar does it need?",
+   "heard": "How much sugar does it need?",
+   "reply": "I found nothing about the sugar amount.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1617,
+   "transcript_ms": 97.1,
+   "llm_first_token_ms": 671.4,
+   "first_audio_after_turn_end_ms": 976.7,
+   "turn_end_detection_ms": 640.3,
+   "first_sentence_and_speech_ms": 208.2
+  },
+  {
+   "conversation": 2,
+   "turn": 13,
+   "question": "What should I cook first?",
+   "heard": "What should I cook first?",
+   "reply": "Start by prepping the vegetables and cooking the quinoa.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1872,
+   "transcript_ms": 101.6,
+   "llm_first_token_ms": 739.9,
+   "first_audio_after_turn_end_ms": 1134.8,
+   "turn_end_detection_ms": 737.2,
+   "first_sentence_and_speech_ms": 293.3
+  },
+  {
+   "conversation": 2,
+   "turn": 14,
+   "question": "How do I keep the main dish warm?",
+   "heard": "How do I keep the main dish warm?",
+   "reply": "Keep it warm by placing the dish in a low-heat oven or a warm plate covered with foil.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 4152,
+   "transcript_ms": 90.6,
+   "llm_first_token_ms": 2848.7,
+   "first_audio_after_turn_end_ms": 3414.9,
+   "turn_end_detection_ms": 737.1,
+   "first_sentence_and_speech_ms": 475.6
+  },
+  {
+   "conversation": 2,
+   "turn": 15,
+   "question": "How should I store the leftovers?",
+   "heard": "How should I store the leftovers?",
+   "reply": "Store them in airtight containers in the fridge.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2070,
+   "transcript_ms": 88.8,
+   "llm_first_token_ms": 980.4,
+   "first_audio_after_turn_end_ms": 1334.3,
+   "turn_end_detection_ms": 735.7,
+   "first_sentence_and_speech_ms": 265.1
+  },
+  {
+   "conversation": 2,
+   "turn": 16,
+   "question": "How many days will they keep?",
+   "heard": "How many days will they keep?",
+   "reply": "I found nothing about how long leftovers keep.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1778,
+   "transcript_ms": 97.7,
+   "llm_first_token_ms": 800.0,
+   "first_audio_after_turn_end_ms": 1136.9,
+   "turn_end_detection_ms": 641.1,
+   "first_sentence_and_speech_ms": 239.2
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "summary": {
+  "model": "v2",
+  "turns": 64,
+  "turns_with_a_tool": 19,
+  "conversations_with_a_tool": 3,
+  "words_per_reply": 9.0
+ },
+ "turns": [
+  {
+   "conversation": 0,
+   "user": "I'm planning a birthday party for my dad.",
+   "reply": "That's a nice idea. How many guests do you expect?",
+   "tools": []
+  },
+  {
+   "conversation": 0,
+   "user": "He is turning sixty.",
+   "reply": "That's a great age for a party. What kind of party do you have in mind?",
+   "tools": []
+  },
+  {
+   "conversation": 0,
+   "user": "About twenty people are coming.",
+   "reply": "That's 20 guests. How much do you want to spend on food and drinks?",
+   "tools": [
+    "calculate"
+   ]
+  },
+  {
+   "conversation": 0,
+   "user": "What could we do in the garden?",
+   "reply": "You could have a picnic, play games, or have a barbecue.",
+   "tools": []
+  },
+  {
+   "conversation": 0,
+   "user": "It might rain, though.",
+   "reply": "You could have a picnic under a big umbrella.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 0,
+   "user": "Suggest some music.",
+   "reply": "How about some light music, like a few songs from the 1960s?",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 0,
+   "user": "He prefers the seventies.",
+   "reply": "I can't find any songs, but I can save them for you.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 0,
+   "user": "What kind of cake would you pick?",
+   "reply": "How about a classic chocolate cake with vanilla buttercream frosting?",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 1,
+   "user": "I want to start running.",
+   "reply": "That's a good start. How far can you run in a minute?",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "I have never done it before.",
+   "reply": "That's fine. Start with a few minutes a day.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "How often should I go?",
+   "reply": "Go for five minutes a day, three times a week.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "My knees hurt sometimes.",
+   "reply": "Go slowly and stop if it hurts.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "What shoes do I need?",
+   "reply": "Buy ones that fit well and have good support.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "Should I eat before it?",
+   "reply": "Yes, eat a small snack with some sugar.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "And after?",
+   "reply": "Eat something with protein and a little sugar.",
+   "tools": []
+  },
+  {
+   "conversation": 1,
+   "user": "How do I stay motivated?",
+   "reply": "Set a small goal and celebrate when you reach it.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "My cat does not eat much at the moment.",
+   "reply": "That's fine. Some cats eat less when they are not hungry.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "She is twelve years old.",
+   "reply": "That's a long life for a cat.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "Could it be the new food?",
+   "reply": "Yes, a change in food can make a cat eat less.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "What else could it be?",
+   "reply": "Old age, stress, or a change in the environment can also affect a cat's appetite.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "When should I see a vet?",
+   "reply": "See a vet if your cat has not eaten for more than three days.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "She still drinks normally.",
+   "reply": "That's a good sign. A cat that drinks normally is usually not in danger.",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "How much should she weigh?",
+   "reply": "How much does she weigh now?",
+   "tools": []
+  },
+  {
+   "conversation": 2,
+   "user": "Thanks, that helps.",
+   "reply": "You're welcome.",
+   "tools": []
+  },
+  {
+   "conversation": 3,
+   "user": "I'd like to make pasta tonight.",
+   "reply": "Should I write down the recipe?",
+   "tools": []
+  },
+  {
+   "conversation": 3,
+   "user": "I only have tomatoes, garlic and cheese.",
+   "reply": "You can make a simple garlic tomato pasta.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "How long does the sauce need?",
+   "reply": "It needs about 10 minutes.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "Can I leave out the garlic?",
+   "reply": "Yes, you can leave it out.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "How much salt goes into the water?",
+   "reply": "A pinch is enough.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "There are three of us.",
+   "reply": "I can't find that in the files. Should I write it down?",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "What can we drink with it?",
+   "reply": "Water is fine.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 3,
+   "user": "What could I make with the leftovers?",
+   "reply": "You can make a simple soup.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "We are going to Italy in summer.",
+   "reply": "It's hot there, so bring a light jacket.",
+   "tools": []
+  },
+  {
+   "conversation": 4,
+   "user": "Two weeks, with two children.",
+   "reply": "I found four files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "Which region would you choose?",
+   "reply": "I found ten files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "We don't like big cities.",
+   "reply": "I found two files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "How do we get around there?",
+   "reply": "I found two files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "What should we pack?",
+   "reply": "I found three files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "What food should the children try?",
+   "reply": "I found two files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 4,
+   "user": "Is the sea warm then?",
+   "reply": "I found two files. The best match is everyday_conversations.json.",
+   "tools": [
+    "search_files"
+   ]
+  },
+  {
+   "conversation": 5,
+   "user": "I have a job interview next week.",
+   "reply": "Good luck with it.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "It's for a position in a bookshop.",
+   "reply": "That's a good sign. A bookshop is a good place for a quiet, thoughtful job.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "What will they ask me?",
+   "reply": "They may ask about your experience with customers, your knowledge of books, and your ability to work in a team.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "What should I say about my weaknesses?",
+   "reply": "Say that you are learning fast and that you are always ready to improve.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "I get nervous quickly.",
+   "reply": "That's normal. Practice a few minutes before the interview.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "What should I wear?",
+   "reply": "Simple, clean clothes that fit well.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "Can I ask them questions too?",
+   "reply": "Yes, asking questions shows interest.",
+   "tools": []
+  },
+  {
+   "conversation": 5,
+   "user": "How do I say goodbye?",
+   "reply": "Say thank you for the interview.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "I can't sleep well.",
+   "reply": "That happens to many people. A short walk can help.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "Mostly I wake up at three.",
+   "reply": "That's a good time for a short walk.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "Is coffee in the afternoon a problem?",
+   "reply": "Yes, it keeps the body awake.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "I look at my phone in bed.",
+   "reply": "The blue light keeps the brain awake.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "How warm should the room be?",
+   "reply": "About 18 degrees is comfortable.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "Does reading help?",
+   "reply": "No, the light keeps the brain awake.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "What about a nap?",
+   "reply": "Yes, a short nap helps.",
+   "tools": []
+  },
+  {
+   "conversation": 6,
+   "user": "How many hours do I need?",
+   "reply": "Ten minutes is enough.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "I want to grow tomatoes on my balcony.",
+   "reply": "Tomatoes grow best in full sun, so a south-facing balcony is ideal.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "It gets sun until noon.",
+   "reply": "That's good. After noon, move the plants to a shady spot.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "How big should the pot be?",
+   "reply": "Use a pot that is at least 15 cm deep and 30 cm wide.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "How often do I water them?",
+   "reply": "Water them when the soil feels dry, about once a week.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "The leaves are turning yellow.",
+   "reply": "That means too much water. Let the soil dry out before watering again.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "What can I plant next to them?",
+   "reply": "Plant basil or mint near them.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "When are they ripe?",
+   "reply": "They are ready in about 8 weeks.",
+   "tools": []
+  },
+  {
+   "conversation": 7,
+   "user": "Can I keep the plant over winter?",
+   "reply": "No, tomatoes grow best in summer.",
+   "tools": []
+  }
+ ]
+}

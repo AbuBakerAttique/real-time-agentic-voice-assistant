@@ -1,6 +1,6 @@
 # Benchmark report: speech and latency
 
-Measured from 15 to 17 December 2026, with the original Qwen3-4B model, before any fine-tuning.
+Measured from 15 to 19 December 2026. Unless stated otherwise, with the original Qwen3-4B model, before any fine-tuning.
 
 After you stop talking, the assistant starts to answer in **1.44 s** (p50) and **2.14 s** (p95). All models together need at most **9.9 GB** of memory. When it has to use a tool, the typical wait is **1.64 s** and the slow case **3.11 s**. The measurements led to two changes: Parakeet replaced Whisper for speech recognition, and the LLM now reuses what it has already read.
 
@@ -54,6 +54,20 @@ Measured after the agent and its five tools were added. Each run has 48 spoken q
 **Tool use is not reliable yet.** This run measures speed, not accuracy, but the replies show a weakness. 39 of the 48 new questions were meant for a tool and 27 used one. Of the other 12, two were misheard, and the rest were answered from earlier results or without the calculator. That is risky for things that change: late in a conversation the model gave the time without checking the clock. Improving this is a goal of the fine-tuning.
 
 In the saved results, the reply text of turn 13 is empty. The replies were spoken and timed; a bug left them out of the record, and it has been fixed since.
+
+### With the fine-tuned model (v2)
+
+Measured on 2026-12-19, both models one after the other, tools available. Every run has 48 spoken questions, and all were answered.
+
+| End of speech to first audio | Original, p50 / p95 | v2, p50 / p95 |
+|---|---:|---:|
+| Questions that mostly need a tool | 1,601 / 2,970 ms | 1,604 / 2,993 ms |
+| Phase 5 questions, no tool needed | 1,536 / 2,059 ms | 1,279 / 2,001 ms |
+
+- **v2 is not slower with tools.** In the 30 questions where both used one, the p50 was 1,682 ms for the original and 1,663 ms for v2.
+- **It starts sooner on ordinary questions because it says less:** 10 words per reply instead of 36. In the 34 questions where neither used a tool, the p50 was 1,570 and 1,200 ms.
+- **In the other 14 of these 48 questions, v2 searched files for no reason,** all in the conversation about cooking. Its slowest reply (4.2 s) was one of them. See the [evaluation report](../docs/EVALUATION.md#needless-tool-calls-in-everyday-conversations).
+- Peak memory was 10.3 to 10.8 GB in all four runs.
 
 ## 2. LLM: reusing earlier turns
 

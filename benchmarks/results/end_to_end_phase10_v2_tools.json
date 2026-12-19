@@ -1,0 +1,969 @@
+{
+ "environment": {
+  "date": "2026-12-19T14:36",
+  "commit": "3b23660",
+  "uncommitted_changes": true,
+  "chip": "Apple M4 Pro",
+  "memory_gb": 24,
+  "macos": "27.2.1",
+  "power": "mains",
+  "packages": {
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "mlx-audio": "0.6.10",
+   "mlx-whisper": "0.4.3"
+  }
+ },
+ "summary": {
+  "questions": 48,
+  "answered_normally": 48,
+  "end_to_end_ms": {
+   "n": 48,
+   "p50": 1604.0,
+   "p95": 2992.7,
+   "max": 4267
+  },
+  "of_which": {
+   "turn_end_detection_ms": {
+    "n": 48,
+    "p50": 705.4,
+    "p95": 737.7,
+    "max": 738.1
+   },
+   "transcript_ms": {
+    "n": 48,
+    "p50": 83.0,
+    "p95": 92.6,
+    "max": 94.1
+   },
+   "llm_first_token_ms": {
+    "n": 48,
+    "p50": 569.2,
+    "p95": 1799.0,
+    "max": 2653.3
+   },
+   "first_sentence_and_speech_ms": {
+    "n": 48,
+    "p50": 259.1,
+    "p95": 439.5,
+    "max": 929.6
+   }
+  },
+  "end_to_end_ms_without_tool_call": {
+   "n": 13,
+   "p50": 1091.0,
+   "p95": 1210.2,
+   "max": 1221
+  },
+  "end_to_end_ms_with_tool_call": {
+   "n": 35,
+   "p50": 1643.0,
+   "p95": 3261.4,
+   "max": 4267
+  },
+  "first_turns_llm_first_token_ms": [
+   448.0,
+   445.6,
+   566.8
+  ],
+  "peak_process_memory_gb": 10.5,
+  "peak_mlx_memory_gb": 8.01
+ },
+ "samples": [
+  {
+   "conversation": 0,
+   "turn": 1,
+   "question": "What's the time?",
+   "heard": "What's the time?",
+   "reply": "It's 2:33 in the afternoon.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1404,
+   "transcript_ms": 60.6,
+   "llm_first_token_ms": 448.0,
+   "first_audio_after_turn_end_ms": 762.7,
+   "turn_end_detection_ms": 641.3,
+   "first_sentence_and_speech_ms": 254.1
+  },
+  {
+   "conversation": 0,
+   "turn": 2,
+   "question": "How much is twenty six times thirteen?",
+   "heard": "How much is 26 times 13?",
+   "reply": "26 times 13 is 338.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1680,
+   "transcript_ms": 69.3,
+   "llm_first_token_ms": 574.7,
+   "first_audio_after_turn_end_ms": 942.0,
+   "turn_end_detection_ms": 738.0,
+   "first_sentence_and_speech_ms": 298.0
+  },
+  {
+   "conversation": 0,
+   "turn": 3,
+   "question": "Add one hundred to that.",
+   "heard": "Add 100 to that.",
+   "reply": "That's 438.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1528,
+   "transcript_ms": 72.9,
+   "llm_first_token_ms": 571.6,
+   "first_audio_after_turn_end_ms": 823.0,
+   "turn_end_detection_ms": 705.0,
+   "first_sentence_and_speech_ms": 178.5
+  },
+  {
+   "conversation": 0,
+   "turn": 4,
+   "question": "What is the tallest mountain in Africa?",
+   "heard": "What is the tallest mountain in Africa?",
+   "reply": "Mount Kilimanjaro is the tallest in Africa.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1156,
+   "transcript_ms": 61.1,
+   "llm_first_token_ms": 91.5,
+   "first_audio_after_turn_end_ms": 419.2,
+   "turn_end_detection_ms": 736.8,
+   "first_sentence_and_speech_ms": 266.6
+  },
+  {
+   "conversation": 0,
+   "turn": 5,
+   "question": "Where in my files is the sample rate mentioned?",
+   "heard": "Where in my files is the sample rate mentioned?",
+   "reply": "I found four files: resample.py, stop_time.py, endpointer.py and speaker.py.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2088,
+   "transcript_ms": 75.4,
+   "llm_first_token_ms": 932.2,
+   "first_audio_after_turn_end_ms": 1478.3,
+   "turn_end_detection_ms": 609.7,
+   "first_sentence_and_speech_ms": 470.7
+  },
+  {
+   "conversation": 0,
+   "turn": 6,
+   "question": "What branch is my project on?",
+   "heard": "What branch is my project on?",
+   "reply": "You are on phase-12-memory.",
+   "tools": [
+    {
+     "tool": "git_status",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1580,
+   "transcript_ms": 72.3,
+   "llm_first_token_ms": 614.9,
+   "first_audio_after_turn_end_ms": 906.5,
+   "turn_end_detection_ms": 673.5,
+   "first_sentence_and_speech_ms": 219.3
+  },
+  {
+   "conversation": 0,
+   "turn": 7,
+   "question": "What day of the week is it?",
+   "heard": "What day of the week is it?",
+   "reply": "It's Saturday.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1393,
+   "transcript_ms": 70.0,
+   "llm_first_token_ms": 460.7,
+   "first_audio_after_turn_end_ms": 656.3,
+   "turn_end_detection_ms": 736.7,
+   "first_sentence_and_speech_ms": 125.6
+  },
+  {
+   "conversation": 0,
+   "turn": 8,
+   "question": "How much is nine hundred divided by twelve?",
+   "heard": "How much is 900 divided by 12?",
+   "reply": "900 divided by 12 is 75.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1643,
+   "transcript_ms": 65.1,
+   "llm_first_token_ms": 563.0,
+   "first_audio_after_turn_end_ms": 937.7,
+   "turn_end_detection_ms": 705.3,
+   "first_sentence_and_speech_ms": 309.6
+  },
+  {
+   "conversation": 0,
+   "turn": 9,
+   "question": "Why is the sea salty?",
+   "heard": "Why is the sea salty?",
+   "reply": "Water picks up salt from the ground as it flows over it.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1221,
+   "transcript_ms": 74.1,
+   "llm_first_token_ms": 96.4,
+   "first_audio_after_turn_end_ms": 484.3,
+   "turn_end_detection_ms": 736.7,
+   "first_sentence_and_speech_ms": 313.8
+  },
+  {
+   "conversation": 0,
+   "turn": 10,
+   "question": "Find the file about the speaker.",
+   "heard": "Find the file about the speaker.",
+   "reply": "I found five files: test_speaker.py, speaker.py, stt_parakeet.json, stt_whisper.json and stt_accents_parakeet.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2515,
+   "transcript_ms": 72.5,
+   "llm_first_token_ms": 859.3,
+   "first_audio_after_turn_end_ms": 1777.3,
+   "turn_end_detection_ms": 737.7,
+   "first_sentence_and_speech_ms": 845.5
+  },
+  {
+   "conversation": 0,
+   "turn": 11,
+   "question": "Have I changed any files since the last commit?",
+   "heard": "Have I changed any files since the last commit?",
+   "reply": "Yes, 3 files have uncommitted changes.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1203,
+   "transcript_ms": 81.0,
+   "llm_first_token_ms": 128.0,
+   "first_audio_after_turn_end_ms": 465.8,
+   "turn_end_detection_ms": 737.2,
+   "first_sentence_and_speech_ms": 256.8
+  },
+  {
+   "conversation": 0,
+   "turn": 12,
+   "question": "What's the square root of seven hundred and twenty nine?",
+   "heard": "What's the square root of 729?",
+   "reply": "It's 27.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1565,
+   "transcript_ms": 83.3,
+   "llm_first_token_ms": 580.3,
+   "first_audio_after_turn_end_ms": 826.9,
+   "turn_end_detection_ms": 738.1,
+   "first_sentence_and_speech_ms": 163.3
+  },
+  {
+   "conversation": 0,
+   "turn": 13,
+   "question": "Who wrote Romeo and Juliet?",
+   "heard": "Who wrote Romeo and Juliet?",
+   "reply": "William Shakespeare wrote it.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 955,
+   "transcript_ms": 86.0,
+   "llm_first_token_ms": 105.8,
+   "first_audio_after_turn_end_ms": 345.6,
+   "turn_end_detection_ms": 609.4,
+   "first_sentence_and_speech_ms": 153.8
+  },
+  {
+   "conversation": 0,
+   "turn": 14,
+   "question": "Look for the word bootstrap in my project.",
+   "heard": "Look for the word bootstrap in my project.",
+   "reply": "I found five files: test_wer.py, end_to_end_phase10_original_tools.json, end_to_end_tools_used.json, stt_accents.py and stt_accuracy.py.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 4267,
+   "transcript_ms": 75.2,
+   "llm_first_token_ms": 2653.3,
+   "first_audio_after_turn_end_ms": 3658.1,
+   "turn_end_detection_ms": 608.9,
+   "first_sentence_and_speech_ms": 929.6
+  },
+  {
+   "conversation": 0,
+   "turn": 15,
+   "question": "What is today's date?",
+   "heard": "What is today's date?",
+   "reply": "Today is Saturday, 19 December 2026.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1640,
+   "transcript_ms": 79.3,
+   "llm_first_token_ms": 481.8,
+   "first_audio_after_turn_end_ms": 903.1,
+   "turn_end_detection_ms": 736.9,
+   "first_sentence_and_speech_ms": 342.0
+  },
+  {
+   "conversation": 0,
+   "turn": 16,
+   "question": "What is fifteen percent of three hundred and sixty?",
+   "heard": "What is fifteen per cent of three hundred and sixty?",
+   "reply": "That's 54.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1645,
+   "transcript_ms": 91.6,
+   "llm_first_token_ms": 655.7,
+   "first_audio_after_turn_end_ms": 907.7,
+   "turn_end_detection_ms": 737.3,
+   "first_sentence_and_speech_ms": 160.4
+  },
+  {
+   "conversation": 1,
+   "turn": 1,
+   "question": "What is today's date, please?",
+   "heard": "What is today's date, please?",
+   "reply": "Today is Saturday, 19 December 2026.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1596,
+   "transcript_ms": 82.7,
+   "llm_first_token_ms": 445.6,
+   "first_audio_after_turn_end_ms": 858.4,
+   "turn_end_detection_ms": 737.6,
+   "first_sentence_and_speech_ms": 330.1
+  },
+  {
+   "conversation": 1,
+   "turn": 2,
+   "question": "How tall is the Eiffel Tower?",
+   "heard": "How tall is the Eiffel Tower?",
+   "reply": "It is 300 feet tall.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1091,
+   "transcript_ms": 81.9,
+   "llm_first_token_ms": 127.8,
+   "first_audio_after_turn_end_ms": 418.3,
+   "turn_end_detection_ms": 672.7,
+   "first_sentence_and_speech_ms": 208.6
+  },
+  {
+   "conversation": 1,
+   "turn": 3,
+   "question": "Search my project for the word whisper.",
+   "heard": "Search my project for the word whisper.",
+   "reply": "I found 55 files. The best matches are whisper.py, stt_accents_whisper.json, stt_whisper.json and stt_comparison.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1996,
+   "transcript_ms": 68.3,
+   "llm_first_token_ms": 929.2,
+   "first_audio_after_turn_end_ms": 1259.2,
+   "turn_end_detection_ms": 736.8,
+   "first_sentence_and_speech_ms": 261.7
+  },
+  {
+   "conversation": 1,
+   "turn": 4,
+   "question": "What is eighty eight plus four hundred and seventeen?",
+   "heard": "What is 88 plus 417?",
+   "reply": "88 plus 417 is 505.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1730,
+   "transcript_ms": 83.5,
+   "llm_first_token_ms": 614.0,
+   "first_audio_after_turn_end_ms": 1024.4,
+   "turn_end_detection_ms": 705.6,
+   "first_sentence_and_speech_ms": 326.9
+  },
+  {
+   "conversation": 1,
+   "turn": 5,
+   "question": "Now multiply that by two.",
+   "heard": "Now multiply that by two,",
+   "reply": "505 times 2 is 1010.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1693,
+   "transcript_ms": 90.3,
+   "llm_first_token_ms": 574.1,
+   "first_audio_after_turn_end_ms": 955.5,
+   "turn_end_detection_ms": 737.5,
+   "first_sentence_and_speech_ms": 291.1
+  },
+  {
+   "conversation": 1,
+   "turn": 6,
+   "question": "Is everything committed in my project?",
+   "heard": "Is everything committed in my project?",
+   "reply": "Not yet, 3 files have uncommitted changes.",
+   "tools": [
+    {
+     "tool": "git_status",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1541,
+   "transcript_ms": 79.9,
+   "llm_first_token_ms": 580.6,
+   "first_audio_after_turn_end_ms": 932.0,
+   "turn_end_detection_ms": 609.0,
+   "first_sentence_and_speech_ms": 271.5
+  },
+  {
+   "conversation": 1,
+   "turn": 7,
+   "question": "Could you tell me the time?",
+   "heard": "Could you tell me the time?",
+   "reply": "It's 14:35 in the afternoon.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1482,
+   "transcript_ms": 82.3,
+   "llm_first_token_ms": 476.1,
+   "first_audio_after_turn_end_ms": 840.6,
+   "turn_end_detection_ms": 641.4,
+   "first_sentence_and_speech_ms": 282.2
+  },
+  {
+   "conversation": 1,
+   "turn": 8,
+   "question": "What do bees make?",
+   "heard": "What do bees make?",
+   "reply": "Bees make honey.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 945,
+   "transcript_ms": 92.3,
+   "llm_first_token_ms": 104.4,
+   "first_audio_after_turn_end_ms": 336.6,
+   "turn_end_detection_ms": 608.4,
+   "first_sentence_and_speech_ms": 139.9
+  },
+  {
+   "conversation": 1,
+   "turn": 9,
+   "question": "Which of my files mention the microphone?",
+   "heard": "Which of my files mentioned the microphone?",
+   "reply": "I found 44 files. The best matches are microphone.py, test_microphone.py, README.md, end_to_end_tools_used.json and listen.py.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2071,
+   "transcript_ms": 84.5,
+   "llm_first_token_ms": 1017.4,
+   "first_audio_after_turn_end_ms": 1334.7,
+   "turn_end_detection_ms": 736.3,
+   "first_sentence_and_speech_ms": 232.8
+  },
+  {
+   "conversation": 1,
+   "turn": 10,
+   "question": "What is one thousand minus three hundred and thirty three?",
+   "heard": "What is one thousand minus three hundred and thirty three?",
+   "reply": "1000 minus 333 is 667.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1865,
+   "transcript_ms": 85.7,
+   "llm_first_token_ms": 661.2,
+   "first_audio_after_turn_end_ms": 1128.5,
+   "turn_end_detection_ms": 736.5,
+   "first_sentence_and_speech_ms": 381.6
+  },
+  {
+   "conversation": 1,
+   "turn": 11,
+   "question": "How many files did I change in git?",
+   "heard": "How many files did I change in Git?",
+   "reply": "You have 3 modified files.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1141,
+   "transcript_ms": 84.1,
+   "llm_first_token_ms": 131.2,
+   "first_audio_after_turn_end_ms": 403.7,
+   "turn_end_detection_ms": 737.3,
+   "first_sentence_and_speech_ms": 188.4
+  },
+  {
+   "conversation": 1,
+   "turn": 12,
+   "question": "What month is it?",
+   "heard": "What month is it?",
+   "reply": "It's December.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1023,
+   "transcript_ms": 78.4,
+   "llm_first_token_ms": 110.7,
+   "first_audio_after_turn_end_ms": 317.2,
+   "turn_end_detection_ms": 705.8,
+   "first_sentence_and_speech_ms": 128.1
+  },
+  {
+   "conversation": 1,
+   "turn": 13,
+   "question": "What is the chemical symbol for gold?",
+   "heard": "What is the chemical symbol for gold?",
+   "reply": "It's Au.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 914,
+   "transcript_ms": 78.7,
+   "llm_first_token_ms": 108.8,
+   "first_audio_after_turn_end_ms": 305.0,
+   "turn_end_detection_ms": 609.0,
+   "first_sentence_and_speech_ms": 117.5
+  },
+  {
+   "conversation": 1,
+   "turn": 14,
+   "question": "Find the word latency in my files.",
+   "heard": "Find the word latency in my files.",
+   "reply": "I found 26 files. The best matches are latency.py, latency_tool_conversations.json, latency_conversations.json, latency_llm_baseline.json and latency_llm_grouped_history_no_cache.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 3250,
+   "transcript_ms": 78.7,
+   "llm_first_token_ms": 2199.6,
+   "first_audio_after_turn_end_ms": 2513.0,
+   "turn_end_detection_ms": 737.0,
+   "first_sentence_and_speech_ms": 234.7
+  },
+  {
+   "conversation": 1,
+   "turn": 15,
+   "question": "How much is twelve point five times eight?",
+   "heard": "How much is twelve point five times eight?",
+   "reply": "12.5 times 8 is 100.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1712,
+   "transcript_ms": 73.9,
+   "llm_first_token_ms": 630.1,
+   "first_audio_after_turn_end_ms": 1006.8,
+   "turn_end_detection_ms": 705.2,
+   "first_sentence_and_speech_ms": 302.8
+  },
+  {
+   "conversation": 1,
+   "turn": 16,
+   "question": "Do you have the time again?",
+   "heard": "Do you have the time again?",
+   "reply": "It's 14:35 in the afternoon.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1558,
+   "transcript_ms": 85.7,
+   "llm_first_token_ms": 483.9,
+   "first_audio_after_turn_end_ms": 853.2,
+   "turn_end_detection_ms": 704.8,
+   "first_sentence_and_speech_ms": 283.6
+  },
+  {
+   "conversation": 2,
+   "turn": 1,
+   "question": "Is my git repository clean?",
+   "heard": "Is my Git repository clean?",
+   "reply": "Not yet, 3 files still have uncommitted changes.",
+   "tools": [
+    {
+     "tool": "git_status",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1639,
+   "transcript_ms": 82.2,
+   "llm_first_token_ms": 566.8,
+   "first_audio_after_turn_end_ms": 934.6,
+   "turn_end_detection_ms": 704.4,
+   "first_sentence_and_speech_ms": 285.6
+  },
+  {
+   "conversation": 2,
+   "turn": 2,
+   "question": "What is sixty four times sixty four?",
+   "heard": "What is 64 times 64?",
+   "reply": "64 times 64 is 4096.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1742,
+   "transcript_ms": 86.6,
+   "llm_first_token_ms": 621.7,
+   "first_audio_after_turn_end_ms": 1036.5,
+   "turn_end_detection_ms": 705.5,
+   "first_sentence_and_speech_ms": 328.2
+  },
+  {
+   "conversation": 2,
+   "turn": 3,
+   "question": "Divide that by eight.",
+   "heard": "Divide that by 8.",
+   "reply": "That is 512.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1614,
+   "transcript_ms": 85.9,
+   "llm_first_token_ms": 599.4,
+   "first_audio_after_turn_end_ms": 876.6,
+   "turn_end_detection_ms": 737.4,
+   "first_sentence_and_speech_ms": 191.3
+  },
+  {
+   "conversation": 2,
+   "turn": 4,
+   "question": "Which language is spoken in Brazil?",
+   "heard": "which language is spoken in Brazil.",
+   "reply": "Portuguese is spoken in Brazil.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1103,
+   "transcript_ms": 91.4,
+   "llm_first_token_ms": 103.2,
+   "first_audio_after_turn_end_ms": 398.6,
+   "turn_end_detection_ms": 704.4,
+   "first_sentence_and_speech_ms": 204.0
+  },
+  {
+   "conversation": 2,
+   "turn": 5,
+   "question": "Do you know what time it is?",
+   "heard": "Do you know what time it is?",
+   "reply": "It's 2:36 in the afternoon.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1559,
+   "transcript_ms": 93.2,
+   "llm_first_token_ms": 467.2,
+   "first_audio_after_turn_end_ms": 821.7,
+   "turn_end_detection_ms": 737.3,
+   "first_sentence_and_speech_ms": 261.3
+  },
+  {
+   "conversation": 2,
+   "turn": 6,
+   "question": "Search my files for the word kokoro.",
+   "heard": "Search my files for the word Kokoro.",
+   "reply": "I found 35 files. The best match is kokoro.py.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 2092,
+   "transcript_ms": 92.2,
+   "llm_first_token_ms": 1084.7,
+   "first_audio_after_turn_end_ms": 1418.4,
+   "turn_end_detection_ms": 673.6,
+   "first_sentence_and_speech_ms": 241.5
+  },
+  {
+   "conversation": 2,
+   "turn": 7,
+   "question": "How much is a quarter of nine hundred and eighty?",
+   "heard": "How much is a quarter of nine hundred and eighty?",
+   "reply": "That's 245.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1630,
+   "transcript_ms": 84.7,
+   "llm_first_token_ms": 619.4,
+   "first_audio_after_turn_end_ms": 892.4,
+   "turn_end_detection_ms": 737.6,
+   "first_sentence_and_speech_ms": 188.3
+  },
+  {
+   "conversation": 2,
+   "turn": 8,
+   "question": "What's the date today?",
+   "heard": "What's the date today?",
+   "reply": "Today is Saturday, 19 December 2026.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1612,
+   "transcript_ms": 90.8,
+   "llm_first_token_ms": 475.2,
+   "first_audio_after_turn_end_ms": 906.8,
+   "turn_end_detection_ms": 705.2,
+   "first_sentence_and_speech_ms": 340.8
+  },
+  {
+   "conversation": 2,
+   "turn": 9,
+   "question": "How many legs does a spider have?",
+   "heard": "How many legs does a spider have?",
+   "reply": "Spiders have eight legs.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1061,
+   "transcript_ms": 84.8,
+   "llm_first_token_ms": 106.7,
+   "first_audio_after_turn_end_ms": 356.5,
+   "turn_end_detection_ms": 704.5,
+   "first_sentence_and_speech_ms": 165.0
+  },
+  {
+   "conversation": 2,
+   "turn": 10,
+   "question": "Which git branch am I working on?",
+   "heard": "Which git branch am I working on?",
+   "reply": "You are working on phase-12-memory.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1120,
+   "transcript_ms": 92.7,
+   "llm_first_token_ms": 109.3,
+   "first_audio_after_turn_end_ms": 446.9,
+   "turn_end_detection_ms": 673.1,
+   "first_sentence_and_speech_ms": 244.9
+  },
+  {
+   "conversation": 2,
+   "turn": 11,
+   "question": "Find the word silero in my project.",
+   "heard": "Find the word Solero in my project.",
+   "reply": "I found two files. The best match is end_to_end_phase10_original_tools.json.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1638,
+   "transcript_ms": 88.5,
+   "llm_first_token_ms": 748.8,
+   "first_audio_after_turn_end_ms": 1028.5,
+   "turn_end_detection_ms": 609.5,
+   "first_sentence_and_speech_ms": 191.2
+  },
+  {
+   "conversation": 2,
+   "turn": 12,
+   "question": "What is two to the power of twelve?",
+   "heard": "What is 2 to the power of 12?",
+   "reply": "2 to the power of 12 is 4096.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1644,
+   "transcript_ms": 90.3,
+   "llm_first_token_ms": 607.9,
+   "first_audio_after_turn_end_ms": 1035.3,
+   "turn_end_detection_ms": 608.7,
+   "first_sentence_and_speech_ms": 337.1
+  },
+  {
+   "conversation": 2,
+   "turn": 13,
+   "question": "What is the largest ocean?",
+   "heard": "What is the largest ocean?",
+   "reply": "The Pacific Ocean is the largest.",
+   "tools": [],
+   "valid": true,
+   "end_to_end_ms": 1067,
+   "transcript_ms": 87.2,
+   "llm_first_token_ms": 109.0,
+   "first_audio_after_turn_end_ms": 394.1,
+   "turn_end_detection_ms": 672.9,
+   "first_sentence_and_speech_ms": 197.9
+  },
+  {
+   "conversation": 2,
+   "turn": 14,
+   "question": "How much is ninety nine times ninety nine?",
+   "heard": "How much is 99 times 99?",
+   "reply": "99 times 99 is 9801.",
+   "tools": [
+    {
+     "tool": "calculate",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 3288,
+   "transcript_ms": 88.5,
+   "llm_first_token_ms": 2183.7,
+   "first_audio_after_turn_end_ms": 2581.8,
+   "turn_end_detection_ms": 706.2,
+   "first_sentence_and_speech_ms": 309.6
+  },
+  {
+   "conversation": 2,
+   "turn": 15,
+   "question": "Where do my files mention the sandbox?",
+   "heard": "Where do my files mention the sandbox?",
+   "reply": "I found 26 files. The best match is test_sandbox.py.",
+   "tools": [
+    {
+     "tool": "search_files",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1932,
+   "transcript_ms": 82.6,
+   "llm_first_token_ms": 861.6,
+   "first_audio_after_turn_end_ms": 1194.6,
+   "turn_end_detection_ms": 737.4,
+   "first_sentence_and_speech_ms": 250.4
+  },
+  {
+   "conversation": 2,
+   "turn": 16,
+   "question": "What time is it now?",
+   "heard": "What time is it now?",
+   "reply": "It's 2:36 in the afternoon.",
+   "tools": [
+    {
+     "tool": "get_datetime",
+     "status": "ok"
+    }
+   ],
+   "valid": true,
+   "end_to_end_ms": 1533,
+   "transcript_ms": 94.1,
+   "llm_first_token_ms": 490.9,
+   "first_audio_after_turn_end_ms": 859.4,
+   "turn_end_detection_ms": 673.6,
+   "first_sentence_and_speech_ms": 274.4
+  }
+ ]
+}
