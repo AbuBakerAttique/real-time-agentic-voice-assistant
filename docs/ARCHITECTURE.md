@@ -125,8 +125,15 @@ Added in Phase 11 (off by default, `VOICEAGENT_ALL_TOOLS=true`; the published re
 | `git_log` (without author names and email addresses) | safe, read-only |
 | `git_diff` (leaves out private files) | safe, read-only |
 | `edit_file` (replaces one piece of text) | approval required, shown as a diff |
+| `run_tests` (pytest in a Docker container) | approval required |
 
-Still planned: sandboxed test runs and explaining failures, tasks, document search, memory tools, MCP server and client.
+Still planned: tasks, document search, memory tools, and an MCP client so the assistant can use tools of other programs.
+
+**MCP server** (`uv run --no-sync python -m voiceagent.mcp.server`): offers the tools to other programs over standard input and output, without a network port. Only `safe` tools are offered. The server cannot know whether another program really asked its user, so nothing that needs a yes is available there.
+
+**Test box:** the project's tests see a temporary copy without private files, not the project folder. The image holds only Python and pytest, so tests that need other packages fail with an import error. Build it once with `./scripts/build_sandbox.sh`.
+
+**A lesson from the first trial:** v2 was trained with `search_files` but without `read_file`, and answered from the one line it had found. On 8 informal questions, asked 4 times each, it opened the file in 1 of 32 tries. After the search result itself said that `read_file` shows the contents, it did so in 15 of 32, and the original model in 18 of 32. These questions were used to make the change, so this is not a test result.
 
 How a file change is approved: the diff is shown on screen, a short question is spoken, and code (not the LLM) reads the yes or no. The yes is tied to the exact diff that was shown. If the file changes in the meantime, nothing is written. If there is no screen to show the diff on, the change is refused.
 

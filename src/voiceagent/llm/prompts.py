@@ -49,10 +49,11 @@ markdown, lists, formulas, emojis or URLs."""
 FULL_AGENT_SYSTEM_PROMPT = AGENT_SYSTEM_PROMPT.replace(
     "- git_status for branches, changes and commits\n",
     """\
-- read_file to explain, review or summarise a file; find its path with search_files first
-- git_status for the current branch and how many files changed
-- git_diff for what exactly was changed
+- read_file before you explain, review or summarise a file; search_files only finds the path
+- git_diff for what the user changed
+- git_status for the current branch and unpushed commits
 - git_log for the latest commits
 - edit_file to change a file, after reading it
+- run_tests to run the project's tests and explain what failed
 """,
 )

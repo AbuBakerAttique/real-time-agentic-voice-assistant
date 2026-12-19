@@ -1,15 +1,13 @@
 """Find project files by name or content. Read-only."""
 
-import os
 import re
 import time
-from collections.abc import Iterator
 from pathlib import Path
 
 from pydantic import BaseModel, Field
 
 from voiceagent.tools.base import Permission, Tool, ToolError, ToolInput
-from voiceagent.tools.sandbox import Workspace, skip_folder
+from voiceagent.tools.sandbox import Workspace
 
 MAX_RESULTS = 5
 MAX_FILE_BYTES = 1_000_000
@@ -57,7 +55,7 @@ class SearchFiles(Tool):
         deadline = time.monotonic() + self.search_s
         complete = True
         ranked = []
-        for real in self._files():
+        for real in self._workspace.files():
             if time.monotonic() > deadline:
                 complete = False
                 break
@@ -80,21 +78,20 @@ class SearchFiles(Tool):
             complete=complete,
         )
 
-    def _files(self) -> Iterator[Path]:
-        seen = set()
-        # os.walk does not enter linked folders. Linked files are checked by the workspace.
-        for folder, subfolders, names in os.walk(self._workspace.root):
-            subfolders[:] = sorted(name for name in subfolders if not skip_folder(name))
-            for name in sorted(names):
-                try:
-                    real = self._workspace.resolve(Path(folder) / name)
-                except ToolError:
-                    continue
-                if self._workspace.is_private(real):
-                    continue
-                if real not in seen and real.is_file():  # not a pipe, which would block forever
-                    seen.add(real)
-                    yield real
+
+class SearchThenReadOutput(SearchFilesOutput):
+    next_step: str = "These are single lines, not whole files. Call read_file to see the contents."
+
+
+class SearchThenRead(SearchFiles):
+    """For when `read_file` is available too. The fine-tuned model learned searching without it,
+    so it tends to answer from the one line it found. The result reminds it to open the file."""
+
+    description = "Find project files by name or content. Use read_file for what is in them."
+    Output = SearchThenReadOutput
+
+    def run(self, args: SearchFilesInput) -> SearchThenReadOutput:
+        return SearchThenReadOutput(**super().run(args).model_dump())
 
 
 def _stem(word: str) -> str:

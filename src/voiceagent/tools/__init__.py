@@ -11,7 +11,8 @@ from voiceagent.tools.builtin.get_datetime import GetDatetime
 from voiceagent.tools.builtin.git_history import GitDiff, GitLog
 from voiceagent.tools.builtin.git_status import GitStatus
 from voiceagent.tools.builtin.read_file import ReadFile
-from voiceagent.tools.builtin.search_files import SearchFiles
+from voiceagent.tools.builtin.run_tests import RunTests
+from voiceagent.tools.builtin.search_files import SearchFiles, SearchThenRead
 from voiceagent.tools.registry import ToolRegistry
 from voiceagent.tools.sandbox import Workspace
 
@@ -39,8 +40,18 @@ def default_registry(root: Path = PROJECT_ROOT, database: Path = DATABASE) -> To
 def full_registry(root: Path = PROJECT_ROOT, database: Path = DATABASE) -> ToolRegistry:
     """The five tools and the newer ones for working on a project. Only `edit_file` can change
     files in `root`, and only after the user has seen the change and said yes."""
-    registry = default_registry(root, database)
     workspace = Workspace(root)
-    for tool in (EditFile(workspace), GitDiff(workspace), GitLog(workspace), ReadFile(workspace)):
-        registry.register(tool)
-    return registry
+    return ToolRegistry(
+        [
+            Calculate(),
+            CreateNote(NoteStore(database)),
+            EditFile(workspace),
+            GetDatetime(),
+            GitDiff(workspace),
+            GitLog(workspace),
+            GitStatus(workspace),
+            ReadFile(workspace),
+            RunTests(workspace),
+            SearchThenRead(workspace),
+        ]
+    )

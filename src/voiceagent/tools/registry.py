@@ -72,6 +72,10 @@ class ToolRegistry:
             raise ValueError(f"Tool name used twice: {tool.name}")
         self._tools[tool.name] = tool
 
+    def only(self, permission: Permission) -> "ToolRegistry":
+        """A registry with just the tools of one permission level."""
+        return ToolRegistry(t for t in self._tools.values() if t.permission is permission)
+
     def schemas(self) -> list[dict]:
         """Tools for the LLM's prompt, always in the same order so the prompt cache stays valid."""
         return [

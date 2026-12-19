@@ -1,5 +1,7 @@
 """Keeps file access inside one folder, and away from the private files in it."""
 
+import os
+from collections.abc import Iterator
 from fnmatch import fnmatch
 from pathlib import Path
 
@@ -50,6 +52,23 @@ class Workspace:
         if not real.is_file():  # a folder, or a pipe, which would block forever
             raise ToolError("That is not a file.")
         return real
+
+    def files(self) -> Iterator[Path]:
+        """The real location of every normal file that is not private."""
+        seen = set()
+        # os.walk does not enter linked folders. Linked files are checked by the workspace.
+        for folder, subfolders, names in os.walk(self.root):
+            subfolders[:] = sorted(name for name in subfolders if not skip_folder(name))
+            for name in sorted(names):
+                try:
+                    real = self.resolve(Path(folder) / name)
+                except ToolError:
+                    continue
+                if self.is_private(real):
+                    continue
+                if real not in seen and real.is_file():  # not a pipe, which would block forever
+                    seen.add(real)
+                    yield real
 
     def relative(self, real: Path) -> str:
         return real.relative_to(self.root).as_posix()
