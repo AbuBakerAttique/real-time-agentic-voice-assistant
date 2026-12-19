@@ -30,7 +30,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Baseline evaluation of the original model ([report](docs/EVALUATION.md)) | ✅ Done |
 | First fine-tuned model ([results](docs/EVALUATION.md#first-fine-tuned-model-v1)): uses tools more reliably, but asks back less often | ✅ Done |
 | Second fine-tuned model ([results](docs/EVALUATION.md#second-fine-tuned-model-v2)): 89.4% correct on 160 new questions, original 80.6% | ✅ Done |
-| Check of general knowledge and final report | ⬜ Planned |
+| Check of general knowledge (v2 lost about 1.7 points on MMLU, none on GSM8K) | ✅ Done |
+| Speed of v2 in the assistant and final report | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
 | Web interface | ⬜ Planned |
 
