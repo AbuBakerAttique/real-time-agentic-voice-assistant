@@ -46,9 +46,17 @@ class Tool(ABC):
     def run(self, args) -> BaseModel:
         """Do the work and return an `Output`. Raise ToolError for expected failures."""
 
+    def check(self, args) -> None:  # noqa: B027 (doing nothing is the right default)
+        """Raise ToolError if the call cannot work. Runs before the user is asked, so nobody has
+        to approve something that will fail anyway. Must be quick and change nothing."""
+
     def approval_question(self, args) -> str:
         """What the user is asked before a guarded call. Show everything that will happen."""
         return f"Run {self.name} with {args.model_dump_json()}?"
+
+    def approval_details(self, args) -> str | None:
+        """Text to show on screen with the question, when it is too long to read aloud."""
+        return None
 
     def schema(self) -> dict:
         """The function description that goes into the LLM's prompt."""

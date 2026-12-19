@@ -44,3 +44,15 @@ says so. Earlier results may be out of date, so call the tool again when asked a
 
 Your replies are spoken aloud: use one to three short sentences of plain language, without \
 markdown, lists, formulas, emojis or URLs."""
+
+# With the newer tools. The prompt above stays as it is, because the published results used it.
+FULL_AGENT_SYSTEM_PROMPT = AGENT_SYSTEM_PROMPT.replace(
+    "- git_status for branches, changes and commits\n",
+    """\
+- read_file to explain, review or summarise a file; find its path with search_files first
+- git_status for the current branch and how many files changed
+- git_diff for what exactly was changed
+- git_log for the latest commits
+- edit_file to change a file, after reading it
+""",
+)

@@ -15,6 +15,7 @@ class Settings(BaseSettings):
 
     llm_model: str = "qwen3-4b-instruct-4bit"
     llm_adapter: Path | None = None  # folder with trained LoRA weights; None: original model
+    all_tools: bool = False  # also the newer tools, which the published results do not cover
     stt_model: str = "parakeet-tdt-0.6b-v2"  # or "whisper-small"
     tts_model: str = "kokoro-82m"
     tts_voice: str = "af_heart"

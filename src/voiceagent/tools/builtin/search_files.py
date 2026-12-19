@@ -4,28 +4,16 @@ import os
 import re
 import time
 from collections.abc import Iterator
-from fnmatch import fnmatch
 from pathlib import Path
 
 from pydantic import BaseModel, Field
 
 from voiceagent.tools.base import Permission, Tool, ToolError, ToolInput
-from voiceagent.tools.sandbox import Workspace
+from voiceagent.tools.sandbox import Workspace, skip_folder
 
 MAX_RESULTS = 5
 MAX_FILE_BYTES = 1_000_000
 MAX_LINE_CHARS = 160
-
-# Large, generated or personal. Hidden files and folders (.env, .git, .venv) are skipped too.
-SKIPPED_FOLDERS = {
-    "__pycache__", "build", "data", "dist", "logs", "mlruns", "models", "node_modules",
-    "recordings", "storage", "venv",
-}  # fmt: skip
-# Things that must not end up in a prompt or be read aloud, and lock files, which are only noise.
-SKIPPED_FILES = (
-    ".*", "*.pem", "*.key", "*.p12", "*.pfx", "credentials*", "secrets*", "*token*.txt",
-    "id_rsa*", "id_ed25519*", "*.db", "*.sqlite*", "*.lock",
-)  # fmt: skip
 
 
 class SearchFilesInput(ToolInput):
@@ -96,27 +84,17 @@ class SearchFiles(Tool):
         seen = set()
         # os.walk does not enter linked folders. Linked files are checked by the workspace.
         for folder, subfolders, names in os.walk(self._workspace.root):
-            subfolders[:] = sorted(name for name in subfolders if not _skip_folder(name))
+            subfolders[:] = sorted(name for name in subfolders if not skip_folder(name))
             for name in sorted(names):
                 try:
                     real = self._workspace.resolve(Path(folder) / name)
                 except ToolError:
                     continue
-                # Look at the real name: notes.txt may be a link to .env in the same project.
-                parts = real.relative_to(self._workspace.root).parts
-                if _skip_file(parts[-1]) or any(_skip_folder(part) for part in parts[:-1]):
+                if self._workspace.is_private(real):
                     continue
                 if real not in seen and real.is_file():  # not a pipe, which would block forever
                     seen.add(real)
                     yield real
-
-
-def _skip_folder(name: str) -> bool:
-    return name.startswith(".") or name.lower() in SKIPPED_FOLDERS
-
-
-def _skip_file(name: str) -> bool:
-    return any(fnmatch(name.lower(), pattern) for pattern in SKIPPED_FILES)
 
 
 def _stem(word: str) -> str:

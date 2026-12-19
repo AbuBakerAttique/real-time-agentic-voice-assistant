@@ -117,7 +117,18 @@ First five (Phase 6):
 | `git_status` (fixed git arguments) | safe, read-only |
 | `create_note` | approval required, writes only to the app database |
 
-Later (Phase 11): repository analysis, code explanation and review, git diff and log summaries, sandboxed test runs, failure explanation, proposed fixes (shown as a diff, applied only after approval), tasks, document search, memory tools.
+Added in Phase 11 (off by default, `VOICEAGENT_ALL_TOOLS=true`; the published results used only the first five):
+
+| Tool | Permission |
+|---|---|
+| `read_file` (to explain, review or summarise) | safe, read-only, never private files |
+| `git_log` (without author names and email addresses) | safe, read-only |
+| `git_diff` (leaves out private files) | safe, read-only |
+| `edit_file` (replaces one piece of text) | approval required, shown as a diff |
+
+Still planned: sandboxed test runs and explaining failures, tasks, document search, memory tools, MCP server and client.
+
+How a file change is approved: the diff is shown on screen, a short question is spoken, and code (not the LLM) reads the yes or no. The yes is tied to the exact diff that was shown. If the file changes in the meantime, nothing is written. If there is no screen to show the diff on, the change is refused.
 
 Permission levels: `safe`, `approval_required`, `forbidden`. There is no general shell tool.
 
@@ -138,6 +149,7 @@ Qdrant runs in **embedded local mode** through `qdrant-client`, so no server is 
 
 - Filesystem access limited to configured workspace roots; paths are resolved (including symlinks) before checking.
 - Retrieved text and tool output are wrapped as data. After untrusted content enters a turn, any write or execute action still requires approval.
+- Prompt injection is tested with the worst case: `tests/unit/test_injection.py` plants 27 attacks in a project file and scripts an LLM that obeys all of them. This checks the limits in code, not how often the real model is fooled.
 - Untrusted tests run in Docker with no network, read-only source, non-root user, CPU, memory and time limits.
 - The server binds to `127.0.0.1` and checks the WebSocket origin.
 - Audio is not saved unless the user turns recording on.

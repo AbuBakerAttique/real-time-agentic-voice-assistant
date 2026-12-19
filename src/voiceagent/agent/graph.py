@@ -13,6 +13,7 @@ not here: the registry checks every call again when it runs, whatever the graph 
 
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import aclosing
+from dataclasses import asdict
 from typing import TypedDict
 from uuid import uuid4
 
@@ -24,6 +25,7 @@ from langgraph.types import Command, interrupt
 
 from voiceagent.core.workers import stream_mlx
 from voiceagent.llm.tool_calls import ToolCall, ToolCallFilter, parse_tool_calls
+from voiceagent.tools.base import ToolError
 from voiceagent.tools.registry import Status, ToolRegistry, ToolResult
 
 # LangGraph brings LangSmith along, which can upload every prompt to a server. This switch wins
@@ -44,6 +46,7 @@ class AgentState(TypedDict):
     calls: list[dict]  # still to run
     steps: int  # tool steps used in this turn
     approved: bool  # the user's answer for the next call
+    shown: str | None  # the details the user saw when they answered
     refused: bool  # the user said no in this turn
     spoke: bool  # some text has already been sent to the user
     done: bool
@@ -55,12 +58,17 @@ class Agent:
         llm,
         registry: ToolRegistry,
         on_tool: Callable[[ToolCall, ToolResult], None] | None = None,
+        on_details: Callable[[str], None] | None = None,
     ):
+        """`on_details` shows what is too long to say aloud, such as a diff, before the user is
+        asked. Without it, calls that need it are refused: nobody can approve what they did not
+        see."""
         self.llm = llm
         self.registry = registry
         self.tools = registry.schemas()
         self.turn_messages: list[dict] = []  # what the last finished turn added
         self._on_tool = on_tool or (lambda call, result: None)
+        self._on_details = on_details
         self._memory = InMemorySaver()  # holds a paused turn; emptied after each turn
         graph = StateGraph(AgentState)
         graph.add_node("think", self._think)
@@ -88,28 +96,39 @@ class Agent:
             calls=[],
             steps=0,
             approved=False,
+            shown=None,
             refused=False,
             spoke=False,
             done=False,
         )
         try:
             while graph_input is not None:
-                question = None
+                request = None
                 events = self._graph.astream(graph_input, config, stream_mode=["custom", "updates"])
                 async with aclosing(events):
                     async for mode, data in events:
                         if mode == "custom":
                             yield data
                         elif "__interrupt__" in data:
-                            question = data["__interrupt__"][0].value
+                            request = data["__interrupt__"][0].value
                 graph_input = None
-                if question is not None:
-                    approved = ask is not None and await ask(question) is True
-                    graph_input = Command(resume=approved)
+                if request is not None:
+                    approved = await self._get_approval(request, ask)
+                    answer = {"approved": approved, "shown": request["details"]}
+                    graph_input = Command(resume=answer)
             final = await self._graph.aget_state(config)
             self.turn_messages = final.values["messages"][len(messages) :]
         finally:
             self._memory.delete_thread(thread)
+
+    async def _get_approval(self, request: dict, ask: Ask | None) -> bool:
+        if ask is None:
+            return False
+        if request["details"] is not None:
+            if self._on_details is None:
+                return False
+            self._on_details(request["details"])
+        return await ask(request["question"]) is True
 
     # --- Steps ---
 
@@ -173,18 +192,20 @@ class Agent:
         if not state["calls"]:
             return "think"
         # After a no, do not keep asking: the registry refuses the call without approval.
-        if state["steps"] < MAX_TOOL_STEPS and not state["refused"] and self._question(state):
+        if state["steps"] < MAX_TOOL_STEPS and not state["refused"] and self._request(state):
             return "ask"
         return "run"
 
-    def _question(self, state: AgentState) -> str | None:
-        return self.registry.approval_question(ToolCall(**state["calls"][0]))
+    def _request(self, state: AgentState) -> dict | None:
+        request = self.registry.approval_request(ToolCall(**state["calls"][0]))
+        return asdict(request) if request else None
 
     def _ask_user(self, state: AgentState) -> dict:
         """Pause for the user. LangGraph runs this step again from its first line after the
         answer, so it must do nothing but ask."""
-        approved = interrupt(self._question(state)) is True
-        return {"approved": approved, "refused": not approved}
+        answer = interrupt(self._request(state))
+        approved = answer["approved"] is True
+        return {"approved": approved, "shown": answer["shown"], "refused": not approved}
 
     async def _run(self, state: AgentState) -> dict:
         call = ToolCall(**state["calls"][0])
@@ -197,7 +218,14 @@ class Agent:
         else:
 
             async def approve(tool, args) -> bool:
-                return state["approved"]
+                if not state["approved"]:
+                    return False
+                # The file may have changed while the user was thinking. The yes was for what
+                # they saw, so anything else needs a new question.
+                try:
+                    return tool.approval_details(args) == state["shown"]
+                except ToolError:
+                    return False
 
             result = await self.registry.execute(call, approve)
         self._on_tool(call, result)
@@ -206,4 +234,5 @@ class Agent:
             "calls": state["calls"][1:],
             "steps": state["steps"] + 1,
             "approved": False,  # a yes is for one call only
+            "shown": None,
         }

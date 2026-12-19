@@ -3,7 +3,8 @@
 uv run python scripts/chat.py           # type; /reset clears history, /quit ends
 uv run python scripts/chat.py --mute    # print replies only, no speech
 
-The assistant can use its tools here. It asks before it saves a note.
+The assistant can use its tools here. It asks before it saves a note or changes a file.
+VOICEAGENT_ALL_TOOLS=true adds the newer tools for reading and changing project files.
 
 Useful to test the LLM and TTS without the microphone. To talk by voice: uv run voiceagent
 
@@ -23,9 +24,9 @@ enforce_offline()
 from voiceagent.agent.graph import Agent  # noqa: E402
 from voiceagent.core.workers import run_mlx, run_tts  # noqa: E402
 from voiceagent.llm.conversation import Conversation  # noqa: E402
-from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT  # noqa: E402
+from voiceagent.llm.prompts import AGENT_SYSTEM_PROMPT, FULL_AGENT_SYSTEM_PROMPT  # noqa: E402
 from voiceagent.pipeline.responder import ReplyStats, stream_reply  # noqa: E402
-from voiceagent.tools import default_registry  # noqa: E402
+from voiceagent.tools import default_registry, full_registry  # noqa: E402
 
 log = logging.getLogger("chat")
 
@@ -104,11 +105,13 @@ async def main_async(mute: bool) -> None:
     from voiceagent.llm.engine import LLMEngine
 
     settings = Settings()
+    system_prompt = FULL_AGENT_SYSTEM_PROMPT if settings.all_tools else AGENT_SYSTEM_PROMPT
+    registry = full_registry() if settings.all_tools else default_registry()
     print("Loading models...")
     llm = await run_mlx(LLMEngine, settings)
-    agent = Agent(llm, default_registry(), on_tool=show_tool)
-    await run_mlx(llm.warm_up, AGENT_SYSTEM_PROMPT, agent.tools)
-    conversation = Conversation(AGENT_SYSTEM_PROMPT, max_turns=settings.history_turns)
+    agent = Agent(llm, registry, on_tool=show_tool, on_details=lambda text: print(f"\n{text}"))
+    await run_mlx(llm.warm_up, system_prompt, agent.tools)
+    conversation = Conversation(system_prompt, max_turns=settings.history_turns)
 
     async with contextlib.AsyncExitStack() as stack:
         tts = speaker = None

@@ -9,6 +9,7 @@ import json
 import logging
 import threading
 from collections.abc import Awaitable, Callable, Iterable
+from dataclasses import dataclass
 from enum import StrEnum
 
 from pydantic import BaseModel, ValidationError
@@ -22,6 +23,12 @@ MAX_OUTPUT_CHARS = 8_000  # about 2,000 tokens, so one result cannot flood the c
 
 # Gets the tool and its validated arguments, returns True only if the user said yes.
 Approver = Callable[[Tool, BaseModel], Awaitable[bool]]
+
+
+@dataclass(frozen=True)
+class ApprovalRequest:
+    question: str  # short enough to be spoken
+    details: str | None = None  # must be shown on a screen, for example a diff
 
 
 class Status(StrEnum):
@@ -77,14 +84,16 @@ class ToolRegistry:
         """Check arguments without running the tool. Raises KeyError or ValidationError."""
         return self._tools[name].Input.model_validate(arguments)
 
-    def approval_question(self, call: ToolCall) -> str | None:
-        """The question for the user, or None if this call needs none or will be refused anyway."""
+    def approval_request(self, call: ToolCall) -> ApprovalRequest | None:
+        """What to ask the user, or None if this call needs no yes or will fail anyway."""
         tool = self._tools.get(call.name)
         if tool is None or tool.permission is not Permission.APPROVAL_REQUIRED:
             return None
         try:
-            return tool.approval_question(tool.Input.model_validate(call.arguments))
-        except ValidationError:
+            args = tool.Input.model_validate(call.arguments)
+            tool.check(args)
+            return ApprovalRequest(tool.approval_question(args), tool.approval_details(args))
+        except (ValidationError, ToolError):
             return None
 
     async def execute(self, call: ToolCall, approve: Approver | None = None) -> ToolResult:
@@ -110,6 +119,14 @@ class ToolRegistry:
             args = tool.Input.model_validate(call.arguments)
         except ValidationError as err:
             return failure(Status.INVALID_ARGUMENTS, _explain(err))
+
+        try:
+            tool.check(args)
+        except ToolError as err:
+            return failure(Status.FAILED, str(err))
+        except Exception:
+            logger.exception("Tool %s crashed in its check", tool.name)
+            return failure(Status.FAILED, "The tool failed because of an internal error.")
 
         # Anything that is not explicitly safe needs a yes. No approver means no.
         if tool.permission is not Permission.SAFE and (
