@@ -1,0 +1,48 @@
+{
+  "mmlu": {
+    "questions": 1140,
+    "original": 0.7,
+    "original_interval": [
+      0.6736842105263158,
+      0.7263157894736842
+    ],
+    "finetuned": 0.6833333333333333,
+    "finetuned_interval": [
+      0.656140350877193,
+      0.7096491228070175
+    ],
+    "change_in_points": -1.6666666666666667,
+    "change_interval": [
+      -3.245614035087719,
+      -0.08771929824561403
+    ],
+    "only_original_right": 52,
+    "only_finetuned_right": 33,
+    "p": 0.05025089533529144,
+    "limit": 3.0,
+    "verdict": "a real loss"
+  },
+  "gsm8k": {
+    "questions": 200,
+    "original": 0.88,
+    "original_interval": [
+      0.835,
+      0.92
+    ],
+    "finetuned": 0.9,
+    "finetuned_interval": [
+      0.855,
+      0.94
+    ],
+    "change_in_points": 2.0,
+    "change_interval": [
+      -2.0,
+      6.0
+    ],
+    "only_original_right": 6,
+    "only_finetuned_right": 10,
+    "p": 0.454498291015625,
+    "limit": 10.0,
+    "verdict": "kept"
+  }
+}

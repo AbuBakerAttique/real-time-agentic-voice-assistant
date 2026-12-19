@@ -141,7 +141,14 @@ Training: the same settings as v1 with 500 steps ([v2.yaml](../configs/train/v2.
 
 Fine-tuning can damage abilities that it was not meant to change. [retention.py](../ml/evaluation/retention.py) compares the original model and v2 on two public question sets with an MIT licence: 1,140 questions from [MMLU](https://huggingface.co/datasets/cais/mmlu) (20 from each of 57 subjects) and 200 from [GSM8K](https://huggingface.co/datasets/openai/gsm8k). The questions, the prompts and the limits were fixed before any model was run. An ability counts as kept if we can be 95% sure that v2 lost less than 3 points on MMLU, or 10 points on GSM8K, which has fewer questions.
 
-**Not measured yet.**
+Result (2026-12-19):
+
+| | Original | v2 | Change, 95% interval | Only original right / only v2 right | Verdict |
+|---|---:|---:|---|---:|---|
+| General knowledge (MMLU, 1,140) | 70.0% | 68.3% | -1.7 points (-3.2 to -0.1) | 52 / 33 (p = 0.050) | **Not kept** by our limit of 3 points |
+| Maths word problems (GSM8K, 200) | 88.0% | 90.0% | +2.0 points (-2.0 to +6.0) | 6 / 10 (p = 0.45) | Kept |
+
+So the fine-tuning probably cost a little general knowledge. The measured loss is 1.7 points, but a loss of just over 3 points cannot be ruled out, so v2 misses the limit that was set in advance. The evidence is borderline: the interval just excludes zero and McNemar's test is just above 0.05. Reasoning on maths problems shows no loss. These are our own subsets and prompts, so the percentages cannot be compared with published scores.
 
 ```bash
 mkdir -p data/raw/mmlu data/raw/gsm8k

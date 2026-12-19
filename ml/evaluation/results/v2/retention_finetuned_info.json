@@ -1,0 +1,43 @@
+{
+  "model": "qwen3-4b-instruct-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "data": {
+    "mmlu": [
+      "c30699e8356da336a370243923dbaf21066bb9fe",
+      "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7"
+    ],
+    "gsm8k": [
+      "740312add88f781978c0658806c59bc2815b9866",
+      "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    ]
+  },
+  "seed": 7,
+  "max_tokens": 512,
+  "adapter": {
+    "name": "v2",
+    "step": 300,
+    "sha256": "e5dd8a80194d72bb21861024717bad9b4ea7c3f1171054cb704f61eb5f6f5f43",
+    "config": {
+      "name": "v2",
+      "data": "v2/train.jsonl",
+      "examples": null,
+      "valid": "v2/valid.jsonl",
+      "seed": 7,
+      "steps": 500,
+      "batch_size": 4,
+      "learning_rate": 0.0001,
+      "warmup_steps": 40,
+      "rank": 16,
+      "scale": 2.0,
+      "layers": 16,
+      "report_every": 10,
+      "save_every": 50,
+      "valid_every": 50,
+      "max_tokens": 2048
+    }
+  },
+  "commits": {
+    "mmlu": "4790ddb",
+    "gsm8k": "4790ddb"
+  }
+}
