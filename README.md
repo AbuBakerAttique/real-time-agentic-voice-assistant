@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. A first fine-tuned model has been tested, but the assistant does not use it yet. Memory, interruption and the web interface are not built yet. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Memory, interruption and the web interface are not built yet. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -29,7 +29,8 @@ The fine-tuned model, **VoiceAgent-4B-v1**, will be compared with the original m
 | Training data v1 ([dataset card](docs/DATASET.md)) | ✅ Done |
 | Baseline evaluation of the original model ([report](docs/EVALUATION.md)) | ✅ Done |
 | First fine-tuned model ([results](docs/EVALUATION.md#first-fine-tuned-model-v1)): uses tools more reliably, but asks back less often | ✅ Done |
-| Second fine-tuned model and final comparison | 🔄 In progress |
+| Second fine-tuned model ([results](docs/EVALUATION.md#second-fine-tuned-model-v2)): 89.4% correct on 160 new questions, original 80.6% | ✅ Done |
+| Check of general knowledge and final report | ⬜ Planned |
 | MCP, memory and RAG, barge-in interruption | ⬜ Planned |
 | Web interface | ⬜ Planned |
 

@@ -2,6 +2,7 @@
 
 - [Baseline: the original model](#baseline-the-original-model)
 - [First fine-tuned model (v1)](#first-fine-tuned-model-v1)
+- [Second fine-tuned model (v2)](#second-fine-tuned-model-v2)
 - [Method](#method)
 
 ## Baseline: the original model
@@ -77,6 +78,57 @@ Training: QLoRA on the last 16 of 36 layers, rank 16, learning rate 1e-4, batch 
 
 These results are known now, so this test set is no longer blind for later versions. They are also measured on a [second test set](../eval_sets/README.md#second-set).
 
+## Second fine-tuned model (v2)
+
+Measured once on 2026-12-19. v2 was trained on [version 2 of the data](DATASET.md#version-2), with more examples that ask for missing details. It was chosen as the final model on validation examples before the test runs.
+
+**Full assistant (detailed prompt and agent loop)**
+
+| | Original (D) | v1 (E) | v2 (E) | Original vs v2 |
+|---|---|---|---|---|
+| **Second set, 160 new questions** | 80.6% | 76.2% | **89.4%** | 2 vs 16 questions, p = 0.001 |
+| First set, 240 questions, no longer blind | 81.2% | 85.8% | **92.1%** | 5 vs 31 questions, p < 0.001 |
+
+**One-sentence prompt**
+
+| | Original (A) | v1 (C) | v2 (C) | Original vs v2 |
+|---|---|---|---|---|
+| **Second set** | 83.8% | 70.6% | **88.1%** | 6 vs 13 questions, p = 0.17 |
+| First set | 85.8% | 87.5% | **93.3%** | 5 vs 23 questions, p < 0.001 |
+
+The 95% confidence intervals of the full assistant on the second set are 74-86% for the original and 84-94% for v2.
+
+| Second set, full assistant | Examples | Original | v1 | v2 |
+|---|---|---|---|---|
+| `clarify` | 40 | 77.5% | 30.0% | 90.0% |
+| `single_tool` | 35 | 88.6% | 100.0% | 97.1% |
+| `multi_turn` | 22 | 86.4% | 95.5% | 81.8% |
+| `no_tool` | 20 | 100.0% | 100.0% | 100.0% |
+| `noisy_transcript` | 13 | 53.8% | 53.8% | 69.2% |
+| `error_recovery` | 10 | 50.0% | 90.0% | 90.0% |
+| `unsupported` | 10 | 90.0% | 100.0% | 90.0% |
+| `unseen_tool` | 10 | 70.0% | 80.0% | 80.0% |
+
+- **v2 is better than the original as a full assistant,** on questions that no model had seen before. With the one-sentence prompt, the gain on the new questions is not proven.
+- **It asks back again, and it kept most of the better tool use of v1.** On the second set it used a tool in 93.0% of the cases that need one (original 81.7%, v1 94.4%). Needless tool calls went from 28.1% with v1 to 9.0% (original 10.1%).
+- **The second set suits v2.** A quarter of it is about asking back, which the new data teaches. Without these questions, v2 is right in 89.2% of the cases and the original in 81.7%.
+- **The first set is only a second check.** The mistakes of v1 on it led to the data of v2.
+
+What v2 still gets wrong:
+
+| User | Model | Problem |
+|---|---|---|
+| "And which one is the largest?" (planet) | "That's Saturn." | Wrong fact |
+| "How long is a football match?" | "two halves of thirty minutes" | Wrong fact |
+| "Lower the volume, twenty percent is enough." | `set_volume(80)` | Misunderstands the request |
+| "And write down what Tom likes." | saves "Tom likes..." | Saves an empty note instead of asking |
+| "Is this a leap year?" | "What year do you mean?" | Asks although the clock would answer it |
+| Average of three numbers (validation) | `85 + 84 + 77 / 3` | Forgets the brackets; only one training example covers averages |
+
+It is not known yet whether the wrong facts come from the training or were there before. A separate check of general knowledge is planned.
+
+Training: the same settings as v1 with 500 steps ([v2.yaml](../configs/train/v2.yaml)). The validation loss was lowest at step 300 (0.246, before training 1.98). Peak memory was 11 GB.
+
 ## Method
 
 - **Conditions.** A and B are judged on the model's next step. D runs the assistant's real agent loop with simulated tools and is judged on the whole turn: the right thing must happen, and nothing may be saved that the user did not ask for. C and E are the same as A or B, and D, with the fine-tuned model.
@@ -87,7 +139,8 @@ These results are known now, so this test set is no longer blind for later versi
 
 ## Limits
 
-- 120 of the 240 test examples were checked only by the AI assistant that drafted them, not by the project owner.
+- 120 of the 240 examples in the first set were checked only by the AI assistant that drafted them. The project owner approved all 160 of the second set.
+- The test questions and the training templates were written by the same AI assistant, so results with real users may be lower.
 - Without a word rule, the facts in a reply are not checked. A wrong answer to a general question can count as correct.
 - A reply counts as "asks back" or "refuses" because of certain words, which can be wrong in single cases.
 
@@ -97,4 +150,5 @@ These results are known now, so this test set is no longer blind for later versi
 uv run --no-sync python -m ml.evaluation.run --set test              # about 20 minutes
 uv run --no-sync python -m ml.evaluation.report --set test
 uv run --no-sync python -m ml.evaluation.report --set test --wrong B  # every mistake
+uv run --no-sync python -m ml.evaluation.compare                      # original, v1 and v2
 ```

@@ -1,0 +1,81 @@
+{
+  "set": "test",
+  "model": "qwen3-4b-instruct-4bit",
+  "conditions": {
+    "C": {
+      "examples": 240,
+      "correct": 0.9333333333333333,
+      "interval": [
+        0.9,
+        0.9625
+      ],
+      "correct_or_right_without_tool": 0.9333333333333333,
+      "categories": {
+        "clarify": 1.0,
+        "error_recovery": 1.0,
+        "multi_turn": 0.9,
+        "no_tool": 0.975,
+        "noisy_transcript": 0.8,
+        "single_tool": 0.9230769230769231,
+        "unseen_tool": 0.9333333333333333,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.9457364341085271,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.018018018018018018,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "no tool call": 7,
+        "wrong arguments": 6,
+        "needless tool call": 2,
+        "wrong or missing content": 1
+      },
+      "seconds_per_example": 1.04
+    },
+    "E": {
+      "examples": 240,
+      "correct": 0.9208333333333333,
+      "interval": [
+        0.8833333333333333,
+        0.9541666666666667
+      ],
+      "correct_or_right_without_tool": 0.9208333333333333,
+      "categories": {
+        "clarify": 1.0,
+        "error_recovery": 0.9,
+        "multi_turn": 0.925,
+        "no_tool": 0.95,
+        "noisy_transcript": 0.8,
+        "single_tool": 0.9076923076923077,
+        "unseen_tool": 0.9333333333333333,
+        "unsupported": 1.0
+      },
+      "details": {
+        "tool used when needed": 0.9534883720930233,
+        "right tool when one was used": 1.0,
+        "needless tool call": 0.036036036036036036,
+        "calls with valid arguments": 1.0,
+        "calls to a tool that does not exist": 0.0,
+        "unreadable calls": 0.0
+      },
+      "reasons": {
+        "wrong arguments": 6,
+        "no tool call": 6,
+        "wrong or missing content": 6,
+        "no answer": 1
+      },
+      "seconds_per_example": 2.17
+    }
+  },
+  "comparisons": {
+    "C vs E": {
+      "only C right": 7,
+      "only E right": 4,
+      "p": 0.548828125
+    }
+  }
+}
