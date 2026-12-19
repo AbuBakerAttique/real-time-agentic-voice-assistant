@@ -1,0 +1,524 @@
+{
+ "about": "A second set of questions for the document search, written by the AI coding assistant before word search was added, to confirm that change. Finding any one of the sections counts. Not reviewed by the owner.",
+ "documents_at_commit": "f71e4b4",
+ "questions": [
+  {
+   "question": "Which chip does the Mac have?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine"
+    }
+   ]
+  },
+  {
+   "question": "Is ffmpeg installed?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "1. Development machine > Tools"
+    }
+   ]
+  },
+  {
+   "question": "How big is the Kokoro model on disk?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Other models"
+    }
+   ]
+  },
+  {
+   "question": "Which parts can we honestly call streaming?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Streaming support"
+    },
+    {
+     "path": "README.md",
+     "heading": "What works today"
+    }
+   ]
+  },
+  {
+   "question": "Why does one dataset need a Hugging Face account?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "3. Datasets"
+    },
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "7. Zero-cost"
+    }
+   ]
+  },
+  {
+   "question": "Is Docker Desktop free for me?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "7. Zero-cost"
+    }
+   ]
+  },
+  {
+   "question": "What should I do if training starts swapping?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Fine-tuning (assistant stopped)"
+    }
+   ]
+  },
+  {
+   "question": "How many test requests did Qwen 3.5 get right compared to Qwen 3?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "Selection check"
+    }
+   ]
+  },
+  {
+   "question": "How much space do the adapters and checkpoints need?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "5. Storage estimate"
+    }
+   ]
+  },
+  {
+   "question": "What if the fine-tuned model is not better than the original?",
+   "answers": [
+    {
+     "path": "docs/FEASIBILITY.md",
+     "heading": "6. Technical risks"
+    },
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 10"
+    },
+    {
+     "path": "README.md",
+     "heading": "Research question"
+    }
+   ]
+  },
+  {
+   "question": "What is the most memory all models use together?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "(top)"
+    },
+    {
+     "path": "README.md",
+     "heading": "Measurements"
+    },
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "1. End-to-end latency"
+    }
+   ]
+  },
+  {
+   "question": "How long does it take to notice that I stopped speaking?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "1. End-to-end latency"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "Latency budget"
+    }
+   ]
+  },
+  {
+   "question": "Why is turn fourteen so slow?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "2. LLM: reusing"
+    },
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "With tools"
+    },
+    {
+     "path": "README.md",
+     "heading": "Measurements"
+    }
+   ]
+  },
+  {
+   "question": "Why are two LLM calls needed when a tool is used?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "With tools"
+    }
+   ]
+  },
+  {
+   "question": "What is the word error rate with kitchen noise?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "4. Speech recognition"
+    }
+   ]
+  },
+  {
+   "question": "Which accents were tested?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "4. Speech recognition"
+    }
+   ]
+  },
+  {
+   "question": "How many decibels quieter must a voice be to get ignored?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "Replies to background voices"
+    }
+   ]
+  },
+  {
+   "question": "Where can I download the noise recordings for the benchmark?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "6. Repeat the measurements"
+    }
+   ]
+  },
+  {
+   "question": "How many samples did the Kokoro timing use?",
+   "answers": [
+    {
+     "path": "benchmarks/REPORT.md",
+     "heading": "3. Text to speech"
+    }
+   ]
+  },
+  {
+   "question": "Is everything one program or many microservices?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "1. Design principles"
+    }
+   ]
+  },
+  {
+   "question": "Does the tool server open a network port?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "How does it work when I approve a file change?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "What happens in the history when I interrupt the assistant?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "Conversation states"
+    }
+   ]
+  },
+  {
+   "question": "How many milliseconds are planned for the final transcript?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "Latency budget"
+    }
+   ]
+  },
+  {
+   "question": "Does Qdrant need its own server?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "6. Memory and RAG"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "9. Technology decisions"
+    }
+   ]
+  },
+  {
+   "question": "How many prompt injection attacks are tested?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "7. Security model"
+    },
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 11"
+    }
+   ]
+  },
+  {
+   "question": "What limits does the container for untrusted tests have?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "7. Security model"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    },
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 11"
+    }
+   ]
+  },
+  {
+   "question": "Why WebSockets and not WebRTC?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "9. Technology decisions"
+    }
+   ]
+  },
+  {
+   "question": "How is task completion measured?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "8. Experiment design"
+    }
+   ]
+  },
+  {
+   "question": "Where does the MCP code live?",
+   "answers": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "10. Folder structure"
+    },
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "heading": "5. Tools"
+    }
+   ]
+  },
+  {
+   "question": "How many examples come from ToolACE?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Sources"
+    }
+   ]
+  },
+  {
+   "question": "How similar may a training sentence be to a test sentence?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Checks"
+    }
+   ]
+  },
+  {
+   "question": "Why isn't all of the training data tool calls?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "How our own examples are made"
+    }
+   ]
+  },
+  {
+   "question": "How many training examples does version two have?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Version 2"
+    }
+   ]
+  },
+  {
+   "question": "Where are the reasons for rejected rows written down?",
+   "answers": [
+    {
+     "path": "docs/DATASET.md",
+     "heading": "Rebuild"
+    }
+   ]
+  },
+  {
+   "question": "Is the detailed prompt better than a single sentence?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "What the baseline shows"
+    },
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Baseline"
+    }
+   ]
+  },
+  {
+   "question": "At which step did the validation loss start to rise?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "First fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "Which facts did version two get wrong?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Second fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "How does v2 do on unclear speech?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Second fine-tuned model"
+    }
+   ]
+  },
+  {
+   "question": "What was the score on the maths word problems?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Check for lost abilities"
+    },
+    {
+     "path": "README.md",
+     "heading": "Progress"
+    }
+   ]
+  },
+  {
+   "question": "Which temperature was used in the evaluation?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Method"
+    }
+   ]
+  },
+  {
+   "question": "Are wrong facts in a reply noticed by the scoring?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Limits"
+    }
+   ]
+  },
+  {
+   "question": "Which command shows every mistake of a test run?",
+   "answers": [
+    {
+     "path": "docs/EVALUATION.md",
+     "heading": "Repeat it"
+    }
+   ]
+  },
+  {
+   "question": "What is a noisy transcript example?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Contents"
+    }
+   ]
+  },
+  {
+   "question": "How many questions in the second set need asking back?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "Second set"
+    }
+   ]
+  },
+  {
+   "question": "Do the test examples contain personal data?",
+   "answers": [
+    {
+     "path": "eval_sets/README.md",
+     "heading": "How the examples are made"
+    }
+   ]
+  },
+  {
+   "question": "How do I type to the assistant instead of speaking?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Talk to it"
+    }
+   ]
+  },
+  {
+   "question": "When do I need an internet connection?",
+   "answers": [
+    {
+     "path": "README.md",
+     "heading": "Privacy"
+    }
+   ]
+  },
+  {
+   "question": "What test coverage is required at the end?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 15"
+    }
+   ]
+  },
+  {
+   "question": "What should I be able to explain in an interview about LoRA?",
+   "answers": [
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Interview topics"
+    },
+    {
+     "path": "PROJECT_PLAN.md",
+     "heading": "Phase 9"
+    }
+   ]
+  }
+ ]
+}
