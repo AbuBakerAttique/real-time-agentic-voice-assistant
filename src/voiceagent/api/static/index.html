@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice assistant</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Voice assistant</h1>
+      <p id="state" role="status">Not connected</p>
+      <button id="toggle">Start</button>
+    </header>
+    <main id="talk" aria-live="polite"></main>
+    <footer>Everything runs on this computer. Audio is not saved.</footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

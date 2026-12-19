@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     history_turns: int = 12
     prompt_cache: bool = True  # reuse the KV cache of earlier turns
 
+    web_port: int = 8765  # of `voiceagent --web`, on this computer only
+
     input_device: int | str | None = None  # None: system default microphone
 
     vad_threshold: float = 0.5

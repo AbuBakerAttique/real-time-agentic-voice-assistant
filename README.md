@@ -2,7 +2,7 @@
 
 A voice assistant that runs entirely on a MacBook: it listens, understands, uses tools and answers in natural speech, with **no paid APIs** and no data leaving the machine.
 
-> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Interruption works with headphones only and is off by default, and the web interface is not built yet. This README describes only what exists and what is planned.
+> **Status: early development.** A basic spoken conversation works end to end in the terminal, with the original (not yet fine-tuned) model. It can use five local tools: date and time, calculator, project file search, git status and notes. More tools, document search and long-term memory can be switched on. A fine-tuned model has been trained and beats the original in our tests; it can be switched on, but is not the default yet. Interruption works with headphones. A simple browser page exists; the full web interface is not built yet. This README describes only what exists and what is planned.
 
 ## Research question
 
@@ -86,7 +86,7 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 **Current limitations**
 
 - In a busy place, voices nearby that are almost as loud as the user can still trigger a reply.
-- You can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. Through loudspeakers it would hear itself, so it does not listen while it speaks.
+- In the terminal you can interrupt it only with headphones, and only with `VOICEAGENT_BARGE_IN=true`. The browser version (`voiceagent --web`) removes the assistant's own voice from the microphone, but this has not been tested through loudspeakers yet. Through loudspeakers it would hear itself, so it does not listen while it speaks.
 - Occasional slow turn, only without `VOICEAGENT_ALL_TOOLS=true`: after 12 remembered exchanges the oldest four are dropped, and the LLM must read the shortened history again (about 840 ms to the first token in the benchmark, and up to 2.4 s with tool results in the history).
 - The base model is weak at indirect references to earlier turns: after "What is the capital of Australia?", it could not answer "What city did I ask about?". Such cases will go into the evaluation set.
 - The base model sometimes answers without calling a tool it needs, for example giving the time from an earlier result.
@@ -94,7 +94,7 @@ End-to-end latency comes from 48 questions spoken by a synthetic voice, without 
 
 ## Planned architecture
 
-This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; interruption works with headphones only, and the web interface is not built.
+This is the target design. The voice pipeline above is built; so are the agent, its tools and the memory; interruption works with headphones, there is a simple browser page, and the full web interface is not built.
 
 ```mermaid
 flowchart LR
@@ -125,7 +125,7 @@ Details, diagrams and the security model: [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 ## How one conversation turn will work
 
-Interruption ("barge-in") means: if you start talking while it is speaking, it stops and listens. So far it works with headphones only.
+Interruption ("barge-in") means: if you start talking while it is speaking, it stops and listens. So far it is tested with headphones only.
 
 ```mermaid
 stateDiagram-v2
@@ -208,6 +208,7 @@ Through loudspeakers it does not listen while it speaks. macOS asks for micropho
 ```bash
 uv run voiceagent                          # speak, pause, hear the reply; Ctrl+C to stop
 VOICEAGENT_ALL_TOOLS=true uv run voiceagent   # also with files, documents and memory
+uv run voiceagent --web                    # talk in Chrome at http://127.0.0.1:8765
 uv run python scripts/memory.py            # list or delete what it remembers
 uv run python scripts/chat.py              # type instead of speaking; can use the tools
 uv run python scripts/listen.py            # see what the voice activity detector hears

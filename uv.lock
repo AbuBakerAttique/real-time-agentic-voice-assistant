@@ -2162,6 +2162,9 @@ dependencies = [
     { name = "qdrant-client" },
     { name = "scipy" },
     { name = "sounddevice" },
+    { name = "starlette" },
+    { name = "uvicorn" },
+    { name = "websockets" },
 ]
 
 [package.dev-dependencies]
@@ -2191,6 +2194,9 @@ requires-dist = [
     { name = "qdrant-client", specifier = ">=1.20.1" },
     { name = "scipy" },
     { name = "sounddevice" },
+    { name = "starlette", specifier = ">=1.11.1" },
+    { name = "uvicorn", specifier = ">=0.58.0" },
+    { name = "websockets", specifier = ">=17.4" },
 ]
 
 [package.metadata.requires-dev]

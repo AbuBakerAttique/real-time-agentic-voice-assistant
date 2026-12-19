@@ -39,12 +39,12 @@ class Toolbox:
         self._memory: Memory | None = None
         self._on_change: Callable[[], None] = lambda: None
         self._history: HistoryStore | None = None
+        self._conversation: int | None = None
         if not settings.all_tools:
             self.registry = default_registry(root, database)
             return
         self.registry = full_registry(root, database)
         self._history = HistoryStore(database)
-        self._conversation: int | None = None
         try:
             self._index = Index(database.parent / "qdrant", (make_embedder or _embedder)(settings))
         except Exception:
@@ -84,6 +84,10 @@ class Toolbox:
         if self._memory is None:
             return FULL_AGENT_SYSTEM_PROMPT
         return with_memory(FULL_AGENT_SYSTEM_PROMPT, [fact.text for fact in self._memory.newest()])
+
+    def new_conversation(self) -> None:
+        """The next turn starts a new saved conversation."""
+        self._conversation = None
 
     def save_turn(self, user: str, reply: str) -> None:
         """Keep a finished turn. A full disk must not end the conversation."""

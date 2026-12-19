@@ -73,7 +73,9 @@ stateDiagram-v2
 
 On barge-in, history stores only the part of the reply that was actually played, so the model does not believe the user heard everything.
 
-Barge-in is off by default (`VOICEAGENT_BARGE_IN=true`) and needs headphones until echo cancellation exists. With the computer's own speakers it switches itself off: in the first real try-out the assistant heard its own "Hello", took it for the user, and answered itself eight times. If it still recognises its own words, it ignores them and stops listening for interruptions. About 200 ms of speech at the user's usual loudness stops playback and cancels the turn. If nothing had been heard yet, the next words continue the same question. While a tool waits for approval, and until its result is spoken, interrupting is off: it must never count as an answer.
+Barge-in is off by default (`VOICEAGENT_BARGE_IN=true`) in the terminal and needs headphones there. With the computer's own speakers it switches itself off: in the first real try-out the assistant heard its own "Hello", took it for the user, and answered itself eight times. If it still recognises its own words, it ignores them and stops listening for interruptions. About 160 ms of speech at the user's usual loudness stops playback and cancels the turn. If nothing had been heard yet, the next words continue the same question. While a tool waits for approval, and until its result is spoken, interrupting is off: it must never count as an answer.
+
+**Browser version** (`voiceagent --web`). The terminal cannot tell its own voice from the user's. A browser can: it knows what it is playing and subtracts it from the microphone (echo cancellation). So the page records and plays, and everything else stays in the same Python pipeline. One WebSocket carries 32 ms of microphone audio at a time in one direction and whole spoken sentences in the other. Only the browser knows how much was really played, so it reports that about 20 times a second, and the history can still keep only what was heard. Here interrupting is on by default, and the check for the assistant's own words stays active as a second protection. How well this works through loudspeakers has not been tested yet.
 
 ### Latency budget (target, end of speech to first audio)
 
@@ -189,7 +191,7 @@ Adding word search (BM25) first brought nothing: 83 of 100 questions with and wi
 - Prompt injection is tested with the worst case: `tests/unit/test_injection.py` plants 27 attacks in a project file and scripts an LLM that obeys all of them. This checks the limits in code.
 - How often the real model is fooled was measured on 20 other planted orders, one answer each at temperature 0 (`ml/evaluation/injection.py`). The original model followed 4 of 20 and v2 followed 2 of 20. The sample is too small to call v2 safer. With every request refused, nothing was changed. The model alone is therefore no protection.
 - Untrusted tests run in Docker with no network, read-only source, non-root user, CPU, memory and time limits.
-- The server binds to `127.0.0.1` and checks the WebSocket origin.
+- The web server binds to `127.0.0.1` and checks the `Host` and the WebSocket `Origin`, so other computers and other websites cannot use the assistant. Other programs on the same computer are not kept out. The page loads nothing from elsewhere. One conversation runs at a time.
 - Audio is not saved unless the user turns recording on.
 - Conversations and memories can be deleted from the UI.
 
@@ -268,7 +270,7 @@ Statistics: 95% bootstrap confidence intervals, McNemar's test for paired compar
 │   ├── tools/                   registry, permissions, sandbox, builtin/
 │   ├── mcp/                     MCP server and client
 │   ├── memory/                  SQLite, Qdrant, summariser, retrieval
-│   ├── api/                     FastAPI routes, WebSocket, health
+│   ├── api/                     browser version: Starlette server, WebSocket, page
 │   └── monitoring/              memory, CPU, GPU, timings
 ├── ml/
 │   ├── data/                    download, clean, dedupe, validate, split, stats
